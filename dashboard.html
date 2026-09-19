@@ -1,0 +1,2153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Dashboard — Intervia</title>
+
+
+    <!-- Google Font -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- Existing CSS -->
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            font-family: "Inter", sans-serif;
+
+            background: #f8fafc;
+
+            color: #0f172a;
+
+        }
+
+
+        /* =====================================
+           PAGE
+        ====================================== */
+
+        .dashboard-page {
+
+            min-height: 100vh;
+
+            padding:
+                30px
+                20px
+                70px;
+
+        }
+
+
+        .dashboard-container {
+
+            width:
+                min(1150px, 100%);
+
+            margin: 0 auto;
+
+        }
+
+
+        /* =====================================
+           TOP BAR
+        ====================================== */
+
+        .dashboard-top {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content:
+                space-between;
+
+            margin-bottom: 40px;
+
+        }
+
+
+        .dashboard-brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            color: #0f172a;
+
+            text-decoration: none;
+
+            font-size: 20px;
+
+            font-weight: 800;
+
+        }
+
+
+        .brand-icon {
+
+            display: grid;
+
+            place-items: center;
+
+            width: 38px;
+
+            height: 38px;
+
+            border-radius: 10px;
+
+            background: #2563eb;
+
+            color: white;
+
+            font-weight: 800;
+
+        }
+
+
+        .dashboard-back {
+
+            border: none;
+
+            background: transparent;
+
+            color: #2563eb;
+
+            font-family: inherit;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+        }
+
+
+        /* =====================================
+           WELCOME
+        ====================================== */
+
+        .welcome-section {
+
+            margin-bottom: 30px;
+
+        }
+
+
+        .welcome-label {
+
+            margin-bottom: 8px;
+
+            color: #2563eb;
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            letter-spacing: 2px;
+
+        }
+
+
+        .welcome-section h1 {
+
+            margin: 0 0 10px;
+
+            font-size:
+                clamp(30px, 5vw, 46px);
+
+            line-height: 1.1;
+
+            letter-spacing: -1.5px;
+
+        }
+
+
+        .welcome-section p {
+
+            margin: 0;
+
+            color: #64748b;
+
+            font-size: 15px;
+
+        }
+
+
+        /* =====================================
+           PROFILE CARD
+        ====================================== */
+
+        .profile-card {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 18px;
+
+            margin-bottom: 25px;
+
+            padding: 22px;
+
+            border:
+                1px solid #e2e8f0;
+
+            border-radius: 18px;
+
+            background: white;
+
+            box-shadow:
+                0 12px 35px
+                rgba(15, 23, 42, 0.05);
+
+        }
+
+
+        .profile-avatar {
+
+            display: grid;
+
+            place-items: center;
+
+            width: 58px;
+
+            height: 58px;
+
+            flex-shrink: 0;
+
+            border-radius: 50%;
+
+            background: #2563eb;
+
+            color: white;
+
+            font-size: 21px;
+
+            font-weight: 800;
+
+        }
+
+
+        .profile-info h2 {
+
+            margin: 0 0 5px;
+
+            font-size: 18px;
+
+        }
+
+
+        .profile-info p {
+
+            margin: 0;
+
+            color: #64748b;
+
+            font-size: 13px;
+
+        }
+
+
+        /* =====================================
+           OVERALL SCORE
+        ====================================== */
+
+        .overall-card {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content:
+                space-between;
+
+            gap: 30px;
+
+            margin-bottom: 25px;
+
+            padding: 28px;
+
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #1d4ed8
+                );
+
+            color: white;
+
+            box-shadow:
+                0 20px 45px
+                rgba(37, 99, 235, 0.20);
+
+        }
+
+
+        .overall-content h2 {
+
+            margin: 0 0 8px;
+
+            font-size: 21px;
+
+        }
+
+
+        .overall-content p {
+
+            max-width: 500px;
+
+            margin: 0;
+
+            color: #dbeafe;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+
+        }
+
+
+        .overall-score {
+
+            display: grid;
+
+            place-items: center;
+
+            width: 100px;
+
+            height: 100px;
+
+            flex-shrink: 0;
+
+            border:
+                2px solid
+                rgba(255,255,255,0.45);
+
+            border-radius: 50%;
+
+            font-size: 26px;
+
+            font-weight: 800;
+
+        }
+
+
+        /* =====================================
+           SECTION TITLE
+        ====================================== */
+
+        .section-title {
+
+            margin:
+                35px
+                0
+                16px;
+
+        }
+
+
+        .section-title h2 {
+
+            margin: 0 0 5px;
+
+            font-size: 21px;
+
+        }
+
+
+        .section-title p {
+
+            margin: 0;
+
+            color: #64748b;
+
+            font-size: 13px;
+
+        }
+
+
+        /* =====================================
+           CATEGORY GRID
+        ====================================== */
+
+        .category-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 16px;
+
+        }
+
+
+        .category-card {
+
+            padding: 21px;
+
+            border:
+                1px solid #e2e8f0;
+
+            border-radius: 16px;
+
+            background: white;
+
+            box-shadow:
+                0 10px 30px
+                rgba(15, 23, 42, 0.04);
+
+        }
+
+
+        .category-card h3 {
+
+            margin: 0 0 5px;
+
+            font-size: 16px;
+
+        }
+
+
+        .category-score {
+
+            margin-bottom: 16px;
+
+            color: #2563eb;
+
+            font-size: 26px;
+
+            font-weight: 800;
+
+        }
+
+
+        .progress-track {
+
+            width: 100%;
+
+            height: 7px;
+
+            overflow: hidden;
+
+            border-radius: 20px;
+
+            background: #e2e8f0;
+
+        }
+
+
+        .progress-bar {
+
+            height: 100%;
+
+            border-radius: inherit;
+
+            background: #2563eb;
+
+        }
+
+
+        .category-meta {
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            margin-top: 9px;
+
+            color: #64748b;
+
+            font-size: 11px;
+
+        }
+
+
+        /* =====================================
+           HISTORY
+        ====================================== */
+
+        .history-card {
+
+            overflow: hidden;
+
+            border:
+                1px solid #e2e8f0;
+
+            border-radius: 16px;
+
+            background: white;
+
+        }
+
+
+.history-row {
+    display: grid;
+
+    grid-template-columns:
+        1.5fr
+        1fr
+        1fr
+        1fr;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 17px 20px;
+
+    border-bottom:
+        1px solid #f1f5f9;
+
+    font-size: 13px;
+}
+
+        .history-row:last-child {
+
+            border-bottom: none;
+
+        }
+
+
+        .history-header {
+
+            color: #64748b;
+
+            background: #f8fafc;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            text-transform: uppercase;
+
+        }
+
+
+        .history-category {
+
+            font-weight: 700;
+
+        }
+
+
+        .history-score {
+
+            color: #16a34a;
+
+            font-weight: 700;
+
+        }
+
+
+        .history-date {
+
+            color: #64748b;
+
+        }
+
+        /* =====================================
+   INTERVIEW HISTORY TABLE
+====================================== */
+
+.interview-history-card .history-row {
+    grid-template-columns:
+        1.5fr
+        1fr
+        0.8fr
+        1fr
+        1fr
+        1.1fr
+        2fr
+        1.3fr;
+}
+
+.interview-history-card .history-row span {
+    min-width: 0;
+}
+
+.interview-history-card .history-row span:nth-child(7) {
+    white-space: normal;
+    word-break: break-word;
+}
+
+
+        /* =====================================
+           QUICK ACTIONS
+        ====================================== */
+
+        .actions-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 15px;
+
+        }
+
+
+        .action-card {
+
+            padding: 20px;
+
+            border:
+                1px solid #e2e8f0;
+
+            border-radius: 15px;
+
+            background: white;
+
+            text-decoration: none;
+
+            color: #0f172a;
+
+            transition:
+                transform 0.2s ease,
+                border-color 0.2s ease;
+
+        }
+
+
+        .action-card:hover {
+
+            transform:
+                translateY(-3px);
+
+            border-color:
+                #93c5fd;
+
+        }
+
+
+        .action-card strong {
+
+            display: block;
+
+            margin-bottom: 6px;
+
+            font-size: 14px;
+
+        }
+
+
+        .action-card span {
+
+            color: #64748b;
+
+            font-size: 12px;
+
+        }
+
+
+        /* =====================================
+           RESPONSIVE
+        ====================================== */
+
+        @media (max-width: 900px) {
+
+            .category-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+        }
+
+
+        @media (max-width: 650px) {
+
+            .dashboard-page {
+
+                padding:
+                    22px
+                    15px
+                    50px;
+
+            }
+
+
+            .overall-card {
+
+                align-items: flex-start;
+
+                flex-direction: column;
+
+            }
+
+
+            .category-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .actions-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .history-row {
+
+                grid-template-columns:
+                    1fr
+                    1fr;
+
+            }
+
+
+            .history-header {
+
+                display: none;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <main class="dashboard-page">
+
+        <div class="dashboard-container">
+
+
+            <!-- TOP BAR -->
+
+            <header class="dashboard-top">
+
+                <a
+                    href="index.html"
+                    class="dashboard-brand"
+                >
+
+                    <span class="brand-icon">
+                        I
+                    </span>
+
+                    intervia
+
+                </a>
+
+
+                <button
+                    class="dashboard-back"
+                    onclick="window.location.href='index.html'"
+                >
+
+                    ← Back to Home
+
+                </button>
+
+            </header>
+
+
+
+            <!-- WELCOME -->
+
+            <section class="welcome-section">
+
+                <div class="welcome-label">
+                    YOUR DASHBOARD
+                </div>
+
+                <h1>
+                    Welcome back 👋
+                </h1>
+
+                <p>
+                    Track your interview preparation
+                    and continue improving your skills.
+                </p>
+
+            </section>
+
+
+
+            <!-- PROFILE -->
+
+            <section class="profile-card">
+
+                <div
+                    class="profile-avatar"
+                    id="profileAvatar"
+                >
+                    B
+                </div>
+
+
+                <div class="profile-info">
+
+                    <h2 id="profileName">
+                        Student
+                    </h2>
+
+                    <p id="profileRole">
+                        Intervia learner
+                    </p>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- OVERALL -->
+
+            <section class="overall-card">
+
+                <div class="overall-content">
+
+                    <h2>
+                        Overall Practice Score
+                    </h2>
+
+                    <p>
+                        Your overall performance across
+                        Technical, HR & Behavioral,
+                        Design and General practice.
+                    </p>
+
+                </div>
+
+
+                <div
+                    class="overall-score"
+                    id="overallScore"
+                >
+                    0%
+                </div>
+
+            </section>
+
+
+
+            <!-- CATEGORY -->
+
+            <div class="section-title">
+
+                <h2>
+                    Practice Progress
+                </h2>
+
+                <p>
+                    Your performance by category.
+                </p>
+
+            </div>
+
+
+            <section class="category-grid">
+
+
+                <!-- TECHNICAL -->
+
+                <article class="category-card">
+
+                    <h3>
+                        Technical
+                    </h3>
+
+                    <div
+                        class="category-score"
+                        id="technicalScore"
+                    >
+                        0%
+                    </div>
+
+                    <div class="progress-track">
+
+                        <div
+                            class="progress-bar"
+                            id="technicalProgress"
+                            style="width: 0%"
+                        ></div>
+
+                    </div>
+
+                    <div class="category-meta">
+
+                        <span>
+                            Practice
+                        </span>
+
+                        <span id="technicalAttempts">
+                            0 attempts
+                        </span>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- HR -->
+
+                <article class="category-card">
+
+                    <h3>
+                        HR & Behavioral
+                    </h3>
+
+                    <div
+                        class="category-score"
+                        id="hrScore"
+                    >
+                        0%
+                    </div>
+
+                    <div class="progress-track">
+
+                        <div
+                            class="progress-bar"
+                            id="hrProgress"
+                            style="width: 0%"
+                        ></div>
+
+                    </div>
+
+                    <div class="category-meta">
+
+                        <span>
+                            Practice
+                        </span>
+
+                        <span id="hrAttempts">
+                            0 attempts
+                        </span>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- DESIGN -->
+
+                <article class="category-card">
+
+                    <h3>
+                        Design
+                    </h3>
+
+                    <div
+                        class="category-score"
+                        id="designScore"
+                    >
+                        0%
+                    </div>
+
+                    <div class="progress-track">
+
+                        <div
+                            class="progress-bar"
+                            id="designProgress"
+                            style="width: 0%"
+                        ></div>
+
+                    </div>
+
+                    <div class="category-meta">
+
+                        <span>
+                            Practice
+                        </span>
+
+                        <span id="designAttempts">
+                            0 attempts
+                        </span>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- GENERAL -->
+
+                <article class="category-card">
+
+                    <h3>
+                        General
+                    </h3>
+
+                    <div
+                        class="category-score"
+                        id="generalScore"
+                    >
+                        0%
+                    </div>
+
+                    <div class="progress-track">
+
+                        <div
+                            class="progress-bar"
+                            id="generalProgress"
+                            style="width: 0%"
+                        ></div>
+
+                    </div>
+
+                    <div class="category-meta">
+
+                        <span>
+                            Practice
+                        </span>
+
+                        <span id="generalAttempts">
+                            0 attempts
+                        </span>
+
+                    </div>
+
+                </article>
+
+
+            </section>
+
+
+
+            <!-- HISTORY -->
+
+            <div class="section-title">
+
+                <h2>
+                    Recent Practice
+                </h2>
+
+                <p>
+                    Your latest practice sessions.
+                </p>
+
+            </div>
+
+<section class="history-card">
+
+   <div class="history-row history-header">
+
+    <span>
+        Interview Type
+    </span>
+
+    <span>
+        Room
+    </span>
+
+    <span>
+        Status
+    </span>
+
+    <span>
+        Interview Date & Time
+    </span>
+
+</div>
+                <div id="practiceHistory">
+
+                    <div class="history-row">
+
+                        <span class="history-category">
+                            No practice yet
+                        </span>
+
+                        <span>
+                            —
+                        </span>
+
+                        <span>
+                            Start practicing
+                        </span>
+
+                        <span class="history-date">
+                            —
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        <!-- =====================================================
+     ATTENDED INTERVIEWS
+===================================================== -->
+
+<div class="section-title">
+
+    <h2>
+        Interview History
+    </h2>
+
+    <p>
+        Your completed interviews.
+    </p>
+
+</div>
+
+
+<section class="history-card interview-history-card">
+
+<div class="history-row history-header">
+
+    <span>
+        Interview Type
+    </span>
+
+    <span>
+        Room
+    </span>
+
+    <span>
+        Status
+    </span>
+
+    <span>
+        Communication
+    </span>
+
+    <span>
+        Coding
+    </span>
+
+    <span>
+        Problem Solving
+    </span>
+
+    <span>
+        Notes
+    </span>
+
+    <span>
+        Completed
+    </span>
+
+</div>
+
+
+    <div id="interviewHistory">
+
+        <div class="history-row">
+
+            <span class="history-category">
+                Loading interviews...
+            </span>
+
+            <span>
+                —
+            </span>
+
+            <span>
+                —
+            </span>
+
+            <span class="history-date">
+                —
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+            <!-- QUICK ACTIONS -->
+
+            <div class="section-title">
+
+                <h2>
+                    Quick Actions
+                </h2>
+
+                <p>
+                    Continue preparing for your next interview.
+                </p>
+
+                <a
+    href="interview-create.html"
+    class="quick-action-card"
+>
+    <div class="quick-action-title">
+        🎥 Create Interview
+    </div>
+
+    <div class="quick-action-description">
+        Schedule and invite a candidate for an interview.
+    </div>
+</a>
+
+            </div>
+
+
+            <section class="actions-grid">
+
+
+                <a
+                    href="learn.html"
+                    class="action-card"
+                >
+
+                    <strong>
+                        📚 Continue Learning
+                    </strong>
+
+                    <span>
+                        Explore learning resources.
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="practice.html?category=Technical"
+                    class="action-card"
+                >
+
+                    <strong>
+                        💻 Practice Technical
+                    </strong>
+
+                    <span>
+                        Test your technical knowledge.
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="practice.html?category=HR"
+                    class="action-card"
+                >
+
+                    <strong>
+                        🎯 Practice HR
+                    </strong>
+
+                    <span>
+                        Improve your interview skills.
+                    </span>
+
+                </a>
+
+
+            </section>
+
+
+        </div>
+
+    </main>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+
+<script>
+
+    /* =========================================
+       DASHBOARD DATA
+    ========================================== */
+
+    document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+        loadProfile();
+
+        loadDashboard();
+
+        loadInterviewHistory();
+
+    }
+);
+
+
+    /* =========================================
+       LOAD PROFILE
+    ========================================== */
+
+    function loadProfile() {
+
+        const email =
+            localStorage.getItem(
+                "loggedInUser"
+            );
+
+
+        if (!email) {
+
+            return;
+
+        }
+
+
+        const firstLetter =
+            email
+                .charAt(0)
+                .toUpperCase();
+
+
+        const avatar =
+            document.getElementById(
+                "profileAvatar"
+            );
+
+
+        const name =
+            document.getElementById(
+                "profileName"
+            );
+
+
+        if (avatar) {
+
+            avatar.textContent =
+                firstLetter;
+
+        }
+
+
+        if (name) {
+
+            name.textContent =
+                email;
+
+        }
+
+    }
+
+
+    /* =========================================
+       LOAD DASHBOARD
+    ========================================== */
+
+    function loadDashboard() {
+
+        const results =
+            JSON.parse(
+                localStorage.getItem(
+                    "interviaPracticeResults"
+                )
+            ) || [];
+
+
+        if (
+            results.length === 0
+        ) {
+
+            return;
+
+        }
+
+
+        const categories = {
+
+            Technical: [],
+
+            HR: [],
+
+            Design: [],
+
+            General: []
+
+        };
+
+
+        results.forEach(
+            result => {
+
+                if (
+                    categories[result.category]
+                ) {
+
+                    categories[
+                        result.category
+                    ].push(result);
+
+                }
+
+            }
+        );
+
+
+        /* =====================================
+           CATEGORY SCORES
+        ====================================== */
+
+        updateCategory(
+            "Technical",
+            categories.Technical,
+            "technicalScore",
+            "technicalProgress",
+            "technicalAttempts"
+        );
+
+
+        updateCategory(
+            "HR",
+            categories.HR,
+            "hrScore",
+            "hrProgress",
+            "hrAttempts"
+        );
+
+
+        updateCategory(
+            "Design",
+            categories.Design,
+            "designScore",
+            "designProgress",
+            "designAttempts"
+        );
+
+
+        updateCategory(
+            "General",
+            categories.General,
+            "generalScore",
+            "generalProgress",
+            "generalAttempts"
+        );
+
+
+        /* =====================================
+           OVERALL SCORE
+        ====================================== */
+
+        let totalScore = 0;
+
+        let totalQuestions = 0;
+
+
+        results.forEach(
+            result => {
+
+                totalScore +=
+                    result.score;
+
+                totalQuestions +=
+                    result.total;
+
+            }
+        );
+
+
+        let overall = 0;
+
+
+        if (
+            totalQuestions > 0
+        ) {
+
+            overall =
+                Math.round(
+                    (
+                        totalScore /
+                        totalQuestions
+                    ) * 100
+                );
+
+        }
+
+
+        const overallElement =
+            document.getElementById(
+                "overallScore"
+            );
+
+
+        if (overallElement) {
+
+            overallElement.textContent =
+                `${overall}%`;
+
+        }
+
+
+        /* =====================================
+           HISTORY
+        ====================================== */
+
+        loadHistory(results);
+
+    }
+
+
+    /* =========================================
+       UPDATE CATEGORY
+    ========================================== */
+
+    function updateCategory(
+        category,
+        results,
+        scoreId,
+        progressId,
+        attemptsId
+    ) {
+
+        const scoreElement =
+            document.getElementById(
+                scoreId
+            );
+
+
+        const progressElement =
+            document.getElementById(
+                progressId
+            );
+
+
+        const attemptsElement =
+            document.getElementById(
+                attemptsId
+            );
+
+
+        if (
+            results.length === 0
+        ) {
+
+            if (scoreElement) {
+
+                scoreElement.textContent =
+                    "0%";
+
+            }
+
+
+            if (progressElement) {
+
+                progressElement.style.width =
+                    "0%";
+
+            }
+
+
+            if (attemptsElement) {
+
+                attemptsElement.textContent =
+                    "0 attempts";
+
+            }
+
+
+            return;
+
+        }
+
+
+        let totalScore = 0;
+
+        let totalQuestions = 0;
+
+
+        results.forEach(
+            result => {
+
+                totalScore +=
+                    result.score;
+
+                totalQuestions +=
+                    result.total;
+
+            }
+        );
+
+
+        const percentage =
+            Math.round(
+                (
+                    totalScore /
+                    totalQuestions
+                ) * 100
+            );
+
+
+        if (scoreElement) {
+
+            scoreElement.textContent =
+                `${percentage}%`;
+
+        }
+
+
+        if (progressElement) {
+
+            progressElement.style.width =
+                `${percentage}%`;
+
+        }
+
+
+        if (attemptsElement) {
+
+            attemptsElement.textContent =
+                `${results.length} ${
+                    results.length === 1
+                        ? "attempt"
+                        : "attempts"
+                }`;
+
+        }
+
+    }
+
+
+    /* =========================================
+       PRACTICE HISTORY
+    ========================================== */
+
+    function loadHistory(results) {
+
+        const history =
+            document.getElementById(
+                "practiceHistory"
+            );
+
+
+        if (!history) {
+
+            return;
+
+        }
+
+
+        if (
+            results.length === 0
+        ) {
+
+            return;
+
+        }
+
+
+       const recent =
+    [...results]
+        .sort(
+            (
+                a,
+                b
+            ) =>
+                b.timestamp -
+                a.timestamp
+        );
+
+
+        history.innerHTML = "";
+
+
+        recent.forEach(
+            result => {
+
+                const row =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                row.className =
+                    "history-row";
+
+
+                const categoryName =
+                    result.category === "HR"
+                        ? "HR & Behavioral"
+                        : result.category;
+
+
+                row.innerHTML = `
+
+                    <span
+                        class="history-category"
+                    >
+                        ${categoryName}
+                    </span>
+
+
+                    <span>
+                        ${result.score}/${result.total}
+                    </span>
+
+
+                    <span
+                        class="history-score"
+                    >
+                        ${result.percentage}%
+                    </span>
+
+
+                    <span
+                        class="history-date"
+                    >
+                        ${result.date}
+                    </span>
+
+                `;
+
+
+                history.appendChild(
+                    row
+                );
+
+            }
+        );
+
+    }
+   /* =========================================
+   INTERVIEW HISTORY
+========================================= */
+
+/* =========================================
+   INTERVIEW HISTORY
+========================================= */
+
+async function loadInterviewHistory() {
+
+    const history =
+        document.getElementById(
+            "interviewHistory"
+        );
+
+    if (!history) {
+        return;
+    }
+
+    try {
+
+        /* =========================
+           GET CURRENT SESSION
+        ========================== */
+
+        const {
+            data: {
+                session
+            }
+        } =
+            await supabaseClient.auth.getSession();
+
+        if (!session) {
+
+            window.location.href =
+                "login.html";
+
+            return;
+        }
+
+
+/* =========================
+   GET USER ROLE
+========================= */
+
+const userId =
+    session.user.id;
+
+const {
+    data: userData,
+    error: userError
+} = await supabaseClient
+    .from("users")
+    .select("role")
+    .eq("id", userId)
+    .single();
+
+if (userError || !userData) {
+
+    throw new Error(
+        "Unable to determine user role."
+    );
+}
+
+const userRole =
+    String(userData.role || "")
+        .trim()
+        .toLowerCase();
+
+console.log(
+    "Dashboard user role:",
+    userRole
+);
+
+
+/* =========================
+   CHOOSE API
+========================= */
+
+let apiUrl;
+
+if (
+    userRole ===
+    "interviewer"
+) {
+
+    apiUrl =
+        `https://${window.location.hostname}:5000/api/interviews`;
+
+}
+
+else if (
+    userRole ===
+    "candidate"
+) {
+
+    apiUrl =
+        `https://${window.location.hostname}:5000/api/candidate/interviews`;
+
+}
+
+else {
+
+    throw new Error(
+        "Unknown user role: " +
+        userRole
+    );
+}
+
+        /* =========================
+           GET INTERVIEWS
+        ========================== */
+
+        const response =
+            await fetch(
+                apiUrl,
+                {
+                    headers: {
+                        "Authorization":
+                            "Bearer " +
+                            session.access_token
+                    }
+                }
+            );
+
+
+        const result =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                result.message ||
+                "Unable to load interviews."
+            );
+        }
+
+
+        const interviews =
+            result.interviews || [];
+
+
+        /* =========================
+           ONLY COMPLETED INTERVIEWS
+        ========================== */
+
+     const completedInterviews =
+    interviews
+        .sort(
+            function (a, b) {
+                return (
+                    (b.completedAt || b.createdAt || 0) -
+                    (a.completedAt || a.createdAt || 0)
+                );
+            }
+        )
+                .sort(
+                    function (a, b) {
+
+                        return (
+                            (b.completedAt || b.createdAt || 0) -
+                            (a.completedAt || a.createdAt || 0)
+                        );
+
+                    }
+                );
+
+
+        /* =========================
+           NO INTERVIEWS
+        ========================== */
+
+        if (
+            completedInterviews.length === 0
+        ) {
+
+            history.innerHTML = `
+
+                <div class="history-row">
+
+                    <span class="history-category">
+                        No completed interviews
+                    </span>
+
+                    <span>
+                        —
+                    </span>
+
+                    <span>
+                        —
+                    </span>
+
+                    <span>
+                        —
+                    </span>
+
+                    <span>
+                        —
+                    </span>
+
+                    <span>
+                        —
+                    </span>
+
+                    <span>
+                        —
+                    </span>
+
+                    <span class="history-date">
+                        —
+                    </span>
+
+                </div>
+
+            `;
+
+            return;
+        }
+
+
+        /* =========================
+           CLEAR OLD CONTENT
+        ========================== */
+
+        history.innerHTML = "";
+
+
+        /* =========================
+           DISPLAY INTERVIEWS
+        ========================== */
+
+        completedInterviews.forEach(
+            function (interview) {
+
+                const row =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                row.className =
+                    "history-row";
+
+
+                const interviewType =
+                    interview.type ||
+                    "General";
+
+
+                const roomId =
+                    interview.id ||
+                    "—";
+
+
+                const interviewDateTime =
+                    interview.date &&
+                    interview.time
+                        ? new Date(
+                            `${interview.date}T${interview.time}`
+                        ).toLocaleString(
+                            "en-IN",
+                            {
+                                day:
+                                    "2-digit",
+
+                                month:
+                                    "short",
+
+                                year:
+                                    "numeric",
+
+                                hour:
+                                    "numeric",
+
+                                minute:
+                                    "2-digit",
+
+                                hour12:
+                                    true
+                            }
+                        )
+                        : "—";
+
+
+  row.innerHTML = `
+    <span class="history-category">
+        ${interviewType} Interview
+    </span>
+
+    <span>
+        ${roomId}
+    </span>
+
+    <span class="history-score">
+        Completed
+    </span>
+
+    <span>
+        ${
+            interview.communicationScore !== null &&
+            interview.communicationScore !== undefined
+                ? interview.communicationScore + "/10"
+                : "—"
+        }
+    </span>
+
+    <span>
+        ${
+            interview.codingScore !== null &&
+            interview.codingScore !== undefined
+                ? interview.codingScore + "/10"
+                : "—"
+        }
+    </span>
+
+    <span>
+        ${
+            interview.problemSolvingScore !== null &&
+            interview.problemSolvingScore !== undefined
+                ? interview.problemSolvingScore + "/10"
+                : "—"
+        }
+    </span>
+
+    <span class="history-notes">
+        ${
+            interview.evaluationNotes
+                ? interview.evaluationNotes
+                : "—"
+        }
+    </span>
+
+    <span class="history-date">
+        ${interviewDateTime}
+    </span>
+`;
+
+
+                history.appendChild(
+                    row
+                );
+
+            }
+        );
+
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Interview history error:",
+            error
+        );
+
+
+        history.innerHTML = `
+
+            <div class="history-row">
+
+                <span class="history-category">
+                    Unable to load interview history
+                </span>
+
+                <span>
+                    —
+                </span>
+
+                <span>
+                    —
+                </span>
+
+                <span>
+                    —
+                </span>
+
+                <span>
+                    —
+                </span>
+
+                <span>
+                    —
+                </span>
+
+                <span>
+                    —
+                </span>
+
+                <span class="history-date">
+                    —
+                </span>
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+
+</script>
+
+
+</body>
+
+</html>

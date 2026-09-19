@@ -1,0 +1,2924 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Interview Room — Intervia</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        body {
+            margin: 0;
+            background: #101828;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .topbar {
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 25px;
+            background: #172033;
+            border-bottom: 1px solid #344054;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .room-id {
+            color: #98a2b3;
+        }
+
+       .room {
+    height: calc(100vh - 70px);
+    min-height: 0;
+    padding: 12px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+/* =========================================
+   INTERVIEW ROOM - TECHNICAL / HR FIX
+========================================= */
+
+.room > .row {
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+}
+
+#videoSection {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#videoSection .video-box {
+    flex: 1 1 0;
+    min-height: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+#videoSection .video-box.mt-3 {
+    margin-top: 12px !important;
+}
+
+#videoSection .controls {
+    flex: 0 0 55px;
+    height: 55px;
+    min-height: 55px;
+    margin-top: 12px;
+    padding: 8px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+#codeSection {
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+#codeSection .code-panel {
+    height: 100%;
+    min-height: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+        .video-box {
+            background: #1d2939;
+            border-radius: 15px;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-box video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+    pointer-events: none;
+    cursor: default;
+}
+
+#localVideo {
+    pointer-events: none !important;
+    cursor: default !important;
+}
+
+        .video-label {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            background: rgba(0,0,0,.6);
+            padding: 7px 12px;
+            border-radius: 8px;
+            z-index: 10;
+        }
+
+        .placeholder {
+            color: #98a2b3;
+            font-size: 18px;
+        }
+
+        .controls {
+            background: #172033;
+            padding: 15px;
+            border-radius: 15px;
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .control-btn {
+            border: none;
+            padding: 12px 18px;
+            border-radius: 9px;
+            background: #344054;
+            color: white;
+        }
+
+        .control-btn:hover {
+            background: #475467;
+        }
+
+        .end-btn {
+            background: #dc3545;
+        }
+
+     .code-panel {
+    background: #1d2939;
+    border-radius: 15px;
+    padding: 15px 20px;    height: 100%;
+    min-height: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+        .code-editor {
+           width: 100%;
+    height: auto;
+    flex: 1;
+    min-height: 0;
+            background: #101828;
+            color: #f8f9fa;
+            border: 1px solid #344054;
+            border-radius: 10px;
+            padding: 15px;
+            font-family: Consolas, monospace;
+            resize: none;
+        }
+    /* LANGUAGE SELECTOR */
+#languageSelect {
+    height: 38px;
+    background: #002050;
+    color: white;
+    border: 1px solid #0d6efd;
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-size: 15px;
+}
+
+#languageSelect option {
+    background: #426ba8;
+    color: white;
+}
+
+.code-panel .mb-3 {
+    margin-bottom: 8px !important;
+}
+
+       .console {
+    margin-top: 15px;
+    background: #101828;
+    border-radius: 10px;
+    padding: 15px;
+    color: #98a2b3;
+    height: 90px;
+    min-height: 90px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+
+        /* =====================================================
+           DESIGN + GENERAL INTERVIEWS
+           INTERVIEWER LEFT | CANDIDATE RIGHT
+           ===================================================== */
+
+#videoSection.two-person-layout {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    grid-template-rows: minmax(0, 1fr) 64px !important;
+
+    width: 100% !important;
+    height: calc(100vh - 110px) !important;
+
+    min-height: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    gap: 12px !important;
+
+    overflow: hidden !important;
+}
+
+
+        /* Both video boxes */
+
+        #videoSection.two-person-layout > .video-box {
+            position: relative !important;
+
+            width: 100% !important;
+            height: 100% !important;
+
+            min-height: 0 !important;
+
+            margin: 0 !important;
+            padding: 0 !important;
+
+            background: #1d2939 !important;
+
+            overflow: hidden !important;
+
+            border-radius: 15px !important;
+        }
+
+
+  /* =====================================================
+   DESIGN + GENERAL - ROLE BASED VIDEO POSITION
+   ===================================================== */
+
+/* INTERVIEWER PAGE
+   Candidate = LEFT
+   Interviewer = RIGHT
+*/
+#videoSection.two-person-layout.interviewer-layout
+> .video-box:first-child {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+}
+
+#videoSection.two-person-layout.interviewer-layout
+> .video-box:nth-child(2) {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+}
+
+
+/* CANDIDATE PAGE
+   Interviewer = LEFT
+   Candidate = RIGHT
+*/
+#videoSection.two-person-layout.candidate-layout
+> .video-box:first-child {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+}
+
+#videoSection.two-person-layout.candidate-layout
+> .video-box:nth-child(2) {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+}
+
+
+        /* =====================================================
+           CANDIDATE CAMERA
+           REMOVE BLUE AREA
+           ===================================================== */
+           /* FIX VIDEO BARS IN DESIGN + GENERAL */
+#videoSection.two-person-layout #localVideo {
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+        /* TECHNICAL / HR - CANDIDATE VIDEO */
+#videoSection:not(.two-person-layout) > .video-box:first-child {
+    position: relative !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+}
+
+#videoSection:not(.two-person-layout) > .video-box:first-child > #localVideo {
+    position: absolute !important;
+
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    min-width: 0 !important;
+    min-height: 0 !important;
+
+    max-width: none !important;
+    max-height: none !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    display: block !important;
+
+    object-fit: cover !important;
+    object-position: center center !important;
+
+    z-index: 1 !important;
+}
+
+
+        /* Camera placeholder behind video */
+
+        #videoSection.two-person-layout
+        #videoPlaceholder {
+
+            position: absolute !important;
+
+            top: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            left: 0 !important;
+
+            width: 100% !important;
+            height: 100% !important;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            z-index: 0 !important;
+        }
+
+
+        /* Labels above videos */
+
+        #videoSection.two-person-layout
+        .video-label {
+
+            z-index: 10 !important;
+        }
+
+
+        /* =====================================================
+           CONTROLS
+           ===================================================== */
+
+        #videoSection.two-person-layout > .controls {
+
+            grid-column: 1 / 3 !important;
+            grid-row: 2 !important;
+
+            width: 100% !important;
+            height: 64px !important;
+
+            min-height: 64px !important;
+            max-height: 64px !important;
+
+            margin: 0 !important;
+            padding: 8px !important;
+
+            display: flex !important;
+
+            align-items: center !important;
+            justify-content: center !important;
+
+            gap: 10px !important;
+
+            overflow: hidden !important;
+        }
+
+
+        /* =====================================================
+           MOBILE
+           ===================================================== */
+
+        @media (max-width: 768px) {
+
+            #videoSection.two-person-layout {
+
+                grid-template-columns: 1fr !important;
+
+                grid-template-rows:
+                    minmax(0, 1fr)
+                    minmax(0, 1fr)
+                    64px !important;
+
+                height: calc(100vh - 90px) !important;
+            }
+
+            /* Interviewer */
+
+            #videoSection.two-person-layout
+            > .video-box:nth-child(2) {
+
+                grid-column: 1 !important;
+                grid-row: 1 !important;
+            }
+
+            /* Candidate */
+
+            #videoSection.two-person-layout
+            > .video-box:first-child {
+
+                grid-column: 1 !important;
+                grid-row: 2 !important;
+            }
+
+            /* Controls */
+
+            #videoSection.two-person-layout
+            > .controls {
+
+                grid-column: 1 !important;
+                grid-row: 3 !important;
+            }
+        }
+
+ 
+
+    /* =========================================
+   TECHNICAL + HR
+   REMOTE VIDEO TOP
+   LOCAL VIDEO BOTTOM
+========================================= */
+
+/* INTERVIEWER PAGE
+   Candidate = TOP
+   Interviewer = BOTTOM
+*/
+
+#videoSection:not(.two-person-layout).interviewer-layout
+> .video-box:first-child {
+    order: 2 !important;
+}
+
+#videoSection:not(.two-person-layout).interviewer-layout
+> .video-box:nth-child(2) {
+    order: 1 !important;
+}
+
+
+/* CANDIDATE PAGE
+   Interviewer = TOP
+   Candidate = BOTTOM
+*/
+
+#videoSection:not(.two-person-layout).candidate-layout
+> .video-box:first-child {
+    order: 2 !important;
+}
+
+#videoSection:not(.two-person-layout).candidate-layout
+> .video-box:nth-child(2) {
+    order: 1 !important;
+}
+
+
+/* Controls stay at bottom */
+
+#videoSection:not(.two-person-layout)
+> .controls {
+    order: 3 !important;
+}
+
+
+/* Candidate page:
+   remote interviewer is the TOP video,
+   so remove its default top margin.
+*/
+
+#videoSection:not(.two-person-layout).candidate-layout
+> .video-box:nth-child(2) {
+    margin-top: 0 !important;
+}
+
+
+/* Candidate's local video is below */
+
+#videoSection:not(.two-person-layout).candidate-layout
+> .video-box:first-child {
+    margin-top: 12px !important;
+}
+
+/* =====================================================
+   FIX REMOTE VIDEO CLARITY
+   DESIGN + GENERAL
+   ===================================================== */
+
+#videoSection.two-person-layout #remoteVideo {
+    position: absolute !important;
+
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    min-width: 0 !important;
+    min-height: 0 !important;
+
+    max-width: none !important;
+    max-height: none !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    display: block !important;
+
+    object-fit: cover !important;
+    object-position: center center !important;
+
+    opacity: 1 !important;
+    filter: none !important;
+    mix-blend-mode: normal !important;
+
+    z-index: 1 !important;
+}
+
+/* =========================================
+   INTERVIEW QUESTION PANEL
+========================================= */
+
+.question-panel {
+    background: #1d2939;
+    border-radius: 15px;
+    padding: 15px 20px;
+    margin-top: 12px;
+}
+
+.question-panel h5 {
+    margin-bottom: 10px;
+}
+
+#questionInput {
+    width: 100%;
+    min-height: 80px;
+    background: #101828;
+    color: white;
+    border: 1px solid #344054;
+    border-radius: 8px;
+    padding: 10px;
+    resize: vertical;
+}
+
+#questionInput::placeholder {
+    color: #98a2b3;
+}
+
+#questionDisplay {
+    background: #101828;
+    color: white;
+    border: 1px solid #344054;
+    border-radius: 8px;
+    padding: 12px;
+    min-height: 80px;
+    white-space: pre-wrap;
+}
+
+#sendQuestionButton {
+    margin-top: 8px;
+}
+
+/* =========================================
+   INTERVIEW ROOM - CLEAN COMPACT LAYOUT
+========================================= */
+
+/* Right side */
+#codeSection {
+    height: 100% !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    overflow: hidden !important;
+}
+
+
+/* =========================================
+   SMALL QUESTION AREA
+========================================= */
+
+.question-panel {
+    flex: 0 0 105px !important;
+    height: 105px !important;
+    min-height: 105px !important;
+
+    margin: 0 !important;
+    padding: 10px 15px !important;
+
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+}
+
+.question-panel h5 {
+    margin: 0 0 5px 0 !important;
+    font-size: 18px !important;
+}
+
+/* Question shown to candidate */
+#questionDisplay {
+    height: 32px !important;
+    min-height: 32px !important;
+
+    padding: 6px 10px !important;
+
+    font-size: 13px !important;
+
+    overflow-y: auto !important;
+    box-sizing: border-box !important;
+}
+
+/* Question input + button */
+#questionControls {
+    display: flex !important;
+    align-items: center !important;
+
+    gap: 8px !important;
+
+    margin-top: 5px !important;
+}
+
+#questionInput {
+    flex: 1 !important;
+
+    height: 32px !important;
+    min-height: 32px !important;
+
+    padding: 5px 10px !important;
+
+    resize: none !important;
+
+    font-size: 13px !important;
+}
+
+#sendQuestionButton {
+    height: 32px !important;
+
+    margin: 0 !important;
+
+    padding: 4px 12px !important;
+
+    white-space: nowrap !important;
+}
+
+
+/* =========================================
+   LARGE CODE PANEL
+========================================= */
+
+#codeSection > .code-panel {
+    flex: 1 1 auto !important;
+
+    height: auto !important;
+    min-height: 0 !important;
+
+    padding: 12px 20px !important;
+
+    overflow: hidden !important;
+}
+
+
+/* =========================================
+   CODE EDITOR HEADER
+========================================= */
+
+#codeSection > .code-panel h4 {
+    margin: 0 !important;
+
+    font-size: 22px !important;
+}
+
+
+/* Description */
+#codeSection > .code-panel > p {
+    margin: 3px 0 8px 0 !important;
+
+    font-size: 14px !important;
+}
+
+
+/* =========================================
+   LANGUAGE SELECTOR
+   MOVE TO TOP RIGHT
+========================================= */
+
+#codeSection > .code-panel {
+    position: relative !important;
+}
+
+/* Hide the "Language" label */
+#codeSection > .code-panel .mb-3 label {
+    display: none !important;
+}
+
+/* Put selector at top-right */
+#codeSection > .code-panel .mb-3 {
+    position: absolute !important;
+
+    top: 12px !important;
+    right: 20px !important;
+
+    margin: 0 !important;
+
+    z-index: 10 !important;
+}
+
+#languageSelect {
+    width: 150px !important;
+
+    height: 36px !important;
+
+    padding: 4px 10px !important;
+
+    font-size: 14px !important;
+}
+
+
+/* =========================================
+   BIG CODING AREA
+========================================= */
+
+#codeEditor {
+    flex: 1 1 auto !important;
+
+    width: 100% !important;
+
+    min-height: 0 !important;
+
+    height: auto !important;
+
+    margin-top: 0 !important;
+
+    box-sizing: border-box !important;
+}
+
+
+/* =========================================
+   RUN BUTTON
+========================================= */
+
+#codeSection > .code-panel > .mt-3 {
+    margin-top: 8px !important;
+
+    flex-shrink: 0 !important;
+}
+
+
+/* =========================================
+   CONSOLE
+========================================= */
+
+#codeSection > .code-panel .console {
+    height: 105px !important;
+    min-height: 105px !important;
+
+    margin-top: 8px !important;
+
+    padding: 10px 15px !important;
+
+    flex-shrink: 0 !important;
+
+    box-sizing: border-box !important;
+}
+
+/* =========================================
+   INTERVIEWER EVALUATION
+========================================= */
+
+/* Bottom console + evaluation area */
+.interviewer-bottom-area {
+    display: flex;
+
+    width: 100%;
+
+    gap: 8px;
+
+    margin-top: 6px;
+
+    flex-shrink: 0;
+}
+
+
+/* Console takes half */
+.interviewer-bottom-area .console {
+    flex: 1;
+
+    min-width: 0;
+}
+
+
+/* Evaluation takes half */
+.evaluation-panel {
+    flex: 1;
+
+    min-width: 0;
+
+    background: #101828;
+
+    border: 1px solid #344054;
+
+    border-radius: 8px;
+
+    padding: 8px 10px;
+
+    box-sizing: border-box;
+
+    color: white;
+}
+
+
+/* Evaluation title */
+.evaluation-panel > strong {
+    display: block;
+
+    font-size: 14px;
+
+    margin-bottom: 6px;
+}
+
+
+/* Score rows */
+.evaluation-row {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 8px;
+
+    margin-bottom: 5px;
+}
+
+
+.evaluation-row label {
+    font-size: 12px;
+
+    color: #d0d5dd;
+
+    margin: 0;
+}
+
+
+/* Score input */
+.evaluation-row input {
+    width: 55px;
+
+    height: 25px;
+
+    padding: 3px 5px;
+
+    background: #1d2939;
+
+    color: white;
+
+    border: 1px solid #344054;
+
+    border-radius: 5px;
+
+    font-size: 12px;
+}
+
+
+/* Notes */
+#evaluationNotes {
+    width: 100%;
+
+    height: 35px;
+
+    padding: 5px 7px;
+
+    box-sizing: border-box;
+
+    resize: none;
+
+    background: #1d2939;
+
+    color: white;
+
+    border: 1px solid #344054;
+
+    border-radius: 5px;
+
+    font-size: 12px;
+}
+
+
+#evaluationNotes::placeholder {
+    color: #98a2b3;
+}
+
+
+/* =========================================
+   CANDIDATE
+   HIDE EVALUATION COMPLETELY
+========================================= */
+
+#evaluationPanel {
+    display: none;
+}
+    </style>
+
+</head>
+
+
+<body class="interview-room-page">
+
+
+<!-- =========================
+     TOP BAR
+========================== -->
+
+<div class="topbar">
+
+    <div class="brand">
+        Intervia
+    </div>
+
+    <div id="interviewTypeTitle">
+        Interview
+    </div>
+
+    <div class="room-id">
+        Room:
+        <span id="roomId"></span>
+    </div>
+
+</div>
+
+
+<!-- =========================
+     INTERVIEW ROOM
+========================== -->
+
+<div class="room">
+
+    <div class="row g-3">
+
+
+        <!-- =====================
+             VIDEO SECTION
+        ====================== -->
+
+        <div
+            class="col-lg-5"
+            id="videoSection"
+        >
+
+            <!-- CANDIDATE -->
+
+            <div class="video-box">
+
+                <video
+                    id="localVideo"
+                    autoplay
+                    muted
+                    playsinline
+                ></video>
+
+                <div
+                    id="videoPlaceholder"
+                    class="placeholder"
+                >
+                    Camera preview
+                </div>
+
+                <div
+    class="video-label"
+    id="localVideoLabel"
+>
+    Candidate
+</div>
+
+            </div>
+
+
+            <!-- INTERVIEWER -->
+
+           <div class="video-box mt-3">
+
+    <video
+        id="remoteVideo"
+        autoplay
+        playsinline
+    ></video>
+
+    <div
+        id="remotePlaceholder"
+        class="placeholder"
+    >
+        Waiting for interviewer...
+    </div>
+
+   <div
+    class="video-label"
+    id="remoteVideoLabel"
+>
+    Interviewer
+</div>
+
+</div>
+
+
+            <!-- CONTROLS -->
+
+            <div class="controls">
+
+                <button
+                    id="micButton"
+                    class="control-btn"
+                    type="button"
+                >
+                    🎤 Mic
+                </button>
+
+                <button
+                    id="cameraButton"
+                    class="control-btn"
+                    type="button"
+                >
+                    🎥 Camera
+                </button>
+
+                <button
+                    id="endButton"
+                    class="control-btn end-btn"
+                    type="button"
+                >
+                    End
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================
+             CODE SECTION
+        ====================== -->
+
+        <div
+            class="col-lg-7"
+            id="codeSection"
+        >
+     
+            <div class="code-panel">
+
+                <h4>
+                    💻 Collaborative Code Editor
+                </h4>
+
+               
+
+                <div class="mb-3">
+    <label for="languageSelect" class="form-label">
+        Language
+    </label>
+
+    <select
+        id="languageSelect"
+        class="form-select"
+    >
+        <option value="javascript">JavaScript</option>
+        <option value="python">Python</option>
+        <option value="java">Java</option>
+    </select>
+</div>
+
+                <textarea
+                    id="codeEditor"
+                    class="code-editor"
+                    spellcheck="false"
+                >// Write your solution here
+
+function solution() {
+
+}</textarea>
+
+
+                <div class="mt-3">
+
+<button
+    id="runButton"
+    class="btn btn-primary"
+    type="button"
+>
+    ▶ Run Code
+</button>
+
+
+                </div>
+
+
+              <!-- =========================================
+     BOTTOM AREA
+========================================= -->
+
+<div class="interviewer-bottom-area">
+
+    <!-- CONSOLE -->
+    <div class="console">
+
+        <strong>
+            Console
+        </strong>
+
+        <div id="consoleOutput">
+            Ready.
+        </div>
+
+    </div>
+
+
+    <!-- INTERVIEWER EVALUATION -->
+    <div
+        id="evaluationPanel"
+        class="evaluation-panel"
+    >
+
+        <strong>
+            📝 Candidate Evaluation
+        </strong>
+
+
+        <div class="evaluation-row">
+
+            <label>
+                Communication
+            </label>
+
+            <input
+                id="communicationScore"
+                type="number"
+                min="0"
+                max="10"
+                placeholder=" /10"
+            >
+
+        </div>
+
+
+        <div class="evaluation-row">
+
+            <label>
+                Coding Knowledge
+            </label>
+
+            <input
+                id="codingScore"
+                type="number"
+                min="0"
+                max="10"
+                placeholder=" /10"
+            >
+
+        </div>
+
+
+        <div class="evaluation-row">
+
+            <label>
+                Problem Solving
+            </label>
+
+            <input
+                id="problemSolvingScore"
+                type="number"
+                min="0"
+                max="10"
+                placeholder=" /10"
+            >
+
+        </div>
+
+
+        
+
+
+        <textarea
+            id="evaluationNotes"
+            placeholder="Additional notes..."
+        ></textarea>
+
+    </div>
+
+</div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="https://cdn.socket.io/4.8.3/socket.io.min.js"></script>
+<script>
+
+// =========================================
+// WEBRTC
+// =========================================
+
+const socket =
+    io(`https://${window.location.hostname}:5000`);
+
+const API_BASE = `https://${window.location.hostname}:5000`;
+
+let peerConnection = null;
+
+const remoteVideo =
+    document.getElementById(
+        "remoteVideo"
+    );
+
+
+
+
+// =========================================
+// SECURE INTERVIEW SESSION
+// =========================================
+
+const interviewSession =
+    JSON.parse(
+        sessionStorage.getItem(
+            "interviaCurrentInterview"
+        )
+    );
+
+// =========================================
+// BLOCK DIRECT ROOM ACCESS
+// =========================================
+
+if (
+    !interviewSession ||
+    !interviewSession.interview ||
+    !interviewSession.joinToken
+) {
+
+    alert(
+        "Invalid or expired interview session."
+    );
+
+    window.location.href =
+        "interview-join.html";
+
+    throw new Error(
+        "Interview session not found."
+    );
+}
+
+// =========================================
+// GET INTERVIEW ID FROM SESSION
+// =========================================
+
+const interviewId =
+    interviewSession.interview.id;
+
+const joinToken =
+    interviewSession.joinToken;
+
+
+// =========================================
+// INSTANT INTERVIEW TYPE LAYOUT
+// =========================================
+
+const videoSection =
+    document.getElementById("videoSection");
+
+const codeSection =
+    document.getElementById("codeSection");
+
+const sessionInterviewType =
+    interviewSession.interview.type || "General";
+
+console.log(
+    "Interview type from session:",
+    sessionInterviewType
+);
+
+
+// =========================================
+// INTERVIEW TYPE LAYOUT
+// =========================================
+
+if (
+    sessionInterviewType === "Technical" ||
+    sessionInterviewType === "HR & Behavioral"
+) {
+
+    // Show compiler
+    codeSection.style.display = "block";
+
+    // Technical / HR layout
+    videoSection.classList.remove(
+        "two-person-layout"
+    );
+
+    videoSection.classList.remove(
+        "col-lg-12"
+    );
+
+    videoSection.classList.add(
+        "col-lg-5"
+    );
+
+} else {
+
+    // Hide compiler
+    codeSection.style.display = "none";
+
+    // General / Design layout
+    videoSection.classList.remove(
+        "col-lg-5"
+    );
+
+    videoSection.classList.add(
+        "col-lg-12"
+    );
+
+    videoSection.classList.add(
+        "two-person-layout"
+    );
+}
+
+
+// =========================================
+// PARTICIPANT ROLE
+// =========================================
+
+const participantRole =
+    interviewSession.participantRole || "Candidate";
+
+console.log(
+    "Participant role:",
+    participantRole
+);
+
+
+// =========================================
+// SET VIDEO LAYOUT BASED ON ROLE
+// =========================================
+
+if (
+    participantRole === "Interviewer"
+) {
+
+    videoSection.classList.add(
+        "interviewer-layout"
+    );
+
+    videoSection.classList.remove(
+        "candidate-layout"
+    );
+
+} else {
+
+    videoSection.classList.add(
+        "candidate-layout"
+    );
+
+    videoSection.classList.remove(
+        "interviewer-layout"
+    );
+}
+
+
+// =========================================
+// SET PARTICIPANT LABELS
+// =========================================
+
+const localVideoLabel =
+    document.getElementById(
+        "localVideoLabel"
+    );
+
+const remoteVideoLabel =
+    document.getElementById(
+        "remoteVideoLabel"
+    );
+
+const remotePlaceholder =
+    document.getElementById(
+        "remotePlaceholder"
+    );
+
+
+if (
+    participantRole === "Interviewer"
+) {
+
+    localVideoLabel.textContent =
+        "Interviewer";
+
+    remoteVideoLabel.textContent =
+        "Candidate";
+
+    remotePlaceholder.textContent =
+        "Waiting for candidate...";
+
+} else {
+
+    localVideoLabel.textContent =
+        "Candidate";
+
+    remoteVideoLabel.textContent =
+        "Interviewer";
+
+    remotePlaceholder.textContent =
+        "Waiting for interviewer...";
+}
+
+
+// =========================================
+// ROLE-BASED CONTROLS
+// =========================================
+
+const endButton =
+    document.getElementById(
+        "endButton"
+    );
+
+if (
+    participantRole !== "Interviewer"
+) {
+
+    endButton.style.display =
+        "none";
+
+}
+
+// =========================================
+// INTERVIEWER EVALUATION
+// =========================================
+
+const evaluationPanel =
+    document.getElementById(
+        "evaluationPanel"
+    );
+
+if (
+    participantRole === "Interviewer"
+) {
+
+    evaluationPanel.style.display =
+        "block";
+
+}
+
+// =========================================
+// EVALUATION MARK LIMIT
+// =========================================
+
+const evaluationInputs = [
+    document.getElementById("communicationScore"),
+    document.getElementById("codingScore"),
+    document.getElementById("problemSolvingScore")
+];
+
+evaluationInputs.forEach(function(input) {
+
+    input.addEventListener("input", function() {
+
+        if (this.value > 10) {
+            this.value = 10;
+        }
+
+        if (this.value < 0) {
+            this.value = 0;
+        }
+
+    });
+
+});
+
+
+console.log(
+    "Secure interview session:",
+    interviewId
+);
+
+const localVideo =
+    document.getElementById(
+        "localVideo"
+    );
+
+let localStream =
+    null;
+// =========================================
+// STEP 1 - JOIN WEBRTC ROOM
+// =========================================
+
+if (interviewId) {
+
+    startCamera()
+        .then(function() {
+
+            socket.emit(
+                "join-room",
+                interviewId
+            );
+
+            console.log(
+                "Camera ready. Joined WebRTC room:",
+                interviewId
+            );
+
+        })
+        .catch(function(error) {
+
+            console.error(
+                "Unable to start camera:",
+                error
+            );
+
+        });
+
+}
+// =========================================
+// STEP 2 - DETECT OTHER PARTICIPANT
+// =========================================
+
+// =========================================
+// STEP 3B - SEND WEBRTC OFFER
+// =========================================
+// =========================================
+// CODE EDITOR
+// =========================================
+
+const codeEditor =
+    document.getElementById(
+        "codeEditor"
+    );
+
+// =========================================
+// LANGUAGE SELECTOR
+// =========================================
+
+const languageSelect =
+    document.getElementById("languageSelect");
+
+languageSelect.addEventListener(
+    "change",
+    function () {
+
+        if (this.value === "javascript") {
+
+            codeEditor.value =
+`function solution() {
+
+}`;
+
+        }
+
+        else if (this.value === "python") {
+
+            codeEditor.value =
+`def solution():
+    pass`;
+
+        }
+
+        else if (this.value === "java") {
+
+            codeEditor.value =
+`public class Main {
+    public static void main(String[] args) {
+       
+    }
+}`;
+
+        }
+
+        // Send language change to the other participant
+        socket.emit("language-change", {
+            roomId: interviewId,
+            language: this.value
+        });
+
+    }
+);
+
+
+// Receive language change from the other participant
+socket.on("language-change", (data) => {
+
+    if (!data || !data.language) {
+        return;
+    }
+
+    languageSelect.value = data.language;
+
+    if (data.language === "javascript") {
+
+        codeEditor.value =
+`function solution() {
+
+}`;
+
+    }
+
+    else if (data.language === "python") {
+
+        codeEditor.value =
+`def solution():
+    pass`;
+
+    }
+
+    else if (data.language === "java") {
+
+        codeEditor.value =
+`public class Main {
+    public static void main(String[] args) {
+       
+    }
+}`;
+
+    }
+
+});
+
+
+// =========================================
+// SEND CODE CHANGES
+// =========================================
+
+codeEditor.addEventListener(
+    "input",
+    () => {
+
+        console.log(
+            "Sending code:",
+            codeEditor.value
+        );
+
+        socket.emit(
+            "code-change",
+            {
+                roomId: interviewId,
+                code: codeEditor.value
+            }
+        );
+
+    }
+);
+
+
+// =========================================
+// RECEIVE CODE CHANGES
+// =========================================
+
+socket.on(
+    "code-change",
+    (code) => {
+
+        console.log(
+            "Received code:",
+            code
+        );
+
+        if (
+            codeEditor.value !== code
+        ) {
+
+            codeEditor.value = code;
+
+        }
+
+    }
+);
+socket.on(
+    "user-joined",
+    async function(socketId) {
+
+        console.log(
+            "Other participant joined:",
+            socketId
+        );
+
+
+        // Create WebRTC connection
+        const connection =
+            createPeerConnection();
+
+
+        try {
+
+            // Create offer
+            const offer =
+                await connection.createOffer();
+
+
+            // Set our offer as local description
+            await connection.setLocalDescription(
+                offer
+            );
+
+
+            // Send offer to the other participant
+            socket.emit(
+                "offer",
+                {
+
+                    roomId:
+                        interviewId,
+
+                    offer:
+                        offer
+
+                }
+            );
+
+
+            console.log(
+                "WebRTC offer sent."
+            );
+
+        } catch (error) {
+
+            console.error(
+                "Error creating WebRTC offer:",
+                error
+            );
+
+        }
+
+    }
+);
+
+// =========================================
+// RECEIVE COMPILER OUTPUT
+// =========================================
+
+socket.on(
+    "compiler-output",
+    (data) => {
+
+        const consoleOutput =
+            document.getElementById(
+                "consoleOutput"
+            );
+
+        if (
+            consoleOutput &&
+            data &&
+            typeof data.output === "string"
+        ) {
+
+            consoleOutput.textContent =
+                data.output;
+
+        }
+
+    }
+);
+
+// =========================================
+// RECEIVE INTERVIEW ENDED
+// =========================================
+
+socket.on(
+    "interview-ended",
+    () => {
+
+        console.log(
+            "Interviewer ended the interview."
+        );
+
+        /* Stop camera and microphone */
+
+        if (localStream) {
+
+            localStream
+                .getTracks()
+                .forEach(
+                    function(track) {
+                        track.stop();
+                    }
+                );
+
+        }
+
+
+        /* Close WebRTC connection */
+
+        if (peerConnection) {
+
+            peerConnection.close();
+
+            peerConnection = null;
+
+        }
+
+
+        /* Show message */
+
+        alert(
+            "The interviewer has ended the interview."
+        );
+
+
+        /* Go to dashboard */
+
+        window.location.href =
+            "dashboard.html";
+
+    }
+);
+
+// =========================================
+// STEP 3C - RECEIVE OFFER AND SEND ANSWER
+// =========================================
+
+socket.on(
+    "offer",
+    async function(offer) {
+
+        console.log(
+            "WebRTC offer received."
+        );
+
+
+        const connection =
+            createPeerConnection();
+
+
+        try {
+
+            await connection.setRemoteDescription(
+                new RTCSessionDescription(
+                    offer
+                )
+            );
+
+
+            const answer =
+                await connection.createAnswer();
+
+
+            await connection.setLocalDescription(
+                answer
+            );
+
+
+            socket.emit(
+                "answer",
+                {
+
+                    roomId:
+                        interviewId,
+
+                    answer:
+                        answer
+
+                }
+            );
+
+
+            console.log(
+                "WebRTC answer sent."
+            );
+
+        } catch (error) {
+
+            console.error(
+                "Error handling WebRTC offer:",
+                error
+            );
+
+        }
+
+    }
+);
+
+// =========================================
+// STEP 3D - RECEIVE WEBRTC ANSWER
+// =========================================
+
+socket.on(
+    "answer",
+    async function(answer) {
+
+        console.log(
+            "WebRTC answer received."
+        );
+
+
+        if (!peerConnection) {
+
+            console.error(
+                "No peer connection available."
+            );
+
+            return;
+
+        }
+
+
+        try {
+
+            await peerConnection.setRemoteDescription(
+                new RTCSessionDescription(
+                    answer
+                )
+            );
+
+
+            console.log(
+                "Remote description set successfully."
+            );
+
+        } catch (error) {
+
+            console.error(
+                "Error setting remote description:",
+                error
+            );
+
+        }
+
+    }
+);
+// =========================================
+// RECEIVE ICE CANDIDATE
+// =========================================
+
+socket.on(
+    "ice-candidate",
+    async function(candidate) {
+
+        console.log(
+            "ICE candidate received."
+        );
+
+
+        if (!peerConnection) {
+
+            console.error(
+                "Peer connection does not exist."
+            );
+
+            return;
+
+        }
+
+
+        try {
+
+            await peerConnection.addIceCandidate(
+                new RTCIceCandidate(
+                    candidate
+                )
+            );
+
+
+            console.log(
+                "ICE candidate added."
+            );
+
+        } catch (error) {
+
+            console.error(
+                "Error adding ICE candidate:",
+                error
+            );
+
+        }
+
+    }
+);
+
+/* =========================================
+   LOAD INTERVIEW FROM BACKEND
+========================================= */
+
+let currentInterview = null;
+let interviewType = "General";
+
+async function loadInterview() {
+
+    if (!interviewId) {
+
+        console.error("No interview ID found.");
+
+        document.getElementById(
+            "interviewTypeTitle"
+        ).textContent = "Interview";
+
+        return;
+
+    }
+
+    try {
+
+       const {
+    data: { session }
+} = await supabaseClient.auth.getSession();
+
+if (!session) {
+    throw new Error("Please log in before entering the interview.");
+}
+
+const response = await fetch(
+    `${API_BASE}/api/interviews/${encodeURIComponent(interviewId)}`,
+    {
+        headers: {
+            Authorization:
+                "Bearer " + session.access_token
+        }
+    }
+);
+
+        if (!response.ok) {
+
+            throw new Error(
+                `Interview not found. Server status: ${response.status}`
+            );
+
+        }
+
+        const data = await response.json();
+
+        currentInterview = data.interview;
+
+        if (!currentInterview) {
+
+            throw new Error(
+                "Interview data was not returned."
+            );
+
+        }
+
+        interviewType =
+            currentInterview.type || "General";
+
+
+        /* =====================================
+           SHOW INTERVIEW TYPE
+        ===================================== */
+
+        document.getElementById(
+            "interviewTypeTitle"
+        ).textContent =
+            interviewType + " Interview";
+
+
+        console.log(
+            "Interview loaded:",
+            currentInterview
+        );
+
+
+        /* =====================================
+           INTERVIEW LAYOUT
+        ===================================== */
+
+        const codeSection =
+            document.getElementById(
+                "codeSection"
+            );
+
+        const videoSection =
+            document.getElementById(
+                "videoSection"
+            );
+
+
+        /*
+           TECHNICAL + HR
+           SHOW COMPILER
+        */
+
+        if (
+            interviewType === "Technical" ||
+            interviewType === "HR & Behavioral"
+        ) {
+
+            codeSection.style.display = "block";
+
+            videoSection.classList.remove(
+                "col-lg-12"
+            );
+
+            videoSection.classList.remove(
+                "two-person-layout"
+            );
+
+            videoSection.classList.add(
+                "col-lg-5"
+            );
+
+            console.log(
+                `${interviewType} interview: compiler enabled`
+            );
+
+        }
+
+        /*
+           GENERAL + DESIGN
+           HIDE COMPILER
+        */
+
+        else {
+
+            codeSection.style.display = "none";
+
+            videoSection.classList.remove(
+                "col-lg-5"
+            );
+
+            videoSection.classList.add(
+                "col-lg-12"
+            );
+
+            videoSection.classList.add(
+                "two-person-layout"
+            );
+
+            console.log(
+                `${interviewType} interview: compiler disabled`
+            );
+
+        }
+
+    } catch (error) {
+
+        console.error(
+            "Unable to load interview:",
+            error
+        );
+
+        document.getElementById(
+            "interviewTypeTitle"
+        ).textContent =
+            "Interview Not Found";
+
+        alert(
+            "Unable to load this interview. Please check the Interview ID and make sure the backend server is running."
+        );
+
+    }
+
+}
+
+
+/* =========================================
+   LOAD INTERVIEW
+========================================= */
+
+loadInterview();
+/* =========================================
+   CAMERA + MICROPHONE
+========================================= */
+
+
+
+async function startCamera() {
+
+    try {
+localStream = await navigator.mediaDevices.getUserMedia({
+    video: {
+        width: {
+            ideal: 1920
+        },
+        height: {
+            ideal: 1080
+        },
+        aspectRatio: {
+            ideal: 16 / 9
+        },
+        frameRate: {
+            ideal: 30
+        },
+        facingMode: "user",
+        resizeMode: "none"
+    },
+    audio: true
+});
+        const videoTrack =
+            localStream.getVideoTracks()[0];
+
+        try {
+    const capabilities = videoTrack.getCapabilities();
+
+ if (
+    capabilities.focusMode &&
+    capabilities.focusMode.includes("continuous")
+) {
+    await videoTrack.applyConstraints({
+        advanced: [
+            {
+                focusMode: "continuous"
+            }
+        ]
+    });
+}
+
+if (
+    capabilities.sharpness
+) {
+    await videoTrack.applyConstraints({
+        advanced: [
+            {
+                sharpness:
+                    capabilities.sharpness.max
+            }
+        ]
+    });
+}
+} catch (focusError) {
+    console.log(
+        "Continuous autofocus not supported:",
+        focusError
+    );
+}
+
+        console.log(
+            "Camera settings:",
+            videoTrack.getSettings()
+        );
+
+
+
+        localVideo.srcObject =
+            localStream;
+
+        localVideo.autoplay = true;
+        localVideo.muted = true;
+        localVideo.playsInline = true;
+
+        localVideo.style.display =
+            "block";
+
+        await localVideo.play();
+
+        const videoPlaceholder =
+    document.getElementById("videoPlaceholder");
+
+if (videoPlaceholder) {
+    videoPlaceholder.style.display = "none";
+}
+
+        console.log(
+            "Camera and microphone started."
+        );
+
+    } catch (error) {
+
+        console.error(
+            "Camera/Microphone error:",
+            error
+        );
+
+        alert(
+            "Unable to access camera or microphone. Please allow camera and microphone permissions."
+        );
+    }
+}
+
+// =========================================
+// WEBRTC PEER CONNECTION
+// =========================================
+
+function createPeerConnection() {
+
+    if (peerConnection) {
+
+        return peerConnection;
+
+    }
+
+
+    peerConnection =
+        new RTCPeerConnection({
+
+            iceServers: [
+
+                {
+                    urls:
+                        "stun:stun.l.google.com:19302"
+                }
+
+            ]
+
+        });
+
+
+    // =====================================
+    // ADD CAMERA + MICROPHONE
+    // =====================================
+
+    if (localStream) {
+
+        localStream
+            .getTracks()
+            .forEach(
+                function(track) {
+
+                    peerConnection.addTrack(
+                        track,
+                        localStream
+                    );
+
+                }
+            );
+
+    }
+
+
+    // =====================================
+    // RECEIVE REMOTE VIDEO
+    // =====================================
+
+    peerConnection.ontrack =
+        function(event) {
+
+            console.log(
+                "Remote video track received."
+            );
+
+
+            if (
+                remoteVideo &&
+                event.streams[0]
+            ) {
+
+                remoteVideo.srcObject =
+                    event.streams[0];
+
+
+                remoteVideo.style.display =
+                    "block";
+
+
+                const placeholder =
+                    document.getElementById(
+                        "remotePlaceholder"
+                    );
+
+
+                if (placeholder) {
+
+                    placeholder.style.display =
+                        "none";
+
+                }
+
+
+                console.log(
+                    "Remote video connected."
+                );
+
+            }
+
+        };
+
+
+    // =====================================
+    // SEND ICE CANDIDATES
+    // =====================================
+
+    peerConnection.onicecandidate =
+        function(event) {
+
+            if (
+                event.candidate
+            ) {
+
+                socket.emit(
+                    "ice-candidate",
+                    {
+
+                        roomId:
+                            interviewId,
+
+                        candidate:
+                            event.candidate
+
+                    }
+                );
+
+
+                console.log(
+                    "ICE candidate sent."
+                );
+
+            }
+
+        };
+
+
+    // =====================================
+    // CONNECTION STATE
+    // =====================================
+
+    peerConnection.onconnectionstatechange =
+        function() {
+
+            console.log(
+                "WebRTC connection state:",
+                peerConnection.connectionState
+            );
+
+        };
+
+
+    console.log(
+        "WebRTC peer connection created."
+    );
+
+
+    return peerConnection;
+
+}
+
+
+/* =========================================
+   MICROPHONE BUTTON
+========================================= */
+
+let micEnabled =
+    true;
+
+
+document.getElementById(
+    "micButton"
+).addEventListener(
+    "click",
+    function() {
+
+        if (!localStream) {
+
+            return;
+
+        }
+
+
+        micEnabled =
+            !micEnabled;
+
+
+        localStream
+            .getAudioTracks()
+            .forEach(
+                function(track) {
+
+                    track.enabled =
+                        micEnabled;
+
+                }
+            );
+
+
+        this.textContent =
+            micEnabled
+                ? "🎤 Mic"
+                : "🔇 Mic Off";
+
+    }
+);
+
+
+/* =========================================
+   CAMERA BUTTON
+========================================= */
+
+let cameraEnabled =
+    true;
+
+
+document.getElementById(
+    "cameraButton"
+).addEventListener(
+    "click",
+    function() {
+
+        if (!localStream) {
+
+            return;
+
+        }
+
+
+        cameraEnabled =
+            !cameraEnabled;
+
+
+        localStream
+            .getVideoTracks()
+            .forEach(
+                function(track) {
+
+                    track.enabled =
+                        cameraEnabled;
+
+                }
+            );
+
+
+        this.textContent =
+            cameraEnabled
+                ? "🎥 Camera"
+                : "📷 Camera Off";
+
+    }
+);
+
+
+/* =========================================
+   RUN CODE
+========================================= */
+
+document.getElementById(
+    "runButton"
+).addEventListener(
+    "click",
+    async function(event) {
+
+        event.preventDefault();
+
+        console.log(
+            "RUN CODE CLICKED:",
+            new Date().toISOString()
+        );
+
+        const code =
+            document.getElementById(
+                "codeEditor"
+            ).value;
+
+        const consoleOutput =
+            document.getElementById(
+                "consoleOutput"
+            );
+
+        const runButton =
+            document.getElementById(
+                "runButton"
+            );
+
+        if (!code.trim()) {
+
+            consoleOutput.textContent =
+                "Please write some code first.";
+
+            return;
+        }
+
+        runButton.disabled = true;
+
+        consoleOutput.textContent =
+            "Running code...";
+
+        try {
+
+            const response =
+                await fetch(
+                    `${API_BASE}/api/run-code`,
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "application/json"
+                        },
+body: JSON.stringify({
+    code: code,
+    language: languageSelect.value
+})
+                    }
+                );
+
+           const result =
+    await response.json();
+
+console.log("Compiler response:", result);
+console.log("Compiler success:", result.success);
+console.log("Compiler output:", result.output);
+
+let compilerOutput = "";
+
+if (result.success === false) {
+
+    compilerOutput =
+        "❌ " +
+        (result.output ||
+        "Code execution failed.");
+
+} else {
+
+    compilerOutput =
+        result.output ||
+        "Code executed successfully with no output.";
+
+}
+
+
+/* Show output on this page */
+
+consoleOutput.textContent =
+    compilerOutput;
+
+
+/* Send output to the other participant */
+
+socket.emit(
+    "compiler-output",
+    {
+        roomId: interviewId,
+        output: compilerOutput
+    }
+);
+
+        } catch (error) {
+
+            console.error(
+                "Compiler error:",
+                error
+            );
+
+        const compilerOutput =
+    "Unable to connect to the compiler backend.";
+
+consoleOutput.textContent =
+    compilerOutput;
+
+
+/* Send error to the other participant */
+
+socket.emit(
+    "compiler-output",
+    {
+        roomId: interviewId,
+        output: compilerOutput
+    }
+);
+
+        } finally {
+
+            runButton.disabled = false;
+
+        }
+
+    }
+);
+
+
+
+
+
+/* =========================================
+   END INTERVIEW
+========================================= */
+
+document.getElementById(
+    "endButton"
+).addEventListener(
+    "click",
+    async function() {
+
+        if (!interviewId) {
+
+            alert(
+                "Interview ID not found."
+            );
+
+            return;
+
+        }
+
+
+        /* =========================================
+           STOP CAMERA + MICROPHONE
+        ========================================= */
+
+        if (localStream) {
+
+            localStream
+                .getTracks()
+                .forEach(
+                    function(track) {
+
+                        track.stop();
+
+                    }
+                );
+
+        }
+
+
+        /* =========================================
+           MARK INTERVIEW AS COMPLETED
+        ========================================= */
+
+        try {
+
+   const interviewSession =
+    JSON.parse(
+        sessionStorage.getItem(
+            "interviaCurrentInterview"
+        )
+    );
+
+if (
+    !interviewSession ||
+    !interviewSession.joinToken
+) {
+
+    throw new Error(
+        "Interview session not found."
+    );
+
+}
+
+const joinToken =
+    interviewSession.joinToken;
+
+
+const communicationScore =
+    document.getElementById(
+        "communicationScore"
+    ).value;
+
+const codingScore =
+    document.getElementById(
+        "codingScore"
+    ).value;
+
+const problemSolvingScore =
+    document.getElementById(
+        "problemSolvingScore"
+    ).value;
+
+const evaluationNotes =
+    document.getElementById(
+        "evaluationNotes"
+    ).value.trim();
+
+
+const {
+    data: {
+        session
+    }
+} = await supabaseClient.auth.getSession();
+
+
+if (
+    !session ||
+    !session.access_token
+) {
+
+    throw new Error(
+        "Your login session has expired. Please login again."
+    );
+
+}
+
+
+const response =
+    await fetch(
+        `${API_BASE}/api/interviews/end/` +
+        encodeURIComponent(
+            joinToken
+        ),
+        {
+            method: "POST",
+
+            headers: {
+                "Content-Type":
+                    "application/json",
+
+                "Authorization":
+                    "Bearer " +
+                    session.access_token
+            },
+
+            body:
+                JSON.stringify({
+                    communicationScore:
+                        communicationScore,
+
+                    codingScore:
+                        codingScore,
+
+                    problemSolvingScore:
+                        problemSolvingScore,
+
+                    evaluationNotes:
+                        evaluationNotes
+                })
+        }
+    );
+
+
+            const result =
+                await response.json();
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    result.message ||
+                    "Unable to complete interview."
+                );
+
+            }
+
+
+            console.log(
+                "Interview completed:",
+                result.interview
+            );
+
+            socket.emit(
+    "interview-ended",
+    {
+        roomId: interviewId
+    }
+);
+
+
+            alert(
+                "Interview ended successfully."
+            );
+
+
+            /* =========================================
+               GO TO DASHBOARD
+            ========================================= */
+
+            window.location.href =
+                "dashboard.html";
+
+
+        } catch (error) {
+
+            console.error(
+                "End interview error:",
+                error
+            );
+
+
+            alert(
+                "Unable to complete interview.\n\n" +
+                error.message
+            );
+
+        }
+
+    }
+);
+
+
+
+</script>
+
+</body>
+
+</html>

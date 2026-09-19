@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Learning Resources — Intervia</title>
+
+
+    <!-- Google Font -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- Your existing stylesheet -->
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+            margin: 0;
+
+            font-family: "Inter", sans-serif;
+
+            background: #f8fafc;
+
+            color: #0f172a;
+        }
+
+
+        .learning-page {
+
+            min-height: 100vh;
+
+            padding:
+                35px
+                20px
+                70px;
+
+        }
+
+
+        .learning-container {
+
+            width:
+                min(1100px, 100%);
+
+            margin: 0 auto;
+
+        }
+
+
+        /* =========================================
+           BACK BUTTON
+        ========================================== */
+
+        .back-button {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            margin-bottom: 35px;
+
+            border: none;
+
+            background: transparent;
+
+            color: #2563eb;
+
+            font-family: inherit;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+        }
+
+
+        .back-button:hover {
+
+            color: #1d4ed8;
+
+        }
+
+
+        /* =========================================
+           HEADER
+        ========================================== */
+
+        .learning-header {
+
+            margin-bottom: 40px;
+
+        }
+
+
+        .learning-label {
+
+            display: inline-block;
+
+            margin-bottom: 12px;
+
+            color: #2563eb;
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            letter-spacing: 2px;
+
+        }
+
+
+        .learning-header h1 {
+
+            margin: 0 0 14px;
+
+            font-size:
+                clamp(32px, 5vw, 52px);
+
+            line-height: 1.1;
+
+            letter-spacing: -1.5px;
+
+        }
+
+
+        .learning-header p {
+
+            max-width: 700px;
+
+            margin: 0;
+
+            color: #64748b;
+
+            font-size: 16px;
+
+            line-height: 1.7;
+
+        }
+
+
+        /* =========================================
+           RESOURCE GRID
+        ========================================== */
+
+        .resource-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 20px;
+
+        }
+
+
+        /* =========================================
+           RESOURCE CARD
+        ========================================== */
+
+        .resource-card {
+
+            padding: 26px;
+
+            border:
+                1px solid #e2e8f0;
+
+            border-radius: 18px;
+
+            background: #ffffff;
+
+            box-shadow:
+                0 15px 40px
+                rgba(15, 23, 42, 0.05);
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease,
+                border-color 0.2s ease;
+
+        }
+
+
+        .resource-card:hover {
+
+            transform:
+                translateY(-3px);
+
+            border-color:
+                #bfdbfe;
+
+            box-shadow:
+                0 20px 45px
+                rgba(15, 23, 42, 0.08);
+
+        }
+
+
+        .resource-top {
+
+            display: flex;
+
+            align-items: flex-start;
+
+            justify-content:
+                space-between;
+
+            gap: 15px;
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .resource-icon {
+
+            display: grid;
+
+            place-items: center;
+
+            width: 50px;
+
+            height: 50px;
+
+            border-radius: 13px;
+
+            background: #eff6ff;
+
+            color: #2563eb;
+
+            font-size: 22px;
+
+        }
+
+
+        .resource-card h2 {
+
+            margin: 0 0 8px;
+
+            font-size: 21px;
+
+        }
+
+
+        .resource-card p {
+
+            margin: 0;
+
+            color: #64748b;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+
+        }
+
+
+        /* =========================================
+           RESOURCE LINKS
+        ========================================== */
+
+        .resource-links {
+
+            display: grid;
+
+            gap: 10px;
+
+            margin-top: 22px;
+
+        }
+
+
+        .resource-link {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content:
+                space-between;
+
+            gap: 15px;
+
+            padding: 13px 15px;
+
+            border:
+                1px solid #e2e8f0;
+
+            border-radius: 10px;
+
+            background: #f8fafc;
+
+            color: #0f172a;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            transition:
+                background 0.2s ease,
+                border-color 0.2s ease;
+
+        }
+
+
+        .resource-link:hover {
+
+            background: #eff6ff;
+
+            border-color:
+                #93c5fd;
+
+        }
+
+
+        .resource-link span:last-child {
+
+            color: #2563eb;
+
+            font-size: 16px;
+
+        }
+
+
+        /* =========================================
+           FOOTER NOTE
+        ========================================== */
+
+        .learning-note {
+
+            margin-top: 35px;
+
+            padding: 20px;
+
+            border:
+                1px solid #dbeafe;
+
+            border-radius: 14px;
+
+            background: #eff6ff;
+
+            color: #1e40af;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+
+        }
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================== */
+
+        @media (max-width: 750px) {
+
+            .learning-page {
+
+                padding:
+                    25px
+                    15px
+                    50px;
+
+            }
+
+
+            .resource-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .resource-card {
+
+                padding: 21px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <main class="learning-page">
+
+        <div class="learning-container">
+
+
+            <!-- BACK -->
+
+            <button
+                class="back-button"
+                type="button"
+                onclick="goBackToLearn()"
+            >
+
+                ← Back to Learn & Practice
+
+            </button>
+
+
+
+            <!-- HEADER -->
+
+            <header class="learning-header">
+
+                <span class="learning-label">
+
+                    LEARNING RESOURCES
+
+                </span>
+
+
+                <h1>
+
+                    Learn from trusted resources.
+
+                </h1>
+
+
+                <p>
+
+                    Explore carefully selected tutorials,
+                    references and learning resources from
+                    established educational platforms.
+                    Learn the concepts, then return to
+                    Intervia to practice them.
+
+                </p>
+
+            </header>
+
+
+
+            <!-- RESOURCE CARDS -->
+
+            <section class="resource-grid">
+
+
+                <!-- HTML -->
+
+                <article class="resource-card">
+
+                    <div class="resource-top">
+
+                        <div>
+
+                            <h2>HTML</h2>
+
+                            <p>
+                                Learn the structure and
+                                fundamentals of web pages.
+                            </p>
+
+                        </div>
+
+                        <div class="resource-icon">
+                            &lt;&gt;
+                        </div>
+
+                    </div>
+
+
+                    <div class="resource-links">
+
+                        <a
+                            class="resource-link"
+                            href="https://www.w3schools.com/html/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+
+                            <span>
+                                W3Schools HTML Tutorial
+                            </span>
+
+                            <span>↗</span>
+
+                        </a>
+
+
+                        <a
+                            class="resource-link"
+                            href="https://www.geeksforgeeks.org/html/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+
+                            <span>
+                                GeeksforGeeks HTML
+                            </span>
+
+                            <span>↗</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- CSS -->
+
+                <article class="resource-card">
+
+                    <div class="resource-top">
+
+                        <div>
+
+                            <h2>CSS</h2>
+
+                            <p>
+                                Learn styling, layouts,
+                                responsive design and more.
+                            </p>
+
+                        </div>
+
+                        <div class="resource-icon">
+                            #
+                        </div>
+
+                    </div>
+
+
+                    <div class="resource-links">
+
+                        <a
+                            class="resource-link"
+                            href="https://www.w3schools.com/css/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+
+                            <span>
+                                W3Schools CSS Tutorial
+                            </span>
+
+                            <span>↗</span>
+
+                        </a>
+
+
+                        <a
+                            class="resource-link"
+                            href="https://www.geeksforgeeks.org/css/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+
+                            <span>
+                                GeeksforGeeks CSS
+                            </span>
+
+                            <span>↗</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- JAVASCRIPT -->
+
+                <article class="resource-card">
+
+                    <div class="resource-top">
+
+                        <div>
+
+                            <h2>JavaScript</h2>
+
+                            <p>
+                                Learn programming concepts
+                                and browser interactivity.
+                            </p>
+
+                        </div>
+
+                        <div class="resource-icon">
+                            JS
+                        </div>
+
+                    </div>
+
+
+                    <div class="resource-links">
+
+                        <a
+                            class="resource-link"
+                            href="https://www.w3schools.com/js/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+
+                            <span>
+                                W3Schools JavaScript
+                            </span>
+
+                            <span>↗</span>
+
+                        </a>
+
+
+                        <a
+                            class="resource-link"
+                            href="https://www.geeksforgeeks.org/javascript/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+
+                            <span>
+                                GeeksforGeeks JavaScript
+                            </span>
+
+                            <span>↗</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- JAVA -->
+
+                <article class="resource-card">
+
+                    <div class="resource-top">
+
+                        <div>
+
+                            <h2>Java</h2>
+
+                            <p>
+                                Learn Java programming,
+                                OOP and core concepts.
+                            </p>
+
+                        </div>
+
+                        <div class="resource-icon">
+                            ☕
+                        </div>
+
+                    </div>
+
+
+                    <div class="resource-links">
+
+                        <a
+                            class="resource-link"
+                            href="https://www.w3schools.com/java/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+
+                            <span>
+                                W3Schools Java
+                            </span>
+
+                            <span>↗</span>
+
+                        </a>
+
+
+                        <a
+                            class="resource-link"
+                            href="https://www.geeksforgeeks.org/java/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+
+                            <span>
+                                GeeksforGeeks Java
+                            </span>
+
+                            <span>↗</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- PYTHON -->
+
+                <article class="resource-card">
+
+                    <div class="resource-top">
+
+                        <div>
+
+                            <h2>Python</h2>
+
+                            <p>
+                                Learn Python programming
+                                from fundamentals onward.
+                            </p>
+
+                        </div>
+
+                        <div class="resource-icon">
+                            Py
+                        </div>
+
+                    </div>
+
+
+                    <div class="resource-links">
+
+                        <a
+                            class="resource-link"
+                            href="https://www.w3schools.com/python/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+
+                            <span>
+                                W3Schools Python
+                            </span>
+
+                            <span>↗</span>
+
+                        </a>
+
+
+                        <a
+                            class="resource-link"
+                            href="https://www.geeksforgeeks.org/python-programming-language/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+
+                            <span>
+                                GeeksforGeeks Python
+                            </span>
+
+                            <span>↗</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- SQL -->
+
+                <article class="resource-card">
+
+                    <div class="resource-top">
+
+                        <div>
+
+                            <h2>SQL</h2>
+
+                            <p>
+                                Learn queries, databases and
+                                relational data concepts.
+                            </p>
+
+                        </div>
+
+                        <div class="resource-icon">
+                            DB
+                        </div>
+
+                    </div>
+
+
+                    <div class="resource-links">
+
+                        <a
+                            class="resource-link"
+                            href="https://www.w3schools.com/sql/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+
+                            <span>
+                                W3Schools SQL
+                            </span>
+
+                            <span>↗</span>
+
+                        </a>
+
+
+                        <a
+                            class="resource-link"
+                            href="https://www.geeksforgeeks.org/sql/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+
+                            <span>
+                                GeeksforGeeks SQL
+                            </span>
+
+                            <span>↗</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- DSA -->
+
+                <article class="resource-card">
+
+                    <div class="resource-top">
+
+                        <div>
+
+                            <h2>DSA</h2>
+
+                            <p>
+                                Study data structures,
+                                algorithms and problem solving.
+                            </p>
+
+                        </div>
+
+                        <div class="resource-icon">
+                            DS
+                        </div>
+
+                    </div>
+
+
+                    <div class="resource-links">
+
+                        <a
+                            class="resource-link"
+                            href="https://www.w3schools.com/dsa/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+
+                            <span>
+                                W3Schools DSA
+                            </span>
+
+                            <span>↗</span>
+
+                        </a>
+
+
+                        <a
+                            class="resource-link"
+                            href="https://www.geeksforgeeks.org/data-structures/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+
+                            <span>
+                                GeeksforGeeks DSA
+                            </span>
+
+                            <span>↗</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- DBMS -->
+
+                <article class="resource-card">
+
+                    <div class="resource-top">
+
+                        <div>
+
+                            <h2>DBMS</h2>
+
+                            <p>
+                                Learn databases, normalization,
+                                keys and database concepts.
+                            </p>
+
+                        </div>
+
+                        <div class="resource-icon">
+                            DB
+                        </div>
+
+                    </div>
+
+
+                    <div class="resource-links">
+
+                        <a
+                            class="resource-link"
+                            href="https://www.geeksforgeeks.org/dbms/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+
+                            <span>
+                                GeeksforGeeks DBMS
+                            </span>
+
+                            <span>↗</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- OPERATING SYSTEMS -->
+
+                <article class="resource-card">
+
+                    <div class="resource-top">
+
+                        <div>
+
+                            <h2>Operating Systems</h2>
+
+                            <p>
+                                Study processes, memory,
+                                scheduling and OS concepts.
+                            </p>
+
+                        </div>
+
+                        <div class="resource-icon">
+                            OS
+                        </div>
+
+                    </div>
+
+
+                    <div class="resource-links">
+
+                        <a
+                            class="resource-link"
+                            href="https://www.geeksforgeeks.org/operating-systems/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+
+                            <span>
+                                GeeksforGeeks OS
+                            </span>
+
+                            <span>↗</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- COMPUTER NETWORKS -->
+
+                <article class="resource-card">
+
+                    <div class="resource-top">
+
+                        <div>
+
+                            <h2>Computer Networks</h2>
+
+                            <p>
+                                Learn networking fundamentals,
+                                protocols and communication.
+                            </p>
+
+                        </div>
+
+                        <div class="resource-icon">
+                            CN
+                        </div>
+
+                    </div>
+
+
+                    <div class="resource-links">
+
+                        <a
+                            class="resource-link"
+                            href="https://www.geeksforgeeks.org/computer-network-tutorials/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+
+                            <span>
+                                GeeksforGeeks Networks
+                            </span>
+
+                            <span>↗</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- REACT -->
+
+                <article class="resource-card">
+
+                    <div class="resource-top">
+
+                        <div>
+
+                            <h2>React</h2>
+
+                            <p>
+                                Learn component-based
+                                frontend development.
+                            </p>
+
+                        </div>
+
+                        <div class="resource-icon">
+                            ⚛
+                        </div>
+
+                    </div>
+
+
+                    <div class="resource-links">
+
+                        <a
+                            class="resource-link"
+                            href="https://www.w3schools.com/react/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+
+                            <span>
+                                W3Schools React
+                            </span>
+
+                            <span>↗</span>
+
+                        </a>
+
+
+                        <a
+                            class="resource-link"
+                            href="https://www.geeksforgeeks.org/reactjs/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+
+                            <span>
+                                GeeksforGeeks React
+                            </span>
+
+                            <span>↗</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- BOOTSTRAP -->
+
+                <article class="resource-card">
+
+                    <div class="resource-top">
+
+                        <div>
+
+                            <h2>Bootstrap</h2>
+
+                            <p>
+                                Learn responsive UI components
+                                and layout utilities.
+                            </p>
+
+                        </div>
+
+                        <div class="resource-icon">
+                            B
+                        </div>
+
+                    </div>
+
+
+                    <div class="resource-links">
+
+                        <a
+                            class="resource-link"
+                            href="https://www.w3schools.com/bootstrap5/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+
+                            <span>
+                                W3Schools Bootstrap
+                            </span>
+
+                            <span>↗</span>
+
+                        </a>
+
+
+                        <a
+                            class="resource-link"
+                            href="https://www.geeksforgeeks.org/bootstrap/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+
+                            <span>
+                                GeeksforGeeks Bootstrap
+                            </span>
+
+                            <span>↗</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+            </section>
+
+
+
+            <!-- NOTE -->
+
+            <div class="learning-note">
+
+                <strong>
+                    How Intervia works:
+                </strong>
+
+                Choose a topic above and learn from
+                the external resource. When you're ready,
+                return to Intervia and use the Practice
+                section to test your knowledge.
+
+            </div>
+
+
+        </div>
+
+    </main>
+
+
+
+    <script>
+
+        function goBackToLearn() {
+
+            window.location.href =
+                "learn.html";
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>

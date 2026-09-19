@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Intervia is an independent platform to learn, practice, conduct and evaluate interviews."
+    >
+
+    <title>Intervia — Learn. Practice. Interview.</title>
+
+
+    <!-- Google Fonts -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- Main CSS -->
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+</head>
+
+
+<body>
+
+<!-- ==================================================
+     NAVIGATION
+================================================== -->
+
+<header class="navbar" id="navbar">
+
+    <div class="container nav-container">
+
+        <!-- LOGO -->
+
+        <a href="index.html" class="logo">
+
+            <span class="logo-mark">
+                I
+            </span>
+
+            <span class="logo-text">
+                intervia
+            </span>
+
+        </a>
+
+
+        <!-- NAVIGATION LINKS -->
+
+        <nav class="nav-menu" id="navMenu">
+
+            <a
+                href="learn.html"
+                class="nav-link"
+            >
+                Learn & Practice
+            </a>
+
+
+           
+
+
+            <a
+                href="#interview-types"
+                class="nav-link"
+            >
+                Interview Types
+            </a>
+
+
+         <div class="mobile-nav-actions" id="mobileGuestActions">
+
+    <a
+        href="login.html"
+        class="btn btn-text"
+    >
+        Login
+    </a>
+
+    <a
+        href="signup.html"
+        class="btn btn-primary"
+    >
+        Sign Up
+    </a>
+
+    <button
+        class="btn btn-secondary"
+        onclick="openJoinModal()"
+        type="button"
+    >
+        Join Interview
+    </button>
+
+    <button
+        class="btn btn-primary"
+        onclick="startInterview()"
+        type="button"
+    >
+        Get Started
+    </button>
+
+</div>
+
+<div
+    class="mobile-nav-actions"
+    id="mobileProfileActions"
+    style="display:none;"
+>
+    <button
+        id="mobileProfileButton"
+        class="btn btn-primary"
+        onclick="openProfile()"
+        type="button"
+    >
+        Profile
+    </button>
+</div>
+        </nav>
+
+
+        <!-- DESKTOP ACTIONS -->
+
+        <div class="nav-actions desktop-main-actions">
+
+            <!-- ======================================
+                 LOGGED OUT
+            ======================================= -->
+
+            <div
+                id="guestActions"
+                class="guest-actions"
+            >
+
+                <a
+                    href="login.html"
+                    class="btn btn-text"
+                >
+                    Login
+                </a>
+
+                <a
+                    href="signup.html"
+                    class="btn btn-primary btn-small"
+                >
+                    Sign Up
+                </a>
+
+            </div>
+
+
+            <!-- ======================================
+                 EXISTING ACTIONS
+            ======================================= -->
+
+            <div
+                id="mainActions"
+                class="main-actions"
+            >
+
+                <button
+                    class="btn btn-text"
+                    onclick="openJoinModal()"
+                    type="button"
+                >
+                    Join Interview
+                </button>
+
+                <button
+                    class="btn btn-primary btn-small"
+                    onclick="startInterview()"
+                    type="button"
+                >
+                    Get Started
+                </button>
+
+            </div>
+
+
+            <!-- ======================================
+                 LOGGED-IN USER
+            ======================================= -->
+
+            <div
+                class="user-profile"
+                id="userProfile"
+                style="display:none;"
+            >
+
+                <!-- ONLY AVATAR IS SHOWN -->
+
+                <button
+                    class="user-avatar"
+                    id="userAvatar"
+                    type="button"
+                    title="Open profile"
+                    aria-label="Open profile"
+                >
+                    U
+                </button>
+
+
+                <!-- USER DROPDOWN -->
+
+                <div
+                    class="user-dropdown"
+                    id="userDropdown"
+                >
+
+                    <div class="dropdown-user">
+
+                        <div
+                            class="dropdown-avatar"
+                            id="dropdownAvatar"
+                        >
+                            U
+                        </div>
+
+
+                        <div class="dropdown-user-text">
+
+                            <strong
+                                id="dropdownName"
+                            >
+                                User
+                            </strong>
+
+                            <span
+                                id="dropdownEmail"
+                            >
+                                user@example.com
+                            </span>
+
+                            <small
+                                id="dropdownRole"
+                            >
+                                Student
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="dropdown-divider"></div>
+
+
+                    <button
+                        type="button"
+                        id="profileButton"
+                        class="dropdown-action"
+                    >
+                        Profile
+                    </button>
+
+
+                    <a
+                        href="learn.html"
+                        class="dropdown-action"
+                    >
+                        Learn &amp; Practice
+                    </a>
+
+
+                    <button
+                        type="button"
+                        class="dropdown-action logout-action"
+                        onclick="logout()"
+                    >
+                        Logout
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- MOBILE MENU BUTTON -->
+
+        <button
+            class="mobile-menu-btn"
+            id="mobileMenuBtn"
+            aria-label="Open navigation menu"
+            type="button"
+        >
+
+            <span></span>
+
+            <span></span>
+
+            <span></span>
+
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- ==================================================
+     MAIN CONTENT
+================================================== -->
+
+<main>
+
+
+
+<!-- ==================================================
+     HERO SECTION
+================================================== -->
+
+<section class="hero">
+
+    <div class="hero-grid"></div>
+
+
+    <div class="container hero-container">
+
+
+        <!-- HERO CONTENT -->
+
+        <div class="hero-content">
+
+
+            <div class="eyebrow">
+
+                <span class="status-dot"></span>
+
+                The complete interview workspace
+
+            </div>
+
+
+
+            <h1>
+
+                Learn. Practice.
+
+                <span>
+                    Interview. Grow.
+                </span>
+
+            </h1>
+
+
+
+            <p class="hero-description">
+
+                Prepare for interviews, practice realistic
+                questions, conduct professional interviews and
+                evaluate performance — all from one independent
+                platform.
+
+            </p>
+
+
+
+            <div class="hero-actions">
+
+
+                <!-- CREATE INTERVIEW -->
+
+                <button
+                    class="btn btn-primary btn-large"
+                    onclick="startInterview()"
+                >
+
+                    Get Started
+
+                    <span class="arrow">
+                        →
+                    </span>
+
+                </button>
+
+
+
+                <!-- GO TO LEARN PAGE -->
+
+                <a
+                    href="learn.html"
+                    class="btn btn-outline btn-large"
+                >
+
+                    Start Practicing
+
+                </a>
+
+            </div>
+
+
+
+            <div class="hero-trust">
+
+
+                <div class="trust-item">
+
+                    <span>✓</span>
+
+                    Learn at your pace
+
+                </div>
+
+
+                <div class="trust-item">
+
+                    <span>✓</span>
+
+                    Practice realistically
+
+                </div>
+
+
+                <div class="trust-item">
+
+                    <span>✓</span>
+
+                    Conduct real interviews
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ==================================================
+             INTERVIEW PREVIEW
+        ================================================== -->
+
+        <div class="hero-preview">
+
+            <div class="preview-glow"></div>
+
+
+            <div class="interview-window">
+
+
+                <!-- WINDOW HEADER -->
+
+                <div class="window-header">
+
+
+                    <div class="window-title">
+
+
+                        <div class="window-status"></div>
+
+
+                        <div>
+
+                            <strong>
+                                Frontend Interview
+                            </strong>
+
+                            <span>
+                                Live interview room
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="window-timer">
+                        32:14
+                    </div>
+
+                </div>
+
+
+
+                <!-- WINDOW BODY -->
+
+                <div class="window-body">
+
+
+                    <!-- VIDEO AREA -->
+
+                    <div class="video-area">
+
+
+                        <!-- INTERVIEWER -->
+
+                        <div class="video-card interviewer-video">
+
+
+                            <div class="avatar avatar-purple">
+                                AS
+                            </div>
+
+
+                            <div class="video-name">
+                                Alex Smith
+                            </div>
+
+
+                            <div class="video-label">
+                                Interviewer
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- CANDIDATE -->
+
+                        <div class="video-card candidate-video">
+
+
+                            <div class="avatar avatar-blue">
+                                JW
+                            </div>
+
+
+                            <div class="video-name">
+                                Jordan Williams
+                            </div>
+
+
+                            <div class="video-label">
+                                Candidate
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- QUESTION PANEL -->
+
+                    <div class="question-panel">
+
+
+                        <div class="question-top">
+
+                            <span class="question-number">
+                                QUESTION 03 / 05
+                            </span>
+
+
+                            <span class="question-time">
+                                06:42
+                            </span>
+
+                        </div>
+
+
+
+                        <h3>
+
+                            How would you design a
+                            scalable authentication system?
+
+                        </h3>
+
+
+
+                        <div class="question-tags">
+
+                            <span>
+                                System Design
+                            </span>
+
+
+                            <span>
+                                Technical
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- WINDOW FOOTER -->
+
+                <div class="window-footer">
+
+
+                    <div class="meeting-controls">
+
+
+                        <button
+                            class="control-button"
+                            type="button"
+                        >
+                            🎤
+                        </button>
+
+
+                        <button
+                            class="control-button"
+                            type="button"
+                        >
+                            📹
+                        </button>
+
+
+                        <button
+                            class="control-button"
+                            type="button"
+                        >
+                            🖥
+                        </button>
+
+
+                        <button
+                            class="control-button"
+                            type="button"
+                        >
+                            💬
+                        </button>
+
+                    </div>
+
+
+
+                    <button
+                        class="end-button"
+                        type="button"
+                    >
+                        End Interview
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==================================================
+     PLATFORM INTRODUCTION
+================================================== -->
+
+<section class="trust-section">
+
+    <div class="container">
+
+
+        <p class="trust-heading">
+
+            One platform for the complete interview journey
+
+        </p>
+
+
+
+        <div class="trust-types">
+
+
+            <span>
+                LEARN
+            </span>
+
+
+            <span>
+                PRACTICE
+            </span>
+
+
+            
+
+
+            <span>
+                INTERVIEW
+            </span>
+
+
+            <span>
+                EVALUATE
+            </span>
+
+
+            <span>
+                IMPROVE
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+
+
+
+<!-- ==================================================
+     INTERVIEW TYPES
+================================================== -->
+
+<section
+    class="section types-section"
+    id="interview-types"
+>
+
+    <div class="container">
+
+
+        <div class="section-heading centered">
+
+
+            <div class="section-label">
+                ONE PLATFORM
+            </div>
+
+
+            <h2>
+                One platform. Any interview.
+            </h2>
+
+
+            <p>
+
+                Prepare for and conduct different types
+                of interviews in one place.
+
+            </p>
+
+        </div>
+
+
+
+        <div class="types-grid">
+
+
+            <!-- TYPE 1 -->
+
+            <div class="type-card" onclick="window.location.href='interview-create.html?type=Technical'">
+
+
+                <div class="type-number">
+                    01
+                </div>
+
+
+                <div class="type-icon">
+                    ⌘
+                </div>
+
+
+                <h3>
+                    Technical
+                </h3>
+
+
+                <p>
+
+                    Assess technical knowledge, coding
+                    and problem-solving skills.
+
+                </p>
+
+
+                <span class="type-arrow">
+                    →
+                </span>
+
+            </div>
+
+
+
+            <!-- TYPE 2 -->
+
+            <div class="type-card" onclick="window.location.href='interview-create.html?type=HR%20%26%20Behavioral'">
+
+
+                <div class="type-number">
+                    02
+                </div>
+
+
+                <div class="type-icon">
+                    ◌
+                </div>
+
+
+                <h3>
+                    HR & Behavioral
+                </h3>
+
+
+                <p>
+
+                    Understand communication, experience
+                    and professional behavior.
+
+                </p>
+
+
+                <span class="type-arrow">
+                    →
+                </span>
+
+            </div>
+
+
+
+            <!-- TYPE 3 -->
+
+           <div class="type-card" onclick="window.location.href='interview-create.html?type=Design'">
+
+
+                <div class="type-number">
+                    03
+                </div>
+
+
+                <div class="type-icon">
+                    ✦
+                </div>
+
+
+                <h3>
+                    Design
+                </h3>
+
+
+                <p>
+
+                    Discuss portfolios, creative thinking
+                    and design decisions.
+
+                </p>
+
+
+                <span class="type-arrow">
+                    →
+                </span>
+
+            </div>
+
+
+
+            <!-- TYPE 4 -->
+
+            <div class="type-card" onclick="window.location.href='interview-create.html?type=General'">
+
+
+                <div class="type-number">
+                    04
+                </div>
+
+
+                <div class="type-icon">
+                    ✎
+                </div>
+
+
+                <h3>
+                    General
+                </h3>
+
+
+                <p>
+
+                    Build your own interview using
+                    customizable questions.
+
+                </p>
+
+
+                <span class="type-arrow">
+                    →
+                </span>
+
+            </div>
+
+
+
+    
+        </div>
+</section>
+
+
+
+
+
+<!-- ==================================================
+     WHY INTERVIA
+================================================== -->
+
+<section class="section why-section">
+
+    <div class="container">
+
+
+        <div class="why-wrapper">
+
+
+            <!-- WHY CONTENT -->
+
+            <div class="why-content">
+
+
+                <div class="section-label">
+                    WHY INTERVIA?
+                </div>
+
+
+                <h2>
+
+                    Not just a meeting.
+
+                    <span>
+                        Not just an assessment.
+                    </span>
+
+                </h2>
+
+
+                <p>
+
+                    Video platforms help people communicate.
+                    Learning platforms help people prepare.
+                    Assessment tools help people evaluate.
+
+                    Intervia brings the complete interview
+                    journey into one focused workspace.
+
+                </p>
+
+
+
+                <div class="why-flow">
+
+
+                    <!-- 01 -->
+
+                    <div class="flow-item">
+
+
+                        <span class="flow-number">
+                            01
+                        </span>
+
+
+                        <div>
+
+                            <strong>
+                                Learn
+                            </strong>
+
+
+                            <small>
+                                Build your interview knowledge.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="flow-arrow">
+                        →
+                    </div>
+
+
+
+                    <!-- 02 -->
+
+                    <div class="flow-item">
+
+
+                        <span class="flow-number">
+                            02
+                        </span>
+
+
+                        <div>
+
+                            <strong>
+                                Practice
+                            </strong>
+
+
+                            <small>
+                                Improve through questions.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="flow-arrow">
+                        →
+                    </div>
+
+
+
+                    <!-- 03 -->
+
+                    <div class="flow-item">
+
+
+                        <span class="flow-number">
+                            03
+                        </span>
+
+
+                        <div>
+
+                            <strong>
+                                Interview
+                            </strong>
+
+
+                            <small>
+                                Conduct real conversations.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="flow-arrow">
+                        →
+                    </div>
+
+
+
+                    <!-- 04 -->
+
+                    <div class="flow-item">
+
+
+                        <span class="flow-number">
+                            04
+                        </span>
+
+
+                        <div>
+
+                            <strong>
+                                Evaluate
+                            </strong>
+
+
+                            <small>
+                                Understand performance.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- WHY VISUAL -->
+
+            <div class="why-visual">
+
+
+                <div class="why-card">
+
+
+                    <!-- CARD HEADER -->
+
+                    <div class="why-card-header">
+
+
+                        <div>
+
+                            <span class="live-dot"></span>
+
+                            INTERVIEW WORKSPACE
+
+                        </div>
+
+
+                        <span>
+                            LIVE
+                        </span>
+
+                    </div>
+
+
+
+                    <!-- WORKSPACE -->
+
+                    <div class="why-workspace">
+
+
+                        <div class="workspace-video">
+
+
+                            <div class="workspace-avatar">
+                                JW
+                            </div>
+
+
+                            <span>
+                                Candidate
+                            </span>
+
+                        </div>
+
+
+
+                        <div class="workspace-sidebar">
+
+
+                            <div class="workspace-sidebar-title">
+                                Evaluation
+                            </div>
+
+
+
+                            <!-- TECHNICAL -->
+
+                            <div class="score-row">
+
+
+                                <span>
+                                    Technical
+                                </span>
+
+
+                                <strong>
+                                    92%
+                                </strong>
+
+                            </div>
+
+
+                            <div class="score-bar">
+
+                                <span
+                                    style="width:92%"
+                                ></span>
+
+                            </div>
+
+
+
+                            <!-- COMMUNICATION -->
+
+                            <div class="score-row">
+
+
+                                <span>
+                                    Communication
+                                </span>
+
+
+                                <strong>
+                                    84%
+                                </strong>
+
+                            </div>
+
+
+                            <div class="score-bar">
+
+                                <span
+                                    style="width:84%"
+                                ></span>
+
+                            </div>
+
+
+
+                            <!-- PROBLEM SOLVING -->
+
+                            <div class="score-row">
+
+
+                                <span>
+                                    Problem Solving
+                                </span>
+
+
+                                <strong>
+                                    88%
+                                </strong>
+
+                            </div>
+
+
+                            <div class="score-bar">
+
+                                <span
+                                    style="width:88%"
+                                ></span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- WORKSPACE FOOTER -->
+
+                    <div class="workspace-bottom">
+
+
+                        <span>
+                            ✓ Interview structured
+                        </span>
+
+
+                        <span>
+                            Evaluation ready
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+
+<!-- ==================================================
+     STATS
+================================================== -->
+
+<section class="stats-section">
+
+    <div class="container stats-container">
+
+
+        <div class="stat">
+
+
+            <strong>
+                2
+            </strong>
+
+
+            <span>
+                focused workspace
+            </span>
+
+        </div>
+
+
+
+        <div class="stat">
+
+
+            <strong>
+                6+
+            </strong>
+
+
+            <span>
+                interview formats
+            </span>
+
+        </div>
+
+
+
+        <div class="stat">
+
+
+            <strong>
+                0
+            </strong>
+
+
+            <span>
+                software downloads
+            </span>
+
+        </div>
+
+
+
+        <div class="stat">
+
+
+            <strong>
+                ∞
+            </strong>
+
+
+            <span>
+                ways to improve
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==================================================
+     CALL TO ACTION
+================================================== -->
+
+
+</main>
+
+
+
+<!-- ==================================================
+     FOOTER
+================================================== -->
+
+<footer class="footer">
+
+    <div class="container">
+
+
+        <div class="footer-main">
+
+
+            <!-- BRAND -->
+
+            <div class="footer-brand">
+
+
+                <a
+                    href="index.html"
+                    class="logo footer-logo"
+                >
+
+                    <span class="logo-mark">
+                        I
+                    </span>
+
+
+                    <span class="logo-text">
+                        intervia
+                    </span>
+
+                </a>
+
+
+                <p>
+
+                    An independent platform to learn,
+                    practice, conduct and evaluate interviews.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- PLATFORM -->
+
+            <div class="footer-column">
+
+
+                <h4>
+                    Platform
+                </h4>
+
+
+                <a href="learn.html">
+                    Learn & Practice
+                </a>
+
+
+                <a href="#features">
+                    Features
+                </a>
+
+
+                <a href="#interview-types">
+                    Interview Types
+                </a>
+
+
+                <a href="#how-it-works">
+                    How It Works
+                </a>
+
+            </div>
+
+
+
+            <!-- COMPANY -->
+
+            <div class="footer-column">
+
+
+                <h4>
+                    Developer
+                </h4>
+
+
+             <p>
+    Balumahenthra K
+</p>
+
+<p>
+    Full Stack Developer
+</p>
+
+<p>
+    Kumaraguru College of Technology
+</p>
+
+            </div>
+
+
+
+            <!-- GET STARTED -->
+
+            <div class="footer-column">
+
+
+                <h4>
+                    Get Started
+                </h4>
+
+
+                <a href="learn.html">
+                    Start Practicing
+                </a>
+
+
+                <a
+                    href="#"
+                    onclick="openJoinModal(); return false;"
+                >
+                    Join Interview
+                </a>
+
+
+                <a
+                    href="#"
+                    onclick="startInterview(); return false;"
+                >
+                    Create Interview
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- FOOTER BOTTOM -->
+
+        <div class="footer-bottom">
+
+
+            <span>
+
+                © 2026 Intervia.
+                Built for better conversations.
+
+            </span>
+
+
+            <span>
+                Independent interview platform
+            </span>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- ==================================================
+     PROFILE MODAL
+================================================== -->
+
+<div
+    class="profile-modal"
+    id="profileModal"
+    aria-hidden="true"
+>
+
+
+    <div
+        class="profile-overlay"
+        id="profileOverlay"
+    ></div>
+
+
+    
+    
+   
+    <div
+        class="profile-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="profileName"
+
+
+    >
+
+
+
+
+        <button
+            class="profile-close"
+            id="profileClose"
+            type="button"
+            aria-label="Close profile"
+        >
+            ×
+        </button>
+
+         <button
+    type="button"
+    onclick="window.location.href='dashboard.html'"
+    class="btn btn-primary"
+>
+    Dashboard
+</button>   
+
+
+        <!-- AVATAR -->
+
+        <div
+            class="profile-large-avatar"
+            id="profileAvatar"
+        >
+            U
+        </div>
+
+
+        <!-- HEADING -->
+
+        <div class="profile-heading">
+
+            <span>
+                INTERVIA ACCOUNT
+            </span>
+
+            <h2 id="profileName">
+                User
+            </h2>
+
+        </div>
+
+
+        <!-- DETAILS -->
+
+        <div class="profile-details">
+
+            <div class="profile-detail">
+
+                <small>
+                    EMAIL ADDRESS
+                </small>
+
+                <p id="profileEmail">
+                    user@example.com
+                </p>
+
+            </div>
+
+
+            <div class="profile-detail">
+
+                <small>
+                    ROLE
+                </small>
+
+                <p id="profileRole">
+                    Student
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="profile-close-button"
+            id="profileCloseButton"
+            type="button"
+        >
+            Close
+        </button>
+
+    </div>
+
+</div>
+<!-- ==================================================
+     JOIN INTERVIEW MODAL
+================================================== -->
+
+<div
+    class="modal-overlay"
+    id="joinModal"
+    onclick="closeJoinModal(event)"
+>
+
+
+    <div
+        class="modal"
+        onclick="event.stopPropagation()"
+    >
+
+
+        <!-- CLOSE -->
+
+        <button
+            class="modal-close"
+            onclick="closeJoinModal()"
+            type="button"
+        >
+            ×
+        </button>
+
+
+
+        <!-- ICON -->
+
+        <div class="modal-icon">
+            ↗
+        </div>
+
+
+
+        <h2>
+            Join an Interview
+        </h2>
+
+
+
+        <p>
+
+            Enter the interview code provided
+            by your interviewer.
+
+        </p>
+
+
+
+        <label for="interviewCode">
+            Interview Code
+        </label>
+
+
+
+        <input
+            type="text"
+            id="interviewCode"
+            placeholder="e.g. INT-29382"
+            maxlength="20"
+        >
+
+
+
+        <button
+            class="btn btn-primary btn-full"
+            onclick="joinInterview()"
+            type="button"
+        >
+
+            Continue
+
+            <span>
+                →
+            </span>
+
+        </button>
+
+
+
+        <div
+            class="modal-message"
+            id="modalMessage"
+        ></div>
+
+    </div>
+
+</div>
+
+
+
+<!-- ==================================================
+     JAVASCRIPT
+================================================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/main.js"></script>
+
+
+</body>
+
+</html>

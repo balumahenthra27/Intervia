@@ -1,0 +1,7726 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Practice — Intervia</title>
+
+
+    <!-- Google Font -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- Existing stylesheet -->
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+            margin: 0;
+            font-family: "Inter", sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+        }
+
+
+        .practice-page {
+            min-height: 100vh;
+            padding: 40px 20px 70px;
+        }
+
+
+        .practice-container {
+            width: min(900px, 100%);
+            margin: 0 auto;
+        }
+
+
+        /* =========================================
+           BACK BUTTON
+        ========================================= */
+
+        .practice-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            margin-bottom: 35px;
+            padding: 0;
+
+            border: none;
+            background: transparent;
+
+            color: #2563eb;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            cursor: pointer;
+        }
+
+
+        .practice-back:hover {
+            color: #1d4ed8;
+        }
+
+
+        /* =========================================
+           HEADER
+        ========================================= */
+
+        .practice-header {
+            margin-bottom: 35px;
+        }
+
+
+        .practice-label {
+            display: inline-block;
+
+            margin-bottom: 10px;
+
+            color: #2563eb;
+
+            font-size: 12px;
+            font-weight: 800;
+
+            letter-spacing: 2px;
+        }
+
+
+        .practice-header h1 {
+            margin: 0 0 12px;
+
+            font-size: clamp(30px, 5vw, 48px);
+
+            line-height: 1.1;
+
+            letter-spacing: -1.5px;
+        }
+
+
+        .practice-header p {
+            max-width: 650px;
+
+            margin: 0;
+
+            color: #64748b;
+
+            font-size: 16px;
+
+            line-height: 1.7;
+        }
+
+
+        /* =========================================
+           PRACTICE CARD
+        ========================================= */
+
+        .practice-card {
+            background: #ffffff;
+
+            border: 1px solid #e2e8f0;
+
+            border-radius: 20px;
+
+            padding: 30px;
+
+            box-shadow:
+                0 20px 50px rgba(15, 23, 42, 0.06);
+        }
+
+
+        /* =========================================
+           PROGRESS
+        ========================================= */
+
+        .practice-top {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 20px;
+
+            margin-bottom: 18px;
+        }
+
+
+        .question-count {
+            color: #475569;
+
+            font-size: 14px;
+
+            font-weight: 600;
+        }
+
+
+        .question-number {
+            color: #2563eb;
+        }
+
+
+        .progress-bar {
+            width: 100%;
+
+            height: 7px;
+
+            margin-bottom: 35px;
+
+            overflow: hidden;
+
+            border-radius: 20px;
+
+            background: #e2e8f0;
+        }
+
+
+        .progress-fill {
+            width: 10%;
+
+            height: 100%;
+
+            border-radius: 20px;
+
+            background: #2563eb;
+
+            transition:
+                width 0.3s ease;
+        }
+
+
+        /* =========================================
+           QUESTION
+        ========================================= */
+
+        .question-title {
+            margin: 0 0 25px;
+
+            font-size: 24px;
+
+            line-height: 1.45;
+        }
+
+
+        /* =========================================
+           OPTIONS
+        ========================================= */
+
+        .options {
+            display: grid;
+
+            gap: 12px;
+        }
+
+
+        .option {
+            position: relative;
+        }
+
+
+        .option input {
+            position: absolute;
+
+            opacity: 0;
+
+            pointer-events: none;
+        }
+
+
+        .option label {
+            display: flex;
+
+            align-items: center;
+
+            gap: 14px;
+
+            width: 100%;
+
+            padding: 17px 18px;
+
+            border: 1px solid #dbe3ef;
+
+            border-radius: 12px;
+
+            background: #ffffff;
+
+            color: #334155;
+
+            font-size: 15px;
+
+            cursor: pointer;
+
+            transition:
+                border-color 0.2s ease,
+                background 0.2s ease,
+                transform 0.2s ease;
+        }
+
+
+        .option label:hover {
+            border-color: #93c5fd;
+
+            background: #f8fbff;
+
+            transform: translateY(-1px);
+        }
+
+
+        .option input:checked + label {
+            border-color: #2563eb;
+
+            background: #eff6ff;
+
+            color: #1d4ed8;
+        }
+
+
+        .option-marker {
+            display: grid;
+
+            place-items: center;
+
+            width: 30px;
+
+            height: 30px;
+
+            flex-shrink: 0;
+
+            border: 1px solid #cbd5e1;
+
+            border-radius: 50%;
+
+            color: #64748b;
+
+            font-size: 13px;
+
+            font-weight: 700;
+        }
+
+
+        .option input:checked + label .option-marker {
+            border-color: #2563eb;
+
+            background: #2563eb;
+
+            color: #ffffff;
+        }
+
+
+        /* =========================================
+           BUTTON AREA
+        ========================================= */
+
+        .practice-bottom {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 12px;
+
+            margin-top: 30px;
+        }
+
+
+        /* =========================================
+           PREVIOUS BUTTON
+        ========================================= */
+
+        .previous-button {
+            min-width: 150px;
+
+            padding: 13px 22px;
+
+            border: 1px solid #dbe3ef;
+
+            border-radius: 10px;
+
+            background: #ffffff;
+
+            color: #334155;
+
+            font-family: inherit;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition:
+                background 0.2s ease,
+                border-color 0.2s ease,
+                transform 0.2s ease;
+        }
+
+
+        .previous-button:hover {
+            background: #f8fafc;
+
+            border-color: #93c5fd;
+
+            transform: translateY(-1px);
+        }
+
+
+        .previous-button:disabled {
+            background: #f1f5f9;
+
+            color: #94a3b8;
+
+            border-color: #e2e8f0;
+
+            cursor: not-allowed;
+
+            transform: none;
+        }
+
+
+        /* =========================================
+           NEXT BUTTON
+        ========================================= */
+
+        .next-button {
+            min-width: 150px;
+
+            padding: 13px 22px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background: #2563eb;
+
+            color: #ffffff;
+
+            font-family: inherit;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition:
+                background 0.2s ease,
+                transform 0.2s ease;
+        }
+
+
+        .next-button:hover {
+            background: #1d4ed8;
+
+            transform: translateY(-1px);
+        }
+
+
+        .next-button:disabled {
+            background: #94a3b8;
+
+            cursor: not-allowed;
+
+            transform: none;
+        }
+
+
+        /* =========================================
+           RESULT
+        ========================================= */
+
+        .result-screen {
+            display: none;
+        }
+
+
+        .result-header {
+            text-align: center;
+
+            margin-bottom: 35px;
+        }
+
+
+        .result-icon {
+            display: grid;
+
+            place-items: center;
+
+            width: 65px;
+
+            height: 65px;
+
+            margin: 0 auto 18px;
+
+            border-radius: 50%;
+
+            background: #eff6ff;
+
+            color: #2563eb;
+
+            font-size: 28px;
+
+            font-weight: 800;
+        }
+
+
+        .result-header h2 {
+            margin: 0 0 10px;
+
+            font-size: 32px;
+        }
+
+
+        .result-header p {
+            margin: 0;
+
+            color: #64748b;
+        }
+
+
+        /* =========================================
+           SCORE
+        ========================================= */
+
+        .score-box {
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            gap: 45px;
+
+            margin-bottom: 35px;
+
+            padding: 25px;
+
+            border: 1px solid #e2e8f0;
+
+            border-radius: 16px;
+
+            background: #f8fafc;
+        }
+
+
+        .score-item {
+            text-align: center;
+        }
+
+
+        .score-value {
+            display: block;
+
+            margin-bottom: 5px;
+
+            color: #0f172a;
+
+            font-size: 28px;
+
+            font-weight: 800;
+        }
+
+
+        .score-label {
+            color: #64748b;
+
+            font-size: 12px;
+        }
+
+
+        /* =========================================
+           REVIEW
+        ========================================= */
+
+        .review-title {
+            margin: 0 0 18px;
+
+            font-size: 20px;
+        }
+
+
+        .review-list {
+            display: grid;
+
+            gap: 14px;
+        }
+
+
+        .review-item {
+            padding: 18px;
+
+            border: 1px solid #e2e8f0;
+
+            border-radius: 12px;
+
+            background: #ffffff;
+        }
+
+
+        .review-question {
+            margin-bottom: 12px;
+
+            font-size: 15px;
+
+            font-weight: 700;
+
+            line-height: 1.5;
+        }
+
+
+        .review-answer {
+            margin: 5px 0;
+
+            color: #64748b;
+
+            font-size: 13px;
+
+            line-height: 1.5;
+        }
+
+
+        .review-correct {
+            color: #15803d;
+
+            font-weight: 600;
+        }
+
+
+        .review-wrong {
+            color: #dc2626;
+
+            font-weight: 600;
+        }
+
+
+        /* =========================================
+           RESULT ACTIONS
+        ========================================= */
+
+        .result-actions {
+            display: flex;
+
+            justify-content: center;
+
+            gap: 12px;
+
+            margin-top: 35px;
+        }
+
+
+        .result-button {
+            padding: 13px 22px;
+
+            border-radius: 10px;
+
+            font-family: inherit;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+        }
+
+
+        .result-primary {
+            border: none;
+
+            background: #2563eb;
+
+            color: white;
+        }
+
+
+        .result-primary:hover {
+            background: #1d4ed8;
+        }
+
+
+        .result-secondary {
+            border: 1px solid #dbe3ef;
+
+            background: white;
+
+            color: #334155;
+        }
+
+
+        .result-secondary:hover {
+            background: #f8fafc;
+        }
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 650px) {
+
+            .practice-page {
+                padding: 25px 15px 50px;
+            }
+
+
+            .practice-card {
+                padding: 20px;
+
+                border-radius: 16px;
+            }
+
+
+            .practice-top {
+                align-items: flex-start;
+
+                flex-direction: column;
+
+                gap: 8px;
+            }
+
+
+            .question-title {
+                font-size: 20px;
+            }
+
+
+            .practice-bottom {
+                flex-direction: column-reverse;
+
+                align-items: stretch;
+            }
+
+
+            .previous-button,
+            .next-button {
+                width: 100%;
+            }
+
+
+            .score-box {
+                display: grid;
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+                gap: 20px;
+            }
+
+
+            .result-actions {
+                flex-direction: column;
+            }
+
+
+            .result-button {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <main class="practice-page">
+
+        <div class="practice-container">
+
+
+            <!-- =========================================
+                 BACK TO LEARN
+            ========================================== -->
+
+            <button
+                class="practice-back"
+                type="button"
+                onclick="backToLearn()"
+            >
+
+                ← Back to Learn & Practice
+
+            </button>
+
+
+
+            <!-- =========================================
+                 HEADER
+            ========================================== -->
+
+            <header class="practice-header">
+
+                <span
+                    id="practiceLabel"
+                    class="practice-label"
+                >
+                    TECHNICAL PRACTICE
+                </span>
+
+
+                <h1 id="practiceHeading">
+
+                    Test your technical knowledge.
+
+                </h1>
+
+
+                <p id="practiceDescription">
+
+                    Answer each question carefully.
+                    Your answers will be evaluated
+                    after you complete the practice.
+
+                </p>
+
+            </header>
+
+
+
+            <!-- =========================================
+                 QUESTION SCREEN
+            ========================================== -->
+
+            <section
+                id="questionScreen"
+                class="practice-card"
+            >
+
+
+                <!-- TOP -->
+
+                <div class="practice-top">
+
+                    <div class="question-count">
+
+                        Question
+
+                        <span
+                            id="currentQuestion"
+                            class="question-number"
+                        >
+                            1
+                        </span>
+
+                        of
+
+                        <span id="totalQuestions">
+                            10
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PROGRESS -->
+
+                <div class="progress-bar">
+
+                    <div
+                        id="progressFill"
+                        class="progress-fill"
+                    ></div>
+
+                </div>
+
+
+                <!-- QUESTION -->
+
+                <h2
+                    id="questionTitle"
+                    class="question-title"
+                >
+                    Loading question...
+                </h2>
+
+
+                <!-- OPTIONS -->
+
+                <div
+                    id="optionsContainer"
+                    class="options"
+                >
+                </div>
+
+
+                <!-- BUTTONS -->
+
+                <div class="practice-bottom">
+
+
+                    <button
+                        id="previousButton"
+                        class="previous-button"
+                        type="button"
+                        onclick="previousQuestion()"
+                        disabled
+                    >
+
+                        ← Previous
+
+                    </button>
+
+
+                    <button
+                        id="nextButton"
+                        class="next-button"
+                        type="button"
+                        onclick="nextQuestion()"
+                        disabled
+                    >
+
+                        Next Question →
+
+                    </button>
+
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =========================================
+                 RESULT SCREEN
+            ========================================== -->
+
+            <section
+                id="resultScreen"
+                class="practice-card result-screen"
+            >
+
+
+                <div class="result-header">
+
+
+                    <div class="result-icon">
+                        ✓
+                    </div>
+
+
+                    <h2>
+                        Practice Complete!
+                    </h2>
+
+
+                    <p id="resultDescription">
+
+                        Here is your final result.
+
+                    </p>
+
+
+                </div>
+
+
+
+                <!-- SCORE -->
+
+                <div class="score-box">
+
+
+                    <div class="score-item">
+
+                        <span
+                            id="scoreValue"
+                            class="score-value"
+                        >
+                            0 / 10
+                        </span>
+
+                        <span class="score-label">
+                            Total Marks
+                        </span>
+
+                    </div>
+
+
+
+                    <div class="score-item">
+
+                        <span
+                            id="correctValue"
+                            class="score-value"
+                        >
+                            0
+                        </span>
+
+                        <span class="score-label">
+                            Correct
+                        </span>
+
+                    </div>
+
+
+
+                    <div class="score-item">
+
+                        <span
+                            id="wrongValue"
+                            class="score-value"
+                        >
+                            0
+                        </span>
+
+                        <span class="score-label">
+                            Wrong
+                        </span>
+
+                    </div>
+
+
+
+                    <div class="score-item">
+
+                        <span
+                            id="accuracyValue"
+                            class="score-value"
+                        >
+                            0%
+                        </span>
+
+                        <span class="score-label">
+                            Accuracy
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- REVIEW -->
+
+                <h3 class="review-title">
+                    Answer Review
+                </h3>
+
+
+                <div
+                    id="reviewList"
+                    class="review-list"
+                >
+                </div>
+
+
+
+                <!-- ACTIONS -->
+
+                <div class="result-actions">
+
+
+                    <button
+                        class="result-button result-primary"
+                        type="button"
+                        onclick="restartPractice()"
+                    >
+
+                        Practice Again
+
+                    </button>
+
+
+                    <button
+                        class="result-button result-secondary"
+                        type="button"
+                        onclick="backToLearn()"
+                    >
+
+                        Back to Learn
+
+                    </button>
+
+
+                </div>
+
+
+            </section>
+
+
+        </div>
+
+    </main>
+
+
+
+    <!-- ================================================
+         JAVASCRIPT
+    ================================================= -->
+
+    <script>
+
+
+        /* =================================================
+           CATEGORY DETECTION
+        ================================================= */
+
+
+        const urlParams =
+            new URLSearchParams(
+                window.location.search
+            );
+
+
+        let category =
+            urlParams.get("category");
+
+
+        /*
+           If no category is provided,
+           use Technical as default.
+        */
+
+        if (!category) {
+
+            category = "Technical";
+
+        }
+
+
+
+        /* =================================================
+           QUESTION BANK
+        ================================================= */
+
+const questionBank = {
+      Technical: [
+
+    {
+        question:
+            "Which data structure follows the LIFO principle?",
+
+        options: [
+            "Queue",
+            "Stack",
+            "Array",
+            "Linked List"
+        ],
+
+        answer:
+            "Stack"
+    },
+
+
+    {
+        question:
+            "Which programming language is primarily used to create the structure of a web page?",
+
+        options: [
+            "CSS",
+            "JavaScript",
+            "HTML",
+            "SQL"
+        ],
+
+        answer:
+            "HTML"
+    },
+
+
+    {
+        question:
+            "What does API stand for?",
+
+        options: [
+            "Application Programming Interface",
+            "Advanced Programming Internet",
+            "Application Process Integration",
+            "Automated Program Interface"
+        ],
+
+        answer:
+            "Application Programming Interface"
+    },
+
+
+    {
+        question:
+            "Which HTTP method is commonly used to retrieve data from a server?",
+
+        options: [
+            "POST",
+            "GET",
+            "DELETE",
+            "PATCH"
+        ],
+
+        answer:
+            "GET"
+    },
+
+
+    {
+        question:
+            "Which database language is used to query relational databases?",
+
+        options: [
+            "HTML",
+            "CSS",
+            "SQL",
+            "XML"
+        ],
+
+        answer:
+            "SQL"
+    },
+
+
+    {
+        question:
+            "Which concept allows a class to acquire properties and methods from another class?",
+
+        options: [
+            "Encapsulation",
+            "Inheritance",
+            "Abstraction",
+            "Compilation"
+        ],
+
+        answer:
+            "Inheritance"
+    },
+
+
+    {
+        question:
+            "Which data structure uses FIFO ordering?",
+
+        options: [
+            "Stack",
+            "Queue",
+            "Tree",
+            "Graph"
+        ],
+
+        answer:
+            "Queue"
+    },
+
+
+    {
+        question:
+            "What does CSS primarily control in a web application?",
+
+        options: [
+            "Database storage",
+            "Server authentication",
+            "Presentation and styling",
+            "API communication"
+        ],
+
+        answer:
+            "Presentation and styling"
+    },
+
+
+    {
+        question:
+            "Which of the following is commonly used to build user interfaces with JavaScript?",
+
+        options: [
+            "React",
+            "MySQL",
+            "MongoDB",
+            "Apache"
+        ],
+
+        answer:
+            "React"
+    },
+
+
+    {
+        question:
+            "Which HTTP status code generally indicates a successful request?",
+
+        options: [
+            "404",
+            "500",
+            "200",
+            "301"
+        ],
+
+        answer:
+            "200"
+    },
+
+
+    {
+        question:
+            "Which programming language is mainly used to add interactivity to web pages?",
+
+        options: [
+            "HTML",
+            "CSS",
+            "JavaScript",
+            "SQL"
+        ],
+
+        answer:
+            "JavaScript"
+    },
+
+
+    {
+        question:
+            "What does SQL stand for?",
+
+        options: [
+            "Structured Query Language",
+            "Simple Question Language",
+            "System Query Logic",
+            "Structured Question Logic"
+        ],
+
+        answer:
+            "Structured Query Language"
+    },
+
+
+    {
+        question:
+            "Which data structure is commonly used to represent hierarchical data?",
+
+        options: [
+            "Stack",
+            "Queue",
+            "Tree",
+            "Array"
+        ],
+
+        answer:
+            "Tree"
+    },
+
+
+    {
+        question:
+            "Which protocol is commonly used for secure communication over the web?",
+
+        options: [
+            "HTTP",
+            "FTP",
+            "HTTPS",
+            "SMTP"
+        ],
+
+        answer:
+            "HTTPS"
+    },
+
+
+    {
+        question:
+            "What is the main purpose of a database?",
+
+        options: [
+            "Store and manage data",
+            "Create animations",
+            "Style web pages",
+            "Compile CSS"
+        ],
+
+        answer:
+            "Store and manage data"
+    },
+
+
+    {
+        question:
+            "Which keyword is used to declare a constant in JavaScript?",
+
+        options: [
+            "var",
+            "let",
+            "const",
+            "constant"
+        ],
+
+        answer:
+            "const"
+    },
+
+
+    {
+        question:
+            "Which of these is an operating system?",
+
+        options: [
+            "Linux",
+            "MySQL",
+            "HTML",
+            "React"
+        ],
+
+        answer:
+            "Linux"
+    },
+
+
+    {
+        question:
+            "What is an algorithm?",
+
+        options: [
+            "A step-by-step procedure for solving a problem",
+            "A programming language",
+            "A database",
+            "A hardware device"
+        ],
+
+        answer:
+            "A step-by-step procedure for solving a problem"
+    },
+
+
+    {
+        question:
+            "Which data structure stores elements in key-value pairs?",
+
+        options: [
+            "Stack",
+            "Queue",
+            "Hash table",
+            "Array"
+        ],
+
+        answer:
+            "Hash table"
+    },
+
+
+    {
+        question:
+            "What does JSON commonly represent?",
+
+        options: [
+            "JavaScript Object Notation",
+            "Java Source Object Network",
+            "JavaScript Online Network",
+            "Joint System Object Notation"
+        ],
+
+        answer:
+            "JavaScript Object Notation"
+    },
+
+
+    {
+        question:
+            "Which command is commonly used to create a new Git repository?",
+
+        options: [
+            "git start",
+            "git init",
+            "git create",
+            "git new"
+        ],
+
+        answer:
+            "git init"
+    },
+
+
+    {
+        question:
+            "What is recursion?",
+
+        options: [
+            "A function calling itself",
+            "A database query",
+            "A type of loop only",
+            "A networking protocol"
+        ],
+
+        answer:
+            "A function calling itself"
+    },
+
+
+    {
+        question:
+            "Which sorting algorithm repeatedly selects the smallest element and places it in position?",
+
+        options: [
+            "Merge Sort",
+            "Selection Sort",
+            "Quick Sort",
+            "Bubble Sort"
+        ],
+
+        answer:
+            "Selection Sort"
+    },
+
+
+    {
+        question:
+            "What is the purpose of an API?",
+
+        options: [
+            "Allow software components to communicate",
+            "Style a webpage",
+            "Store images only",
+            "Compile JavaScript"
+        ],
+
+        answer:
+            "Allow software components to communicate"
+    },
+
+
+    {
+        question:
+            "Which memory is volatile?",
+
+        options: [
+            "ROM",
+            "Hard Disk",
+            "RAM",
+            "SSD"
+        ],
+
+        answer:
+            "RAM"
+    },
+
+
+    {
+        question:
+            "What does OOP stand for?",
+
+        options: [
+            "Object-Oriented Programming",
+            "Online Object Processing",
+            "Operating Object Program",
+            "Object Operation Protocol"
+        ],
+
+        answer:
+            "Object-Oriented Programming"
+    },
+
+
+    {
+        question:
+            "Which HTTP status code represents a 'Not Found' error?",
+
+        options: [
+            "200",
+            "301",
+            "404",
+            "500"
+        ],
+
+        answer:
+            "404"
+    },
+
+
+    {
+        question:
+            "Which database is an example of a relational database?",
+
+        options: [
+            "MySQL",
+            "MongoDB",
+            "Redis",
+            "Cassandra"
+        ],
+
+        answer:
+            "MySQL"
+    },
+
+
+    {
+        question:
+            "What is debugging?",
+
+        options: [
+            "Finding and fixing errors in a program",
+            "Designing a database",
+            "Creating a user interface",
+            "Deploying hardware"
+        ],
+
+        answer:
+            "Finding and fixing errors in a program"
+    },
+
+
+    {
+        question:
+            "Which technology is primarily responsible for the styling of HTML elements?",
+
+        options: [
+            "JavaScript",
+            "CSS",
+            "SQL",
+            "Python"
+        ],
+
+        answer:
+            "CSS"
+    },
+
+    ,
+
+{
+    question:
+        "Which data structure is used for breadth-first search?",
+    options: [
+        "Stack",
+        "Queue",
+        "Tree",
+        "Heap"
+    ],
+    answer:
+        "Queue"
+},
+
+{
+    question:
+        "Which data structure is used for depth-first search?",
+    options: [
+        "Queue",
+        "Stack",
+        "Array",
+        "Hash Table"
+    ],
+    answer:
+        "Stack"
+},
+
+{
+    question:
+        "What is the time complexity of binary search?",
+    options: [
+        "O(n)",
+        "O(log n)",
+        "O(n²)",
+        "O(1)"
+    ],
+    answer:
+        "O(log n)"
+},
+
+{
+    question:
+        "Which sorting algorithm has an average time complexity of O(n log n)?",
+    options: [
+        "Bubble Sort",
+        "Selection Sort",
+        "Merge Sort",
+        "Linear Search"
+    ],
+    answer:
+        "Merge Sort"
+},
+
+{
+    question:
+        "Which keyword is used to create a class in Java?",
+    options: [
+        "object",
+        "class",
+        "struct",
+        "define"
+    ],
+    answer:
+        "class"
+},
+
+{
+    question:
+        "Which OOP concept hides implementation details?",
+    options: [
+        "Inheritance",
+        "Polymorphism",
+        "Abstraction",
+        "Compilation"
+    ],
+    answer:
+        "Abstraction"
+},
+
+{
+    question:
+        "Which OOP concept allows one interface to have multiple implementations?",
+    options: [
+        "Encapsulation",
+        "Polymorphism",
+        "Inheritance",
+        "Compilation"
+    ],
+    answer:
+        "Polymorphism"
+},
+
+{
+    question:
+        "Which keyword is used to inherit a class in Java?",
+    options: [
+        "implements",
+        "extends",
+        "inherits",
+        "super"
+    ],
+    answer:
+        "extends"
+},
+
+{
+    question:
+        "Which keyword refers to the current object in Java?",
+    options: [
+        "self",
+        "current",
+        "this",
+        "object"
+    ],
+    answer:
+        "this"
+},
+
+{
+    question:
+        "Which Java feature allows multiple methods with the same name but different parameters?",
+    options: [
+        "Method overriding",
+        "Method overloading",
+        "Inheritance",
+        "Encapsulation"
+    ],
+    answer:
+        "Method overloading"
+},
+
+{
+    question:
+        "Which SQL command is used to retrieve data?",
+    options: [
+        "INSERT",
+        "UPDATE",
+        "SELECT",
+        "DELETE"
+    ],
+    answer:
+        "SELECT"
+},
+
+{
+    question:
+        "Which SQL command is used to add new records?",
+    options: [
+        "INSERT",
+        "SELECT",
+        "ALTER",
+        "DROP"
+    ],
+    answer:
+        "INSERT"
+},
+
+{
+    question:
+        "Which SQL command is used to modify existing records?",
+    options: [
+        "UPDATE",
+        "INSERT",
+        "CREATE",
+        "SELECT"
+    ],
+    answer:
+        "UPDATE"
+},
+
+{
+    question:
+        "Which SQL command removes records from a table?",
+    options: [
+        "REMOVE",
+        "DELETE",
+        "CLEAR",
+        "DROP"
+    ],
+    answer:
+        "DELETE"
+},
+
+{
+    question:
+        "Which SQL clause is used to filter records?",
+    options: [
+        "ORDER BY",
+        "GROUP BY",
+        "WHERE",
+        "FROM"
+    ],
+    answer:
+        "WHERE"
+},
+
+{
+    question:
+        "Which SQL clause is used to sort query results?",
+    options: [
+        "SORT BY",
+        "ORDER BY",
+        "GROUP BY",
+        "ARRANGE BY"
+    ],
+    answer:
+        "ORDER BY"
+},
+
+{
+    question:
+        "What is a primary key?",
+    options: [
+        "A duplicate value in a table",
+        "A unique identifier for a record",
+        "A foreign database",
+        "A temporary table"
+    ],
+    answer:
+        "A unique identifier for a record"
+},
+
+{
+    question:
+        "What is a foreign key used for?",
+    options: [
+        "Encrypting data",
+        "Connecting related tables",
+        "Sorting records",
+        "Deleting records"
+    ],
+    answer:
+        "Connecting related tables"
+},
+
+{
+    question:
+        "What is database normalization?",
+    options: [
+        "Increasing duplicate data",
+        "Organizing data to reduce redundancy",
+        "Deleting all tables",
+        "Encrypting the database"
+    ],
+    answer:
+        "Organizing data to reduce redundancy"
+},
+
+{
+    question:
+        "Which database model stores data in tables?",
+    options: [
+        "Relational model",
+        "Hierarchical model",
+        "Network model",
+        "Object model"
+    ],
+    answer:
+        "Relational model"
+},
+
+{
+    question:
+        "Which JavaScript method adds an element to the end of an array?",
+    options: [
+        "pop()",
+        "push()",
+        "shift()",
+        "unshift()"
+    ],
+    answer:
+        "push()"
+},
+
+{
+    question:
+        "Which JavaScript method removes the last element from an array?",
+    options: [
+        "push()",
+        "shift()",
+        "pop()",
+        "remove()"
+    ],
+    answer:
+        "pop()"
+},
+
+{
+    question:
+        "Which JavaScript method converts JSON text into an object?",
+    options: [
+        "JSON.parse()",
+        "JSON.stringify()",
+        "JSON.convert()",
+        "JSON.object()"
+    ],
+    answer:
+        "JSON.parse()"
+},
+
+{
+    question:
+        "Which JavaScript method converts an object into JSON text?",
+    options: [
+        "JSON.parse()",
+        "JSON.stringify()",
+        "JSON.convert()",
+        "JSON.text()"
+    ],
+    answer:
+        "JSON.stringify()"
+},
+
+{
+    question:
+        "Which keyword is used to handle exceptions in JavaScript?",
+    options: [
+        "try",
+        "check",
+        "error",
+        "handle"
+    ],
+    answer:
+        "try"
+},
+
+{
+    question:
+        "Which operator checks both value and type in JavaScript?",
+    options: [
+        "==",
+        "=",
+        "===",
+        "!="
+    ],
+    answer:
+        "==="
+},
+
+{
+    question:
+        "What does DOM stand for?",
+    options: [
+        "Document Object Model",
+        "Data Object Management",
+        "Document Order Model",
+        "Digital Object Method"
+    ],
+    answer:
+        "Document Object Model"
+},
+
+{
+    question:
+        "Which method selects an HTML element by its ID?",
+    options: [
+        "getElementById()",
+        "getElement()",
+        "selectById()",
+        "queryId()"
+    ],
+    answer:
+        "getElementById()"
+},
+
+{
+    question:
+        "Which CSS property changes the background color?",
+    options: [
+        "color",
+        "background-color",
+        "bg-color",
+        "background"
+    ],
+    answer:
+        "background-color"
+},
+
+{
+    question:
+        "Which CSS property changes the text color?",
+    options: [
+        "font-color",
+        "text-color",
+        "color",
+        "foreground"
+    ],
+    answer:
+        "color"
+},
+
+{
+    question:
+        "Which HTML tag creates a hyperlink?",
+    options: [
+        "<link>",
+        "<a>",
+        "<href>",
+        "<url>"
+    ],
+    answer:
+        "<a>"
+},
+
+{
+    question:
+        "Which HTML tag is used to display an image?",
+    options: [
+        "<image>",
+        "<img>",
+        "<picture>",
+        "<src>"
+    ],
+    answer:
+        "<img>"
+},
+
+{
+    question:
+        "Which HTML element is used to create a form?",
+    options: [
+        "<input>",
+        "<form>",
+        "<field>",
+        "<data>"
+    ],
+    answer:
+        "<form>"
+},
+
+{
+    question:
+        "Which HTTP method is commonly used to send data to a server?",
+    options: [
+        "GET",
+        "POST",
+        "HEAD",
+        "OPTIONS"
+    ],
+    answer:
+        "POST"
+},
+
+{
+    question:
+        "Which HTTP status code means Unauthorized?",
+    options: [
+        "200",
+        "301",
+        "401",
+        "404"
+    ],
+    answer:
+        "401"
+},
+
+{
+    question:
+        "Which HTTP status code means Forbidden?",
+    options: [
+        "400",
+        "401",
+        "403",
+        "404"
+    ],
+    answer:
+        "403"
+},
+
+{
+    question:
+        "Which HTTP status code represents an internal server error?",
+    options: [
+        "200",
+        "301",
+        "404",
+        "500"
+    ],
+    answer:
+        "500"
+},
+
+{
+    question:
+        "What does REST stand for?",
+    options: [
+        "Representational State Transfer",
+        "Remote System Transfer",
+        "Request State Technology",
+        "Representational Server Technology"
+    ],
+    answer:
+        "Representational State Transfer"
+},
+
+{
+    question:
+        "Which format is commonly used for REST API data?",
+    options: [
+        "JSON",
+        "EXE",
+        "BMP",
+        "DLL"
+    ],
+    answer:
+        "JSON"
+},
+
+{
+    question:
+        "What does JWT stand for?",
+    options: [
+        "Java Web Token",
+        "JSON Web Token",
+        "JavaScript Web Transfer",
+        "JSON Web Transfer"
+    ],
+    answer:
+        "JSON Web Token"
+},
+
+{
+    question:
+        "What is JWT commonly used for?",
+    options: [
+        "Image editing",
+        "Authentication and authorization",
+        "Database backup",
+        "CSS styling"
+    ],
+    answer:
+        "Authentication and authorization"
+},
+
+{
+    question:
+        "What is Node.js?",
+    options: [
+        "A database",
+        "A JavaScript runtime",
+        "A CSS framework",
+        "An operating system"
+    ],
+    answer:
+        "A JavaScript runtime"
+},
+
+{
+    question:
+        "Which package is commonly used to create an Express server?",
+    options: [
+        "express",
+        "mysql",
+        "react",
+        "bootstrap"
+    ],
+    answer:
+        "express"
+},
+
+{
+    question:
+        "Which command initializes a Node.js project?",
+    options: [
+        "node start",
+        "npm init",
+        "npm create-project",
+        "node init"
+    ],
+    answer:
+        "npm init"
+},
+
+{
+    question:
+        "What does npm stand for?",
+    options: [
+        "Node Package Manager",
+        "New Programming Module",
+        "Node Program Manager",
+        "Network Package Manager"
+    ],
+    answer:
+        "Node Package Manager"
+},
+
+{
+    question:
+        "Which file normally contains Node.js project dependencies?",
+    options: [
+        "index.html",
+        "package.json",
+        "server.js",
+        "config.css"
+    ],
+    answer:
+        "package.json"
+},
+
+{
+    question:
+        "What is middleware in Express.js?",
+    options: [
+        "A database",
+        "A function that processes requests and responses",
+        "A CSS file",
+        "A browser"
+    ],
+    answer:
+        "A function that processes requests and responses"
+},
+
+{
+    question:
+        "Which Express method is commonly used to handle GET requests?",
+    options: [
+        "app.get()",
+        "app.fetch()",
+        "app.read()",
+        "app.request()"
+    ],
+    answer:
+        "app.get()"
+},
+
+{
+    question:
+        "Which Express method is commonly used to handle POST requests?",
+    options: [
+        "app.send()",
+        "app.post()",
+        "app.create()",
+        "app.push()"
+    ],
+    answer:
+        "app.post()"
+},
+
+{
+    question:
+        "What is CORS?",
+    options: [
+        "Cross-Origin Resource Sharing",
+        "Common Object Request Service",
+        "Cross-Origin Response System",
+        "Client Object Resource Sharing"
+    ],
+    answer:
+        "Cross-Origin Resource Sharing"
+},
+
+{
+    question:
+        "What is Git mainly used for?",
+    options: [
+        "Version control",
+        "Image editing",
+        "Database querying",
+        "Operating system management"
+    ],
+    answer:
+        "Version control"
+},
+
+{
+    question:
+        "Which Git command downloads a repository from a remote source?",
+    options: [
+        "git download",
+        "git clone",
+        "git copy",
+        "git fetch-all"
+    ],
+    answer:
+        "git clone"
+},
+
+{
+    question:
+        "Which Git command uploads local commits to a remote repository?",
+    options: [
+        "git upload",
+        "git send",
+        "git push",
+        "git transfer"
+    ],
+    answer:
+        "git push"
+},
+
+{
+    question:
+        "Which Git command creates a commit?",
+    options: [
+        "git save",
+        "git commit",
+        "git record",
+        "git store"
+    ],
+    answer:
+        "git commit"
+},
+
+{
+    question:
+        "What is an operating system?",
+    options: [
+        "Software that manages computer hardware and resources",
+        "A programming language",
+        "A database",
+        "A web browser"
+    ],
+    answer:
+        "Software that manages computer hardware and resources"
+},
+
+{
+    question:
+        "Which scheduling algorithm uses a time quantum?",
+    options: [
+        "FCFS",
+        "Round Robin",
+        "SJF",
+        "Priority"
+    ],
+    answer:
+        "Round Robin"
+},
+
+{
+    question:
+        "What does CPU stand for?",
+    options: [
+        "Central Processing Unit",
+        "Computer Processing Utility",
+        "Central Program Unit",
+        "Control Processing Unit"
+    ],
+    answer:
+        "Central Processing Unit"
+},
+
+{
+    question:
+        "What does RAM stand for?",
+    options: [
+        "Random Access Memory",
+        "Read Access Memory",
+        "Rapid Application Memory",
+        "Random Application Module"
+    ],
+    answer:
+        "Random Access Memory"
+},
+
+{
+    question:
+        "Which memory is non-volatile?",
+    options: [
+        "RAM",
+        "Cache",
+        "ROM",
+        "Register"
+    ],
+    answer:
+        "ROM"
+},
+
+{
+    question:
+        "What is a process in an operating system?",
+    options: [
+        "A program in execution",
+        "A file stored on disk",
+        "A hardware device",
+        "A network cable"
+    ],
+    answer:
+        "A program in execution"
+},
+
+{
+    question:
+        "What is a thread?",
+    options: [
+        "A lightweight unit of execution",
+        "A database table",
+        "A hardware component",
+        "A network protocol"
+    ],
+    answer:
+        "A lightweight unit of execution"
+},
+
+{
+    question:
+        "What is deadlock in an operating system?",
+    options: [
+        "A process running faster",
+        "Processes waiting indefinitely for resources",
+        "A completed process",
+        "A memory upgrade"
+    ],
+    answer:
+        "Processes waiting indefinitely for resources"
+},
+
+{
+    question:
+        "What is an IP address used for?",
+    options: [
+        "Identifying a device on a network",
+        "Storing passwords",
+        "Formatting a disk",
+        "Compiling code"
+    ],
+    answer:
+        "Identifying a device on a network"
+},
+
+{
+    question:
+        "What does DNS stand for?",
+    options: [
+        "Domain Name System",
+        "Digital Network Service",
+        "Domain Network Server",
+        "Data Name System"
+    ],
+    answer:
+        "Domain Name System"
+},
+
+{
+    question:
+        "Which protocol is used to transfer web pages securely?",
+    options: [
+        "FTP",
+        "HTTP",
+        "HTTPS",
+        "SMTP"
+    ],
+    answer:
+        "HTTPS"
+},
+
+{
+    question:
+        "What does LAN stand for?",
+    options: [
+        "Local Area Network",
+        "Large Access Network",
+        "Local Access Node",
+        "Linked Area Network"
+    ],
+    answer:
+        "Local Area Network"
+},
+
+{
+    question:
+        "What is an IP address beginning with 192.168 commonly used for?",
+    options: [
+        "Private networking",
+        "Public DNS",
+        "Email routing",
+        "Web hosting only"
+    ],
+    answer:
+        "Private networking"
+},
+
+{
+    question:
+        "What is WebRTC mainly used for?",
+    options: [
+        "Real-time communication between browsers",
+        "Database management",
+        "CSS styling",
+        "File compression"
+    ],
+    answer:
+        "Real-time communication between browsers"
+},
+
+{
+    question:
+        "What is Socket.IO commonly used for?",
+    options: [
+        "Real-time bidirectional communication",
+        "Image processing",
+        "Database normalization",
+        "HTML validation"
+    ],
+    answer:
+        "Real-time bidirectional communication"
+},
+
+{
+    question:
+        "What is encryption?",
+    options: [
+        "Converting data into a protected form",
+        "Deleting data",
+        "Sorting data",
+        "Compressing HTML"
+    ],
+    answer:
+        "Converting data into a protected form"
+},
+
+{
+    question:
+        "What is authentication?",
+    options: [
+        "Verifying the identity of a user",
+        "Giving every user full access",
+        "Deleting a user",
+        "Creating a database"
+    ],
+    answer:
+        "Verifying the identity of a user"
+},
+
+{
+    question:
+        "What is authorization?",
+    options: [
+        "Determining what an authenticated user is allowed to access",
+        "Checking internet speed",
+        "Encrypting a password",
+        "Creating a username"
+    ],
+    answer:
+        "Determining what an authenticated user is allowed to access"
+},
+
+{
+    question:
+        "What is a compiler?",
+    options: [
+        "A program that translates source code into machine code",
+        "A database system",
+        "A web server",
+        "A text editor"
+    ],
+    answer:
+        "A program that translates source code into machine code"
+},
+
+{
+    question:
+        "What is an IDE?",
+    options: [
+        "Integrated Development Environment",
+        "Internet Development Engine",
+        "Internal Data Editor",
+        "Integrated Database Extension"
+    ],
+    answer:
+        "Integrated Development Environment"
+},
+
+{
+    question:
+        "Which algorithm is used to find the shortest path in a weighted graph with non-negative edges?",
+    options: [
+        "Dijkstra's algorithm",
+        "Binary Search",
+        "Bubble Sort",
+        "Linear Search"
+    ],
+    answer:
+        "Dijkstra's algorithm"
+},
+
+{
+    question:
+        "Which traversal visits the root before its subtrees?",
+    options: [
+        "Inorder",
+        "Postorder",
+        "Preorder",
+        "Level-order only"
+    ],
+    answer:
+        "Preorder"
+},
+
+{
+    question:
+        "Which traversal visits the root between the left and right subtrees?",
+    options: [
+        "Preorder",
+        "Inorder",
+        "Postorder",
+        "Level-order"
+    ],
+    answer:
+        "Inorder"
+},
+
+{
+    question:
+        "What is the worst-case time complexity of linear search?",
+    options: [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+    ],
+    answer:
+        "O(n)"
+}
+
+],
+
+
+
+
+
+
+
+            /* =============================================
+               HR & BEHAVIORAL
+            ============================================== */
+
+            HR: [
+
+                
+
+    {
+        question:
+            "Tell me about yourself.",
+
+        options: [
+            "Give a brief professional introduction",
+            "Discuss only your personal life",
+            "Talk only about your hobbies",
+            "Give a one-word answer"
+        ],
+
+        answer:
+            "Give a brief professional introduction"
+    },
+
+
+    {
+        question:
+            "Why do you want to join our company?",
+
+        options: [
+            "Explain your interest in the role and how it matches your goals",
+            "Because the company is close to my home",
+            "Because I need any job",
+            "I have no particular reason"
+        ],
+
+        answer:
+            "Explain your interest in the role and how it matches your goals"
+    },
+
+
+    {
+        question:
+            "What is one of your strengths?",
+
+        options: [
+            "Mention a genuine strength with a relevant example",
+            "Say that you are perfect",
+            "Say that you have no strengths",
+            "Avoid answering the question"
+        ],
+
+        answer:
+            "Mention a genuine strength with a relevant example"
+    },
+
+
+    {
+        question:
+            "How should you discuss a weakness in an interview?",
+
+        options: [
+            "Mention a genuine weakness and explain how you are improving",
+            "Say you have absolutely no weaknesses",
+            "Blame your previous team",
+            "Refuse to answer"
+        ],
+
+        answer:
+            "Mention a genuine weakness and explain how you are improving"
+    },
+
+
+    {
+        question:
+            "What does the STAR method stand for?",
+
+        options: [
+            "Situation, Task, Action, Result",
+            "Skill, Training, Ability, Review",
+            "Strategy, Target, Answer, Response",
+            "Situation, Time, Action, Reason"
+        ],
+
+        answer:
+            "Situation, Task, Action, Result"
+    },
+
+
+    {
+        question:
+            "How do you handle working under pressure?",
+
+        options: [
+            "Prioritize tasks and remain organized",
+            "Ignore the problem",
+            "Stop communicating with the team",
+            "Wait until the deadline passes"
+        ],
+
+        answer:
+            "Prioritize tasks and remain organized"
+    },
+
+
+    {
+        question:
+            "How would you handle a disagreement with a teammate?",
+
+        options: [
+            "Discuss the issue respectfully and look for a solution",
+            "Start an argument",
+            "Ignore the teammate permanently",
+            "Immediately report them without discussion"
+        ],
+
+        answer:
+            "Discuss the issue respectfully and look for a solution"
+    },
+
+
+    {
+        question:
+            "How do you respond to constructive criticism?",
+
+        options: [
+            "Listen carefully and use the feedback to improve",
+            "Become defensive immediately",
+            "Ignore the feedback",
+            "Blame the person giving feedback"
+        ],
+
+        answer:
+            "Listen carefully and use the feedback to improve"
+    },
+
+
+    {
+        question:
+            "What motivates you at work?",
+
+        options: [
+            "Learning, achieving goals and contributing to meaningful work",
+            "Avoiding all responsibility",
+            "Working without any goals",
+            "Receiving attention from others"
+        ],
+
+        answer:
+            "Learning, achieving goals and contributing to meaningful work"
+    },
+
+
+    {
+        question:
+            "Where do you see yourself in five years?",
+
+        options: [
+            "Growing professionally and taking on greater responsibilities",
+            "I have no plans at all",
+            "I want to avoid learning new skills",
+            "I do not want any responsibility"
+        ],
+
+        answer:
+            "Growing professionally and taking on greater responsibilities"
+    },
+
+
+    {
+        question:
+            "How do you prioritize multiple tasks?",
+
+        options: [
+            "Consider urgency, importance and deadlines",
+            "Always do the easiest task first",
+            "Choose tasks randomly",
+            "Ignore deadlines"
+        ],
+
+        answer:
+            "Consider urgency, importance and deadlines"
+    },
+
+
+    {
+        question:
+            "What would you do if you made a mistake at work?",
+
+        options: [
+            "Take responsibility, correct it and learn from it",
+            "Hide the mistake",
+            "Blame a teammate",
+            "Pretend nothing happened"
+        ],
+
+        answer:
+            "Take responsibility, correct it and learn from it"
+    },
+
+
+    {
+        question:
+            "How do you manage your time effectively?",
+
+        options: [
+            "Plan tasks and allocate time based on priorities",
+            "Avoid making plans",
+            "Work only when someone reminds you",
+            "Ignore deadlines"
+        ],
+
+        answer:
+            "Plan tasks and allocate time based on priorities"
+    },
+
+
+    {
+        question:
+            "How would you describe your communication style?",
+
+        options: [
+            "Clear, respectful and adaptable",
+            "Aggressive and demanding",
+            "Avoiding communication",
+            "Speaking without listening"
+        ],
+
+        answer:
+            "Clear, respectful and adaptable"
+    },
+
+
+    {
+        question:
+            "What makes someone a good team member?",
+
+        options: [
+            "Good communication, cooperation and accountability",
+            "Working completely alone",
+            "Avoiding responsibility",
+            "Ignoring other team members"
+        ],
+
+        answer:
+            "Good communication, cooperation and accountability"
+    },
+
+
+    {
+        question:
+            "How do you handle a situation where you have a different opinion from your manager?",
+
+        options: [
+            "Respectfully explain your reasoning and listen to their perspective",
+            "Argue aggressively",
+            "Ignore the manager",
+            "Complain to everyone else"
+        ],
+
+        answer:
+            "Respectfully explain your reasoning and listen to their perspective"
+    },
+
+
+    {
+        question:
+            "How do you deal with failure?",
+
+        options: [
+            "Analyze what went wrong and use it as a learning opportunity",
+            "Give up immediately",
+            "Blame someone else",
+            "Ignore what happened"
+        ],
+
+        answer:
+            "Analyze what went wrong and use it as a learning opportunity"
+    },
+
+
+    {
+        question:
+            "What would you do if you were given an unfamiliar task?",
+
+        options: [
+            "Understand the requirements, research and ask appropriate questions",
+            "Refuse immediately",
+            "Pretend you understand everything",
+            "Ignore the task"
+        ],
+
+        answer:
+            "Understand the requirements, research and ask appropriate questions"
+    },
+
+
+    {
+        question:
+            "How do you handle tight deadlines?",
+
+        options: [
+            "Break the work into priorities and communicate potential issues early",
+            "Wait until the last moment",
+            "Ignore the deadline",
+            "Stop working on other tasks without informing anyone"
+        ],
+
+        answer:
+            "Break the work into priorities and communicate potential issues early"
+    },
+
+
+    {
+        question:
+            "What is an important quality of a good leader?",
+
+        options: [
+            "Clear communication and the ability to support the team",
+            "Controlling every small decision",
+            "Avoiding responsibility",
+            "Ignoring team members"
+        ],
+
+        answer:
+            "Clear communication and the ability to support the team"
+    },
+
+
+    {
+        question:
+            "How would you handle a difficult customer or colleague?",
+
+        options: [
+            "Remain professional, listen and work toward a solution",
+            "Respond angrily",
+            "Ignore them",
+            "End the conversation immediately"
+        ],
+
+        answer:
+            "Remain professional, listen and work toward a solution"
+    },
+
+
+    {
+        question:
+            "Why is teamwork important?",
+
+        options: [
+            "It allows people with different skills to work toward a common goal",
+            "It removes individual responsibility",
+            "It prevents communication",
+            "It makes planning unnecessary"
+        ],
+
+        answer:
+            "It allows people with different skills to work toward a common goal"
+    },
+
+
+    {
+        question:
+            "How do you learn a new skill?",
+
+        options: [
+            "Study the concept, practice it and apply it to real problems",
+            "Avoid practicing",
+            "Only read about it once",
+            "Wait for someone else to do it"
+        ],
+
+        answer:
+            "Study the concept, practice it and apply it to real problems"
+    },
+
+
+    {
+        question:
+            "What would you do if you disagreed with a team decision?",
+
+        options: [
+            "Share your concerns respectfully and support the final decision",
+            "Refuse to participate",
+            "Create conflict",
+            "Ignore the team"
+        ],
+
+        answer:
+            "Share your concerns respectfully and support the final decision"
+    },
+
+
+    {
+        question:
+            "How do you stay organized?",
+
+        options: [
+            "Use priorities, schedules and task lists",
+            "Keep everything in memory",
+            "Avoid planning",
+            "Work without deadlines"
+        ],
+
+        answer:
+            "Use priorities, schedules and task lists"
+    },
+
+
+    {
+        question:
+            "What is professional adaptability?",
+
+        options: [
+            "The ability to adjust to changing situations and requirements",
+            "Refusing to change your approach",
+            "Avoiding new responsibilities",
+            "Working only with familiar tasks"
+        ],
+
+        answer:
+            "The ability to adjust to changing situations and requirements"
+    },
+
+
+    {
+        question:
+            "How should you respond when you do not know the answer to an interview question?",
+
+        options: [
+            "Be honest and explain what you know or how you would find the answer",
+            "Invent an answer",
+            "Refuse to speak",
+            "Change the topic"
+        ],
+
+        answer:
+            "Be honest and explain what you know or how you would find the answer"
+    },
+
+
+    {
+        question:
+            "What is a good way to prepare for a behavioral interview?",
+
+        options: [
+            "Prepare examples from your experiences using a structured approach",
+            "Memorize random answers",
+            "Avoid thinking about previous experiences",
+            "Prepare nothing"
+        ],
+
+        answer:
+            "Prepare examples from your experiences using a structured approach"
+    },
+
+
+    {
+        question:
+            "How should you receive feedback from a manager?",
+
+        options: [
+            "Listen, understand it and identify ways to improve",
+            "Immediately reject it",
+            "Take it personally and stop working",
+            "Ignore it"
+        ],
+
+        answer:
+            "Listen, understand it and identify ways to improve"
+    },
+
+
+    {
+        question:
+            "What should you do before attending an interview?",
+
+        options: [
+            "Research the company, understand the role and prepare examples",
+            "Avoid researching the company",
+            "Arrive without knowing the job",
+            "Prepare only your clothes"
+        ],
+
+        answer:
+            "Research the company, understand the role and prepare examples"
+    }
+    ,
+
+{
+    question: "What is your greatest strength?",
+    options: [
+        "Mention a genuine strength with an example",
+        "Say you are perfect",
+        "Say you have no strengths",
+        "Avoid answering"
+    ],
+    answer: "Mention a genuine strength with an example"
+},
+
+{
+    question: "What is your biggest weakness?",
+    options: [
+        "Mention a genuine weakness and explain how you are improving",
+        "Say you have no weaknesses",
+        "Blame your teammates",
+        "Refuse to answer"
+    ],
+    answer: "Mention a genuine weakness and explain how you are improving"
+},
+
+{
+    question: "Why should we hire you?",
+    options: [
+        "Explain your relevant skills, knowledge and willingness to contribute",
+        "Because you need any job",
+        "Because you are better than everyone",
+        "Because the company has no other choice"
+    ],
+    answer: "Explain your relevant skills, knowledge and willingness to contribute"
+},
+
+{
+    question: "Why did you choose your field of study?",
+    options: [
+        "Explain your genuine interest and motivation",
+        "Say you had no choice",
+        "Say everyone selected it",
+        "Avoid answering"
+    ],
+    answer: "Explain your genuine interest and motivation"
+},
+
+{
+    question: "What are your short-term career goals?",
+    options: [
+        "Develop relevant skills and gain practical experience",
+        "Avoid learning new skills",
+        "Change jobs every month",
+        "Have no goals"
+    ],
+    answer: "Develop relevant skills and gain practical experience"
+},
+
+{
+    question: "How do you handle failure?",
+    options: [
+        "Analyze what went wrong and learn from the experience",
+        "Hide the failure",
+        "Blame others",
+        "Give up immediately"
+    ],
+    answer: "Analyze what went wrong and learn from the experience"
+},
+
+{
+    question: "How do you handle criticism?",
+    options: [
+        "Listen carefully and use useful feedback to improve",
+        "Become defensive",
+        "Ignore everyone",
+        "Argue immediately"
+    ],
+    answer: "Listen carefully and use useful feedback to improve"
+},
+
+{
+    question: "How do you handle stress?",
+    options: [
+        "Stay organized, prioritize tasks and remain calm",
+        "Ignore all responsibilities",
+        "Stop communicating",
+        "Panic immediately"
+    ],
+    answer: "Stay organized, prioritize tasks and remain calm"
+},
+
+{
+    question: "How do you handle deadlines?",
+    options: [
+        "Plan tasks and monitor progress to complete work on time",
+        "Wait until the last minute",
+        "Ignore the deadline",
+        "Ask others to do everything"
+    ],
+    answer: "Plan tasks and monitor progress to complete work on time"
+},
+
+{
+    question: "How do you prioritize your work?",
+    options: [
+        "Consider importance, urgency and deadlines",
+        "Choose randomly",
+        "Always choose the easiest task",
+        "Ignore deadlines"
+    ],
+    answer: "Consider importance, urgency and deadlines"
+},
+
+{
+    question: "How do you manage multiple responsibilities?",
+    options: [
+        "Organize tasks and allocate time according to priorities",
+        "Work randomly",
+        "Ignore some responsibilities",
+        "Avoid planning"
+    ],
+    answer: "Organize tasks and allocate time according to priorities"
+},
+
+{
+    question: "How do you handle a difficult teammate?",
+    options: [
+        "Communicate respectfully and try to understand the issue",
+        "Start an argument",
+        "Ignore them completely",
+        "Insult them"
+    ],
+    answer: "Communicate respectfully and try to understand the issue"
+},
+
+{
+    question: "What would you do if a teammate disagreed with you?",
+    options: [
+        "Listen to their viewpoint and discuss the issue respectfully",
+        "Reject their opinion immediately",
+        "Start an argument",
+        "Stop working with them"
+    ],
+    answer: "Listen to their viewpoint and discuss the issue respectfully"
+},
+
+{
+    question: "What makes you a good team member?",
+    options: [
+        "Communication, cooperation and responsibility",
+        "Avoiding teamwork",
+        "Taking all the credit",
+        "Ignoring others"
+    ],
+    answer: "Communication, cooperation and responsibility"
+},
+
+{
+    question: "What is your approach to teamwork?",
+    options: [
+        "Communicate clearly and contribute toward the common goal",
+        "Work without informing anyone",
+        "Avoid responsibilities",
+        "Compete with every teammate"
+    ],
+    answer: "Communicate clearly and contribute toward the common goal"
+},
+
+{
+    question: "Have you ever taken a leadership role?",
+    options: [
+        "Explain a situation where you coordinated or guided others",
+        "Say leaders do everything alone",
+        "Say leadership is unnecessary",
+        "Avoid answering"
+    ],
+    answer: "Explain a situation where you coordinated or guided others"
+},
+
+{
+    question: "What makes a good leader?",
+    options: [
+        "Communication, responsibility and the ability to guide a team",
+        "Controlling everyone",
+        "Ignoring team members",
+        "Taking all the credit"
+    ],
+    answer: "Communication, responsibility and the ability to guide a team"
+},
+
+{
+    question: "How do you motivate yourself?",
+    options: [
+        "Set goals and focus on progress",
+        "Wait for others to motivate you",
+        "Avoid challenging tasks",
+        "Ignore your goals"
+    ],
+    answer: "Set goals and focus on progress"
+},
+
+{
+    question: "What motivates you to learn?",
+    options: [
+        "Curiosity, improvement and practical application",
+        "Avoiding new topics",
+        "Only external pressure",
+        "Avoiding challenges"
+    ],
+    answer: "Curiosity, improvement and practical application"
+},
+
+{
+    question: "How do you learn a new skill?",
+    options: [
+        "Study the basics, practice and apply the skill in projects",
+        "Only watch videos without practice",
+        "Avoid practice",
+        "Wait for someone else to do it"
+    ],
+    answer: "Study the basics, practice and apply the skill in projects"
+},
+
+{
+    question: "How do you adapt to change?",
+    options: [
+        "Understand the change and learn what is needed",
+        "Reject every change",
+        "Ignore new requirements",
+        "Stop working"
+    ],
+    answer: "Understand the change and learn what is needed"
+},
+
+{
+    question: "How do you handle a new responsibility?",
+    options: [
+        "Understand expectations and plan how to complete it",
+        "Immediately refuse",
+        "Ignore the responsibility",
+        "Blame someone else"
+    ],
+    answer: "Understand expectations and plan how to complete it"
+},
+
+{
+    question: "What would you do if you made a mistake?",
+    options: [
+        "Accept responsibility, correct it and learn from it",
+        "Hide it",
+        "Blame someone else",
+        "Pretend it never happened"
+    ],
+    answer: "Accept responsibility, correct it and learn from it"
+},
+
+{
+    question: "What would you do if you missed a deadline?",
+    options: [
+        "Communicate the issue, complete the work and prevent it from happening again",
+        "Hide the delay",
+        "Blame the team",
+        "Ignore the work"
+    ],
+    answer: "Communicate the issue, complete the work and prevent it from happening again"
+},
+
+{
+    question: "How do you respond when you do not understand a task?",
+    options: [
+        "Ask relevant questions and clarify the requirements",
+        "Guess everything",
+        "Ignore the task",
+        "Wait without communicating"
+    ],
+    answer: "Ask relevant questions and clarify the requirements"
+},
+
+{
+    question: "What would you do if you received unclear instructions?",
+    options: [
+        "Ask for clarification before proceeding",
+        "Make random assumptions",
+        "Ignore the instructions",
+        "Blame the person"
+    ],
+    answer: "Ask for clarification before proceeding"
+},
+
+{
+    question: "How do you communicate with your teammates?",
+    options: [
+        "Clearly, respectfully and regularly",
+        "Only when there is a problem",
+        "Never communicate",
+        "Use unclear messages"
+    ],
+    answer: "Clearly, respectfully and regularly"
+},
+
+{
+    question: "What is active listening?",
+    options: [
+        "Paying attention, understanding and responding appropriately",
+        "Interrupting frequently",
+        "Ignoring the speaker",
+        "Checking your phone while listening"
+    ],
+    answer: "Paying attention, understanding and responding appropriately"
+},
+
+{
+    question: "What makes a good listener?",
+    options: [
+        "Attention, patience and understanding",
+        "Interrupting constantly",
+        "Ignoring details",
+        "Avoiding eye contact"
+    ],
+    answer: "Attention, patience and understanding"
+},
+
+{
+    question: "How do you handle a misunderstanding?",
+    options: [
+        "Clarify the issue through respectful communication",
+        "Assume the worst",
+        "Start an argument",
+        "Ignore it forever"
+    ],
+    answer: "Clarify the issue through respectful communication"
+},
+
+{
+    question: "What would you do if a teammate needed help?",
+    options: [
+        "Help when possible while managing your own responsibilities",
+        "Always refuse",
+        "Ignore them",
+        "Make the task harder"
+    ],
+    answer: "Help when possible while managing your own responsibilities"
+},
+
+{
+    question: "How do you respond when a team succeeds?",
+    options: [
+        "Recognize the team's contribution and celebrate together",
+        "Take all the credit",
+        "Blame others",
+        "Ignore the achievement"
+    ],
+    answer: "Recognize the team's contribution and celebrate together"
+},
+
+{
+    question: "What would you do if your idea was rejected?",
+    options: [
+        "Understand the reasons and consider other approaches",
+        "Become angry",
+        "Stop contributing",
+        "Criticize the team"
+    ],
+    answer: "Understand the reasons and consider other approaches"
+},
+
+{
+    question: "How do you handle a new workplace environment?",
+    options: [
+        "Observe, learn the culture and build professional relationships",
+        "Avoid everyone",
+        "Reject company practices",
+        "Refuse to learn"
+    ],
+    answer: "Observe, learn the culture and build professional relationships"
+},
+
+{
+    question: "What is workplace ethics?",
+    options: [
+        "Principles that guide responsible and respectful workplace behavior",
+        "Rules for avoiding work",
+        "Ways to get personal benefits",
+        "Ignoring company policies"
+    ],
+    answer: "Principles that guide responsible and respectful workplace behavior"
+},
+
+{
+    question: "How do you handle a task outside your comfort zone?",
+    options: [
+        "Learn what is needed and attempt the task",
+        "Immediately refuse",
+        "Ignore it",
+        "Blame the assignment"
+    ],
+    answer: "Learn what is needed and attempt the task"
+},
+
+{
+    question: "What is continuous learning?",
+    options: [
+        "Regularly improving knowledge and skills",
+        "Studying only before exams",
+        "Avoiding new technologies",
+        "Stopping after graduation"
+    ],
+    answer: "Regularly improving knowledge and skills"
+},
+
+{
+    question: "How do you keep your skills updated?",
+    options: [
+        "Practice, courses, projects and relevant resources",
+        "Avoid new technology",
+        "Depend only on old notes",
+        "Stop learning after college"
+    ],
+    answer: "Practice, courses, projects and relevant resources"
+},
+
+{
+    question: "How do you handle uncertainty?",
+    options: [
+        "Gather information, identify risks and adapt as needed",
+        "Panic immediately",
+        "Ignore everything",
+        "Make random decisions"
+    ],
+    answer: "Gather information, identify risks and adapt as needed"
+},
+
+{
+    question: "What is workplace diversity?",
+    options: [
+        "Having people with different backgrounds, experiences and perspectives",
+        "Hiring identical people",
+        "Avoiding different opinions",
+        "Allowing only one perspective"
+    ],
+    answer: "Having people with different backgrounds, experiences and perspectives"
+},
+
+{
+    question: "Why is teamwork important?",
+    options: [
+        "Different skills and perspectives can help achieve shared goals",
+        "It removes responsibility",
+        "It prevents communication",
+        "It eliminates individual contribution"
+    ],
+    answer: "Different skills and perspectives can help achieve shared goals"
+},
+
+{
+    question: "How do you handle a team member who is not contributing?",
+    options: [
+        "Discuss the issue respectfully and identify how to improve participation",
+        "Insult them",
+        "Do nothing",
+        "Remove them without discussion"
+    ],
+    answer: "Discuss the issue respectfully and identify how to improve participation"
+},
+
+{
+    question: "What would you do if you disagreed with a team decision?",
+    options: [
+        "Share your concerns respectfully and support the final decision",
+        "Refuse to cooperate",
+        "Create conflict",
+        "Leave immediately"
+    ],
+    answer: "Share your concerns respectfully and support the final decision"
+},
+
+{
+    question: "How do you handle an unexpected problem?",
+    options: [
+        "Stay calm, understand the cause and work on a solution",
+        "Panic",
+        "Ignore it",
+        "Blame someone immediately"
+    ],
+    answer: "Stay calm, understand the cause and work on a solution"
+},
+
+{
+    question: "What is a positive attitude at work?",
+    options: [
+        "Being constructive, respectful and willing to solve problems",
+        "Ignoring problems",
+        "Complaining constantly",
+        "Avoiding responsibility"
+    ],
+    answer: "Being constructive, respectful and willing to solve problems"
+},
+
+{
+    question: "How do you deal with failure in a project?",
+    options: [
+        "Analyze what went wrong and use the lessons in future work",
+        "Hide the failure",
+        "Blame the team",
+        "Give up permanently"
+    ],
+    answer: "Analyze what went wrong and use the lessons in future work"
+},
+
+{
+    question: "What would you do if you completed your work early?",
+    options: [
+        "Review the work and help with other priorities if appropriate",
+        "Leave immediately",
+        "Delete your work",
+        "Avoid all further tasks"
+    ],
+    answer: "Review the work and help with other priorities if appropriate"
+},
+
+{
+    question: "How do you maintain work quality?",
+    options: [
+        "Review requirements, test the work and correct errors",
+        "Submit without checking",
+        "Ignore feedback",
+        "Work quickly regardless of errors"
+    ],
+    answer: "Review requirements, test the work and correct errors"
+},
+
+{
+    question: "What is self-discipline?",
+    options: [
+        "Managing your behavior and staying focused on responsibilities",
+        "Doing whatever you want",
+        "Avoiding schedules",
+        "Ignoring deadlines"
+    ],
+    answer: "Managing your behavior and staying focused on responsibilities"
+},
+
+{
+    question: "How do you stay organized?",
+    options: [
+        "Use priorities, schedules and task lists",
+        "Keep everything random",
+        "Avoid planning",
+        "Depend completely on memory"
+    ],
+    answer: "Use priorities, schedules and task lists"
+},
+
+{
+    question: "How do you prepare for an interview?",
+    options: [
+        "Research the company, review the role and practice relevant questions",
+        "Prepare nothing",
+        "Research only the salary",
+        "Avoid learning about the company"
+    ],
+    answer: "Research the company, review the role and practice relevant questions"
+},
+
+{
+    question: "What should you do before attending an interview?",
+    options: [
+        "Research the company, understand the role and prepare examples",
+        "Avoid researching the company",
+        "Arrive without knowing the job",
+        "Prepare only your clothes"
+    ],
+    answer: "Research the company, understand the role and prepare examples"
+},
+
+{
+    question: "How should you introduce yourself in an interview?",
+    options: [
+        "Give a concise introduction covering your education, skills and relevant experience",
+        "Tell your entire personal history",
+        "Speak only about salary",
+        "Give no information"
+    ],
+    answer: "Give a concise introduction covering your education, skills and relevant experience"
+},
+
+{
+    question: "How should you answer behavioral questions?",
+    options: [
+        "Use a specific situation and explain your actions and results",
+        "Give unrelated answers",
+        "Use only one-word answers",
+        "Avoid examples"
+    ],
+    answer: "Use a specific situation and explain your actions and results"
+},
+
+{
+    question: "What does the STAR method help with?",
+    options: [
+        "Structuring answers to behavioral interview questions",
+        "Writing source code",
+        "Creating databases",
+        "Designing websites"
+    ],
+    answer: "Structuring answers to behavioral interview questions"
+},
+
+{
+    question: "What should you do if you do not know an interview answer?",
+    options: [
+        "Be honest and explain what you know or how you would find the answer",
+        "Invent a false answer confidently",
+        "Become silent",
+        "Blame the interviewer"
+    ],
+    answer: "Be honest and explain what you know or how you would find the answer"
+},
+
+{
+    question: "How should you respond to an unexpected interview question?",
+    options: [
+        "Take a moment to think and provide a clear answer",
+        "Panic immediately",
+        "Leave the interview",
+        "Refuse every question"
+    ],
+    answer: "Take a moment to think and provide a clear answer"
+},
+
+{
+    question: "What should you do if you disagree with an interviewer?",
+    options: [
+        "Express your viewpoint respectfully and support it with reasoning",
+        "Argue aggressively",
+        "Insult the interviewer",
+        "Stop answering"
+    ],
+    answer: "Express your viewpoint respectfully and support it with reasoning"
+},
+
+{
+    question: "How should you respond to salary questions?",
+    options: [
+        "Discuss expectations professionally based on the role and market",
+        "Demand an unrealistic amount",
+        "Refuse to discuss anything",
+        "Insult the company"
+    ],
+    answer: "Discuss expectations professionally based on the role and market"
+},
+
+{
+    question: "What should you do after making an interview mistake?",
+    options: [
+        "Correct yourself calmly and continue",
+        "Leave immediately",
+        "Blame the interviewer",
+        "Stop speaking"
+    ],
+    answer: "Correct yourself calmly and continue"
+},
+
+{
+    question: "How can you demonstrate confidence in an interview?",
+    options: [
+        "Speak clearly, maintain appropriate eye contact and prepare well",
+        "Speak aggressively",
+        "Interrupt the interviewer",
+        "Avoid answering questions"
+    ],
+    answer: "Speak clearly, maintain appropriate eye contact and prepare well"
+},
+
+{
+    question: "What is professional behavior?",
+    options: [
+        "Being respectful, responsible and reliable",
+        "Ignoring workplace rules",
+        "Arriving late regularly",
+        "Avoiding communication"
+    ],
+    answer: "Being respectful, responsible and reliable"
+},
+
+{
+    question: "Why is punctuality important?",
+    options: [
+        "It demonstrates respect for time and responsibility",
+        "It guarantees promotion",
+        "It removes all responsibilities",
+        "It replaces technical skills"
+    ],
+    answer: "It demonstrates respect for time and responsibility"
+},
+
+{
+    question: "How should you handle confidential information?",
+    options: [
+        "Protect it and share it only with authorized people",
+        "Share it with friends",
+        "Post it online",
+        "Ignore company policies"
+    ],
+    answer: "Protect it and share it only with authorized people"
+},
+
+{
+    question: "What should you do if you see unethical behavior at work?",
+    options: [
+        "Follow appropriate reporting procedures and company policies",
+        "Join the behavior",
+        "Share it publicly immediately",
+        "Ignore every situation"
+    ],
+    answer: "Follow appropriate reporting procedures and company policies"
+},
+
+{
+    question: "How do you handle customer complaints?",
+    options: [
+        "Listen carefully, understand the issue and provide an appropriate solution",
+        "Argue with the customer",
+        "Ignore the complaint",
+        "Blame the customer"
+    ],
+    answer: "Listen carefully, understand the issue and provide an appropriate solution"
+},
+
+{
+    question: "What is emotional intelligence?",
+    options: [
+        "Understanding and managing your emotions while recognizing others' emotions",
+        "Avoiding all emotions",
+        "Being emotional at work",
+        "Ignoring other people's feelings"
+    ],
+    answer: "Understanding and managing your emotions while recognizing others' emotions"
+},
+
+{
+    question: "How can emotional intelligence help at work?",
+    options: [
+        "It can improve communication, relationships and conflict management",
+        "It removes the need for teamwork",
+        "It guarantees leadership",
+        "It replaces technical skills"
+    ],
+    answer: "It can improve communication, relationships and conflict management"
+},
+
+{
+    question: "What should you do when priorities suddenly change?",
+    options: [
+        "Reassess your tasks and adjust your plan",
+        "Ignore the new priority",
+        "Continue without communicating",
+        "Stop working"
+    ],
+    answer: "Reassess your tasks and adjust your plan"
+},
+
+{
+    question: "What should you do when you receive positive feedback?",
+    options: [
+        "Appreciate it and continue improving",
+        "Stop learning",
+        "Take credit for everything",
+        "Ignore it completely"
+    ],
+    answer: "Appreciate it and continue improving"
+},
+
+{
+    question: "How do you build professional relationships?",
+    options: [
+        "Communicate respectfully, be reliable and support others",
+        "Avoid everyone",
+        "Only contact people when you need something",
+        "Compete with everyone"
+    ],
+    answer: "Communicate respectfully, be reliable and support others"
+},
+
+{
+    question: "What should you do when joining a new team?",
+    options: [
+        "Understand the team's goals, processes and responsibilities",
+        "Change everything immediately",
+        "Avoid team members",
+        "Ignore existing processes"
+    ],
+    answer: "Understand the team's goals, processes and responsibilities"
+},
+
+{
+    question: "How do you handle repetitive work?",
+    options: [
+        "Complete it carefully while looking for ways to improve efficiency",
+        "Ignore the work",
+        "Do it carelessly",
+        "Refuse every repetitive task"
+    ],
+    answer: "Complete it carefully while looking for ways to improve efficiency"
+},
+
+{
+    question: "What would you do if you had too much work?",
+    options: [
+        "Prioritize tasks and communicate if additional support is needed",
+        "Hide the workload",
+        "Ignore deadlines",
+        "Stop working"
+    ],
+    answer: "Prioritize tasks and communicate if additional support is needed"
+},
+
+{
+    question: "What should you do at the end of an interview?",
+    options: [
+        "Thank the interviewer and ask relevant questions",
+        "Leave without saying anything",
+        "Ask only about salary",
+        "Criticize the company"
+    ],
+    answer: "Thank the interviewer and ask relevant questions"
+}
+
+],
+
+            
+
+
+
+            /* =============================================
+               DESIGN
+            ============================================== */
+
+            Design: [
+
+    {
+        question:
+            "What is the primary goal of UX design?",
+
+        options: [
+            "Improve the user's overall experience with a product",
+            "Write backend code",
+            "Manage database servers",
+            "Increase file storage"
+        ],
+
+        answer:
+            "Improve the user's overall experience with a product"
+    },
+
+
+    {
+        question:
+            "What does UI stand for?",
+
+        options: [
+            "User Interface",
+            "Universal Integration",
+            "User Information",
+            "Unified Interaction"
+        ],
+
+        answer:
+            "User Interface"
+    },
+
+
+    {
+        question:
+            "What does UX stand for?",
+
+        options: [
+            "User Experience",
+            "User Extension",
+            "Universal Experience",
+            "User Execution"
+        ],
+
+        answer:
+            "User Experience"
+    },
+
+
+    {
+        question:
+            "What is a wireframe?",
+
+        options: [
+            "A basic visual representation of a page or interface",
+            "A completed database",
+            "A programming language",
+            "A server configuration"
+        ],
+
+        answer:
+            "A basic visual representation of a page or interface"
+    },
+
+
+    {
+        question:
+            "What is the main purpose of a prototype?",
+
+        options: [
+            "Test and demonstrate how a design may work",
+            "Store application data",
+            "Replace the backend",
+            "Create a database"
+        ],
+
+        answer:
+            "Test and demonstrate how a design may work"
+    },
+
+
+    {
+        question:
+            "What is a user persona?",
+
+        options: [
+            "A fictional representation of a target user based on research",
+            "A type of programming language",
+            "A database record",
+            "A website component"
+        ],
+
+        answer:
+            "A fictional representation of a target user based on research"
+    },
+
+
+    {
+        question:
+            "What is user research used for?",
+
+        options: [
+            "Understanding users, their needs and behaviors",
+            "Writing JavaScript code",
+            "Managing servers",
+            "Creating database tables"
+        ],
+
+        answer:
+            "Understanding users, their needs and behaviors"
+    },
+
+
+    {
+        question:
+            "What is visual hierarchy in design?",
+
+        options: [
+            "Organizing elements so users can understand their importance",
+            "Making every element the same size",
+            "Removing navigation",
+            "Using only one color"
+        ],
+
+        answer:
+            "Organizing elements so users can understand their importance"
+    },
+
+
+    {
+        question:
+            "Why is typography important in UI design?",
+
+        options: [
+            "It affects readability, hierarchy and visual communication",
+            "It controls the database",
+            "It replaces user research",
+            "It manages server requests"
+        ],
+
+        answer:
+            "It affects readability, hierarchy and visual communication"
+    },
+
+
+    {
+        question:
+            "What is responsive design?",
+
+        options: [
+            "Design that adapts to different screen sizes and devices",
+            "Design that works only on desktop",
+            "Design without navigation",
+            "Design that uses only images"
+        ],
+
+        answer:
+            "Design that adapts to different screen sizes and devices"
+    },
+
+
+    {
+        question:
+            "What is accessibility in digital design?",
+
+        options: [
+            "Making a product usable by people with different abilities",
+            "Making a product available only on desktop",
+            "Using more animations",
+            "Using only large fonts"
+        ],
+
+        answer:
+            "Making a product usable by people with different abilities"
+    },
+
+
+    {
+        question:
+            "Why is color contrast important?",
+
+        options: [
+            "It improves readability and accessibility",
+            "It increases database performance",
+            "It reduces JavaScript code",
+            "It replaces typography"
+        ],
+
+        answer:
+            "It improves readability and accessibility"
+    },
+
+
+    {
+        question:
+            "What is a design system?",
+
+        options: [
+            "A collection of reusable design components, patterns and guidelines",
+            "A programming language",
+            "A database management system",
+            "A server monitoring tool"
+        ],
+
+        answer:
+            "A collection of reusable design components, patterns and guidelines"
+    },
+
+
+    {
+        question:
+            "What is a user flow?",
+
+        options: [
+            "The steps a user takes to complete a task",
+            "The flow of data through a database",
+            "A programming loop",
+            "A server request"
+        ],
+
+        answer:
+            "The steps a user takes to complete a task"
+    },
+
+
+    {
+        question:
+            "What is information architecture?",
+
+        options: [
+            "Organizing and structuring information so users can find it easily",
+            "Designing computer hardware",
+            "Writing database queries",
+            "Creating animations"
+        ],
+
+        answer:
+            "Organizing and structuring information so users can find it easily"
+    },
+
+
+    {
+        question:
+            "What is usability testing?",
+
+        options: [
+            "Testing a product with users to identify usability problems",
+            "Testing server speed only",
+            "Testing database storage",
+            "Testing programming syntax"
+        ],
+
+        answer:
+            "Testing a product with users to identify usability problems"
+    },
+
+
+    {
+        question:
+            "What is the purpose of a design critique?",
+
+        options: [
+            "Evaluate a design and identify opportunities for improvement",
+            "Replace user research",
+            "Write application code",
+            "Create database tables"
+        ],
+
+        answer:
+            "Evaluate a design and identify opportunities for improvement"
+    },
+
+
+    {
+        question:
+            "What is interaction design?",
+
+        options: [
+            "Designing how users interact with a digital product",
+            "Designing computer hardware",
+            "Managing databases",
+            "Writing server code"
+        ],
+
+        answer:
+            "Designing how users interact with a digital product"
+    },
+
+
+    {
+        question:
+            "What is a call-to-action (CTA)?",
+
+        options: [
+            "An element that encourages users to perform a specific action",
+            "A database command",
+            "A server configuration",
+            "A type of image format"
+        ],
+
+        answer:
+            "An element that encourages users to perform a specific action"
+    },
+
+
+    {
+        question:
+            "Why is consistency important in UI design?",
+
+        options: [
+            "It makes interfaces easier to understand and use",
+            "It removes the need for testing",
+            "It makes every page different",
+            "It increases server performance"
+        ],
+
+        answer:
+            "It makes interfaces easier to understand and use"
+    },
+
+
+    {
+        question:
+            "What is design thinking?",
+
+        options: [
+            "A human-centered approach to solving problems",
+            "A programming framework",
+            "A database technique",
+            "A server management method"
+        ],
+
+        answer:
+            "A human-centered approach to solving problems"
+    },
+
+
+    {
+        question:
+            "Which is an important stage of design thinking?",
+
+        options: [
+            "Empathize",
+            "Compile",
+            "Deploy",
+            "Execute"
+        ],
+
+        answer:
+            "Empathize"
+    },
+
+
+    {
+        question:
+            "What is Figma commonly used for?",
+
+        options: [
+            "Interface design and prototyping",
+            "Database management",
+            "Server administration",
+            "Operating system development"
+        ],
+
+        answer:
+            "Interface design and prototyping"
+    },
+
+
+    {
+        question:
+            "What is a low-fidelity prototype?",
+
+        options: [
+            "A simple representation used to explore structure and ideas",
+            "A fully coded application",
+            "A production database",
+            "A finished visual design"
+        ],
+
+        answer:
+            "A simple representation used to explore structure and ideas"
+    },
+
+
+    {
+        question:
+            "What is a high-fidelity prototype?",
+
+        options: [
+            "A detailed representation that closely resembles the final product",
+            "A simple hand-drawn sketch only",
+            "A database schema",
+            "A server configuration"
+        ],
+
+        answer:
+            "A detailed representation that closely resembles the final product"
+    },
+
+
+    {
+        question:
+            "Why should designers test prototypes with users?",
+
+        options: [
+            "To discover usability issues before final development",
+            "To avoid gathering feedback",
+            "To replace all design decisions",
+            "To increase database capacity"
+        ],
+
+        answer:
+            "To discover usability issues before final development"
+    },
+
+
+    {
+        question:
+            "What is whitespace in design?",
+
+        options: [
+            "The empty space between and around design elements",
+            "Unused database storage",
+            "A programming error",
+            "A type of image"
+        ],
+
+        answer:
+            "The empty space between and around design elements"
+    },
+
+
+    {
+        question:
+            "What is a grid system used for in UI design?",
+
+        options: [
+            "Creating consistent alignment and layout",
+            "Managing databases",
+            "Writing JavaScript",
+            "Testing server performance"
+        ],
+
+        answer:
+            "Creating consistent alignment and layout"
+    },
+
+
+    {
+        question:
+            "What is affordance in user interface design?",
+
+        options: [
+            "A visual or functional cue that suggests how an element can be used",
+            "A type of database",
+            "A programming language",
+            "A server protocol"
+        ],
+
+        answer:
+            "A visual or functional cue that suggests how an element can be used"
+    },
+
+
+    {
+        question:
+            "Why is feedback important in an interface?",
+
+        options: [
+            "It tells users what happened after they perform an action",
+            "It removes the need for navigation",
+            "It replaces accessibility",
+            "It controls the database"
+        ],
+
+        answer:
+            "It tells users what happened after they perform an action"
+    },
+
+ ,
+
+{
+    question: "What is user-centered design?",
+    options: [
+        "Designing based on user needs and expectations",
+        "Designing only for developers",
+        "Designing without research",
+        "Designing only for business owners"
+    ],
+    answer: "Designing based on user needs and expectations"
+},
+
+{
+    question: "What is usability?",
+    options: [
+        "How easily users can use a product to achieve their goals",
+        "The visual color of a product",
+        "The size of the database",
+        "The speed of a compiler"
+    ],
+    answer: "How easily users can use a product to achieve their goals"
+},
+
+{
+    question: "What is a wireframe?",
+    options: [
+        "A basic visual structure of a page or interface",
+        "A database schema",
+        "A programming language",
+        "A final marketing poster"
+    ],
+    answer: "A basic visual structure of a page or interface"
+},
+
+{
+    question: "What is a prototype?",
+    options: [
+        "An interactive or visual representation of a product concept",
+        "A completed database",
+        "A server configuration",
+        "A programming compiler"
+    ],
+    answer: "An interactive or visual representation of a product concept"
+},
+
+{
+    question: "Why is user research important?",
+    options: [
+        "It helps understand users and their needs",
+        "It removes the need for testing",
+        "It replaces development",
+        "It guarantees every design will succeed"
+    ],
+    answer: "It helps understand users and their needs"
+},
+
+{
+    question: "What is an empathy map?",
+    options: [
+        "A tool used to understand what users say, think, do and feel",
+        "A website navigation map",
+        "A database diagram",
+        "A color palette"
+    ],
+    answer: "A tool used to understand what users say, think, do and feel"
+},
+
+{
+    question: "What is a persona?",
+    options: [
+        "A fictional representation of a target user",
+        "A programming object",
+        "A database record",
+        "A testing tool"
+    ],
+    answer: "A fictional representation of a target user"
+},
+
+{
+    question: "What is a user journey map?",
+    options: [
+        "A representation of the user's experience across different interactions",
+        "A network topology",
+        "A database structure",
+        "A coding workflow"
+    ],
+    answer: "A representation of the user's experience across different interactions"
+},
+
+{
+    question: "What is information architecture?",
+    options: [
+        "Organizing information so users can find and understand it",
+        "Designing computer hardware",
+        "Writing backend code",
+        "Managing passwords"
+    ],
+    answer: "Organizing information so users can find and understand it"
+},
+
+{
+    question: "What is visual hierarchy?",
+    options: [
+        "Arranging elements so users notice important information first",
+        "Organizing database tables",
+        "Creating server permissions",
+        "Writing HTML"
+    ],
+    answer: "Arranging elements so users notice important information first"
+},
+
+{
+    question: "What is contrast in visual design?",
+    options: [
+        "Creating differences between elements to improve visibility",
+        "Making every element identical",
+        "Removing all colors",
+        "Reducing content"
+    ],
+    answer: "Creating differences between elements to improve visibility"
+},
+
+{
+    question: "What is alignment in design?",
+    options: [
+        "Positioning elements in a visually organized way",
+        "Adding more content",
+        "Changing database values",
+        "Writing JavaScript"
+    ],
+    answer: "Positioning elements in a visually organized way"
+},
+
+{
+    question: "What is consistency in UI design?",
+    options: [
+        "Using similar patterns and behaviors throughout an interface",
+        "Changing every screen completely",
+        "Using random colors",
+        "Removing navigation"
+    ],
+    answer: "Using similar patterns and behaviors throughout an interface"
+},
+
+{
+    question: "What is whitespace?",
+    options: [
+        "Empty space between design elements",
+        "Unused database storage",
+        "White text only",
+        "A blank webpage"
+    ],
+    answer: "Empty space between design elements"
+},
+
+{
+    question: "Why is whitespace useful?",
+    options: [
+        "It improves readability and reduces visual clutter",
+        "It removes functionality",
+        "It increases database size",
+        "It makes every element smaller"
+    ],
+    answer: "It improves readability and reduces visual clutter"
+},
+
+{
+    question: "What is typography?",
+    options: [
+        "The design and arrangement of text",
+        "The arrangement of database tables",
+        "The design of computer hardware",
+        "The creation of animations only"
+    ],
+    answer: "The design and arrangement of text"
+},
+
+{
+    question: "Why is typography important?",
+    options: [
+        "It improves readability and communication",
+        "It replaces user research",
+        "It controls server performance",
+        "It creates databases"
+    ],
+    answer: "It improves readability and communication"
+},
+
+{
+    question: "What is a design system?",
+    options: [
+        "A collection of reusable design components and guidelines",
+        "A database management system",
+        "A programming language",
+        "A testing framework"
+    ],
+    answer: "A collection of reusable design components and guidelines"
+},
+
+{
+    question: "What is a UI component?",
+    options: [
+        "A reusable interface element such as a button or input",
+        "A database server",
+        "A programming compiler",
+        "A network device"
+    ],
+    answer: "A reusable interface element such as a button or input"
+},
+
+{
+    question: "What is responsive design?",
+    options: [
+        "Designing interfaces that adapt to different screen sizes",
+        "Designing only for desktop",
+        "Designing only for mobile",
+        "Removing all images"
+    ],
+    answer: "Designing interfaces that adapt to different screen sizes"
+},
+
+{
+    question: "What is mobile-first design?",
+    options: [
+        "Designing for smaller screens first and then expanding",
+        "Designing only mobile applications",
+        "Ignoring desktop users",
+        "Designing without testing"
+    ],
+    answer: "Designing for smaller screens first and then expanding"
+},
+
+{
+    question: "What is accessibility in design?",
+    options: [
+        "Designing products that can be used by people with different abilities",
+        "Designing only for experts",
+        "Using more animations",
+        "Removing text"
+    ],
+    answer: "Designing products that can be used by people with different abilities"
+},
+
+{
+    question: "What is a good accessibility practice for images?",
+    options: [
+        "Provide meaningful alternative text when appropriate",
+        "Remove all image descriptions",
+        "Use images instead of all text",
+        "Hide images from screen readers"
+    ],
+    answer: "Provide meaningful alternative text when appropriate"
+},
+
+{
+    question: "What is usability testing?",
+    options: [
+        "Observing users while they perform tasks with a product",
+        "Testing only the database",
+        "Checking source code formatting",
+        "Testing internet speed"
+    ],
+    answer: "Observing users while they perform tasks with a product"
+},
+
+{
+    question: "Why is usability testing performed?",
+    options: [
+        "To identify problems users experience with a design",
+        "To guarantee zero bugs",
+        "To replace development",
+        "To increase database storage"
+    ],
+    answer: "To identify problems users experience with a design"
+},
+
+{
+    question: "What is A/B testing?",
+    options: [
+        "Comparing two versions of a design or experience",
+        "Testing two databases",
+        "Testing two programming languages",
+        "Testing hardware components"
+    ],
+    answer: "Comparing two versions of a design or experience"
+},
+
+{
+    question: "What is a user flow?",
+    options: [
+        "The sequence of steps a user follows to complete a task",
+        "A database query",
+        "A network connection",
+        "A programming loop"
+    ],
+    answer: "The sequence of steps a user follows to complete a task"
+},
+
+{
+    question: "What is a call-to-action?",
+    options: [
+        "An element that encourages users to take a specific action",
+        "A database command",
+        "A server request",
+        "A CSS property"
+    ],
+    answer: "An element that encourages users to take a specific action"
+},
+
+{
+    question: "Which is an example of a call-to-action?",
+    options: [
+        "Sign Up",
+        "Database",
+        "Server",
+        "HTML"
+    ],
+    answer: "Sign Up"
+},
+
+{
+    question: "What is affordance in UI design?",
+    options: [
+        "A visual or functional clue about how an element can be used",
+        "A database relationship",
+        "A programming error",
+        "A server protocol"
+    ],
+    answer: "A visual or functional clue about how an element can be used"
+},
+
+{
+    question: "What is feedback in UI design?",
+    options: [
+        "A response from the interface after a user action",
+        "A database backup",
+        "A programming language",
+        "A design document"
+    ],
+    answer: "A response from the interface after a user action"
+},
+
+{
+    question: "Why are loading indicators useful?",
+    options: [
+        "They tell users that an operation is still in progress",
+        "They increase database storage",
+        "They replace navigation",
+        "They remove errors"
+    ],
+    answer: "They tell users that an operation is still in progress"
+},
+
+{
+    question: "What is error prevention?",
+    options: [
+        "Designing the interface to reduce the chance of user mistakes",
+        "Deleting error messages",
+        "Ignoring user input",
+        "Removing all forms"
+    ],
+    answer: "Designing the interface to reduce the chance of user mistakes"
+},
+
+{
+    question: "What is error recovery?",
+    options: [
+        "Helping users understand and correct an error",
+        "Hiding every error",
+        "Deleting user data",
+        "Closing the application"
+    ],
+    answer: "Helping users understand and correct an error"
+},
+
+{
+    question: "What makes a good error message?",
+    options: [
+        "It clearly explains the problem and suggests what to do",
+        "It only says Error",
+        "It blames the user",
+        "It contains unrelated information"
+    ],
+    answer: "It clearly explains the problem and suggests what to do"
+},
+
+{
+    question: "What is a modal dialog?",
+    options: [
+        "A window that requires user interaction before continuing",
+        "A database table",
+        "A navigation bar",
+        "A programming function"
+    ],
+    answer: "A window that requires user interaction before continuing"
+},
+
+{
+    question: "What is navigation design?",
+    options: [
+        "Designing how users move through a product",
+        "Designing computer networks",
+        "Writing database queries",
+        "Creating source code"
+    ],
+    answer: "Designing how users move through a product"
+},
+
+{
+    question: "What is a navigation bar?",
+    options: [
+        "An interface element containing links to important sections",
+        "A database table",
+        "A server component",
+        "A testing tool"
+    ],
+    answer: "An interface element containing links to important sections"
+},
+
+{
+    question: "What is a hamburger menu?",
+    options: [
+        "A compact navigation menu commonly used on smaller screens",
+        "A database menu",
+        "A programming language",
+        "A color scheme"
+    ],
+    answer: "A compact navigation menu commonly used on smaller screens"
+},
+
+{
+    question: "What is card-based UI?",
+    options: [
+        "Presenting related information inside separate visual containers",
+        "Using physical cards",
+        "Creating database tables",
+        "Writing JavaScript cards"
+    ],
+    answer: "Presenting related information inside separate visual containers"
+},
+
+{
+    question: "What is a grid system?",
+    options: [
+        "A structure used to organize content and maintain alignment",
+        "A computer network",
+        "A database system",
+        "A programming framework"
+    ],
+    answer: "A structure used to organize content and maintain alignment"
+},
+
+{
+    question: "Why are design grids useful?",
+    options: [
+        "They help create consistent alignment and structure",
+        "They increase server speed",
+        "They replace user testing",
+        "They remove navigation"
+    ],
+    answer: "They help create consistent alignment and structure"
+},
+
+{
+    question: "What is color theory?",
+    options: [
+        "The study of how colors relate and interact",
+        "The study of databases",
+        "The study of programming languages",
+        "The study of networks"
+    ],
+    answer: "The study of how colors relate and interact"
+},
+
+{
+    question: "What is a color palette?",
+    options: [
+        "A selected group of colors used in a design",
+        "A database collection",
+        "A font library",
+        "A navigation system"
+    ],
+    answer: "A selected group of colors used in a design"
+},
+
+{
+    question: "Why should designers consider color contrast?",
+    options: [
+        "To improve readability and accessibility",
+        "To increase database speed",
+        "To reduce code",
+        "To remove navigation"
+    ],
+    answer: "To improve readability and accessibility"
+},
+
+{
+    question: "What is visual balance?",
+    options: [
+        "Distributing visual weight across a composition",
+        "Making every element identical",
+        "Removing all images",
+        "Using only one color"
+    ],
+    answer: "Distributing visual weight across a composition"
+},
+
+{
+    question: "What is proximity in design?",
+    options: [
+        "Placing related elements near each other",
+        "Separating every element",
+        "Removing whitespace",
+        "Increasing font size"
+    ],
+    answer: "Placing related elements near each other"
+},
+
+{
+    question: "What is repetition in visual design?",
+    options: [
+        "Repeating visual elements to create consistency",
+        "Repeating user errors",
+        "Duplicating databases",
+        "Repeating code unnecessarily"
+    ],
+    answer: "Repeating visual elements to create consistency"
+},
+
+{
+    question: "What is Gestalt design?",
+    options: [
+        "Principles explaining how people perceive visual elements as groups",
+        "A programming framework",
+        "A database model",
+        "A network protocol"
+    ],
+    answer: "Principles explaining how people perceive visual elements as groups"
+},
+
+{
+    question: "What does the Gestalt principle of proximity describe?",
+    options: [
+        "Objects close together are perceived as related",
+        "Objects must have different colors",
+        "Objects should always be large",
+        "Objects should always be animated"
+    ],
+    answer: "Objects close together are perceived as related"
+},
+
+{
+    question: "What is the principle of similarity?",
+    options: [
+        "Similar elements are perceived as belonging together",
+        "Different elements must always be grouped",
+        "All elements should be identical",
+        "Colors should never repeat"
+    ],
+    answer: "Similar elements are perceived as belonging together"
+},
+
+{
+    question: "What is design iteration?",
+    options: [
+        "Repeatedly improving a design based on feedback and learning",
+        "Creating only one version",
+        "Removing testing",
+        "Stopping after the first draft"
+    ],
+    answer: "Repeatedly improving a design based on feedback and learning"
+},
+
+{
+    question: "Why are design iterations useful?",
+    options: [
+        "They help improve the design through repeated learning",
+        "They prevent feedback",
+        "They remove user needs",
+        "They guarantee immediate success"
+    ],
+    answer: "They help improve the design through repeated learning"
+},
+
+{
+    question: "What is a low-fidelity prototype?",
+    options: [
+        "A simple early representation of a product",
+        "A fully developed application",
+        "A production database",
+        "A final marketing campaign"
+    ],
+    answer: "A simple early representation of a product"
+},
+
+{
+    question: "What is a high-fidelity prototype?",
+    options: [
+        "A detailed representation that closely resembles the final product",
+        "A rough sketch only",
+        "A database schema",
+        "A server configuration"
+    ],
+    answer: "A detailed representation that closely resembles the final product"
+},
+
+{
+    question: "Why use low-fidelity prototypes?",
+    options: [
+        "They allow ideas to be explored quickly and cheaply",
+        "They replace final development",
+        "They guarantee usability",
+        "They prevent changes"
+    ],
+    answer: "They allow ideas to be explored quickly and cheaply"
+},
+
+{
+    question: "What is design thinking?",
+    options: [
+        "A human-centered approach to solving problems",
+        "A programming language",
+        "A database technology",
+        "A network protocol"
+    ],
+    answer: "A human-centered approach to solving problems"
+},
+
+{
+    question: "Which is commonly the first stage of design thinking?",
+    options: [
+        "Empathize",
+        "Deploy",
+        "Compile",
+        "Database"
+    ],
+    answer: "Empathize"
+},
+
+{
+    question: "What is the purpose of the Define stage?",
+    options: [
+        "Clearly identify the user's problem",
+        "Write final code",
+        "Deploy the product",
+        "Create the database"
+    ],
+    answer: "Clearly identify the user's problem"
+},
+
+{
+    question: "What happens during ideation?",
+    options: [
+        "Generating possible solutions and ideas",
+        "Deploying the final product",
+        "Testing server hardware",
+        "Writing database queries only"
+    ],
+    answer: "Generating possible solutions and ideas"
+},
+
+{
+    question: "What is the purpose of prototyping?",
+    options: [
+        "To create a representation that can be explored and tested",
+        "To permanently finalize every decision",
+        "To replace user research",
+        "To remove feedback"
+    ],
+    answer: "To create a representation that can be explored and tested"
+},
+
+{
+    question: "What is the purpose of the testing stage in design thinking?",
+    options: [
+        "To learn from users and improve the solution",
+        "To stop development permanently",
+        "To remove users",
+        "To avoid feedback"
+    ],
+    answer: "To learn from users and improve the solution"
+},
+
+{
+    question: "What is heuristic evaluation?",
+    options: [
+        "Evaluating an interface using established usability principles",
+        "Testing network speed",
+        "Checking database storage",
+        "Compiling source code"
+    ],
+    answer: "Evaluating an interface using established usability principles"
+},
+
+{
+    question: "What are usability heuristics?",
+    options: [
+        "General principles used to evaluate interface usability",
+        "Programming syntax rules",
+        "Database commands",
+        "Network protocols"
+    ],
+    answer: "General principles used to evaluate interface usability"
+},
+
+{
+    question: "What is visibility of system status?",
+    options: [
+        "Keeping users informed about what the system is doing",
+        "Hiding system activity",
+        "Removing feedback",
+        "Disabling navigation"
+    ],
+    answer: "Keeping users informed about what the system is doing"
+},
+
+{
+    question: "What is recognition rather than recall?",
+    options: [
+        "Showing users information so they do not have to remember it",
+        "Making users memorize commands",
+        "Removing labels",
+        "Hiding navigation"
+    ],
+    answer: "Showing users information so they do not have to remember it"
+},
+
+{
+    question: "What is a design guideline?",
+    options: [
+        "A recommended rule or principle for creating consistent designs",
+        "A database query",
+        "A programming compiler",
+        "A network configuration"
+    ],
+    answer: "A recommended rule or principle for creating consistent designs"
+},
+
+{
+    question: "What is a style guide?",
+    options: [
+        "A document describing visual and interaction standards",
+        "A source-code compiler",
+        "A database schema",
+        "A network diagram"
+    ],
+    answer: "A document describing visual and interaction standards"
+},
+
+{
+    question: "Why are design standards important?",
+    options: [
+        "They help maintain consistency across interfaces",
+        "They eliminate all user testing",
+        "They replace accessibility",
+        "They prevent iteration"
+    ],
+    answer: "They help maintain consistency across interfaces"
+},
+
+{
+    question: "What is microinteraction?",
+    options: [
+        "A small interaction that provides feedback or supports a task",
+        "A database transaction",
+        "A large application",
+        "A network protocol"
+    ],
+    answer: "A small interaction that provides feedback or supports a task"
+},
+
+{
+    question: "Why are animations used in UI design?",
+    options: [
+        "To provide feedback, guide attention or communicate transitions",
+        "Only to make pages slower",
+        "To replace content",
+        "To remove accessibility"
+    ],
+    answer: "To provide feedback, guide attention or communicate transitions"
+},
+
+{
+    question: "What is dark mode?",
+    options: [
+        "A UI theme using darker backgrounds and lighter content",
+        "A database mode",
+        "A server configuration",
+        "A programming language"
+    ],
+    answer: "A UI theme using darker backgrounds and lighter content"
+},
+
+{
+    question: "What is design consistency?",
+    options: [
+        "Using predictable visual and interaction patterns",
+        "Changing controls on every page",
+        "Using random layouts",
+        "Removing common patterns"
+    ],
+    answer: "Using predictable visual and interaction patterns"
+},
+
+{
+    question: "What is a design constraint?",
+    options: [
+        "A limitation or requirement that influences design decisions",
+        "A programming error",
+        "A database record",
+        "A browser extension"
+    ],
+    answer: "A limitation or requirement that influences design decisions"
+},
+
+{
+    question: "What is inclusive design?",
+    options: [
+        "Designing for a broad range of people and circumstances",
+        "Designing for one user only",
+        "Ignoring accessibility",
+        "Removing user research"
+    ],
+    answer: "Designing for a broad range of people and circumstances"
+},
+
+{
+    question: "Why should designers conduct user interviews?",
+    options: [
+        "To learn directly about users' experiences, needs and problems",
+        "To write source code",
+        "To configure servers",
+        "To create database tables"
+    ],
+    answer: "To learn directly about users' experiences, needs and problems"
+},
+
+{
+    question: "What is qualitative user research?",
+    options: [
+        "Research focused on understanding experiences, opinions and motivations",
+        "Research based only on numerical measurements",
+        "Database testing",
+        "Network monitoring"
+    ],
+    answer: "Research focused on understanding experiences, opinions and motivations"
+},
+
+{
+    question: "What is quantitative user research?",
+    options: [
+        "Research based on measurable numerical data",
+        "Research based only on opinions",
+        "Visual design",
+        "Prototype creation"
+    ],
+    answer: "Research based on measurable numerical data"
+},
+
+{
+    question: "What is a design critique?",
+    options: [
+        "A structured discussion used to evaluate and improve a design",
+        "A personal attack on the designer",
+        "A database test",
+        "A coding interview"
+    ],
+    answer: "A structured discussion used to evaluate and improve a design"
+}
+
+],
+
+
+            /* =============================================
+               GENERAL INTERVIEW
+            ============================================== */
+
+          General: [
+
+    {
+        question:
+            "What should you do when you first enter an interview?",
+
+        options: [
+            "Greet the interviewer professionally",
+            "Start talking without greeting",
+            "Ignore the interviewer",
+            "Immediately ask about the salary"
+        ],
+
+        answer:
+            "Greet the interviewer professionally"
+    },
+
+
+    {
+        question:
+            "Why is preparation important before an interview?",
+
+        options: [
+            "It helps you understand the role and communicate confidently",
+            "It guarantees that you will be selected",
+            "It means you do not need to answer questions",
+            "It removes the need for communication"
+        ],
+
+        answer:
+            "It helps you understand the role and communicate confidently"
+    },
+
+
+    {
+        question:
+            "What should you do if you do not know the answer to a question?",
+
+        options: [
+            "Be honest and explain what you know",
+            "Invent a completely false answer",
+            "Refuse to speak",
+            "Change the subject immediately"
+        ],
+
+        answer:
+            "Be honest and explain what you know"
+    },
+
+
+    {
+        question:
+            "Why should you research the company before an interview?",
+
+        options: [
+            "To understand the company, role and expectations",
+            "To memorize every employee",
+            "To avoid answering questions",
+            "To replace technical preparation"
+        ],
+
+        answer:
+            "To understand the company, role and expectations"
+    },
+
+
+    {
+        question:
+            "What is an appropriate way to answer an interview question?",
+
+        options: [
+            "Give a clear and relevant answer",
+            "Give unrelated information",
+            "Avoid explaining your answer",
+            "Speak without listening to the question"
+        ],
+
+        answer:
+            "Give a clear and relevant answer"
+    },
+
+
+    {
+        question:
+            "Why is arriving on time important for an interview?",
+
+        options: [
+            "It demonstrates professionalism and respect for the interviewer's time",
+            "It guarantees selection",
+            "It replaces preparation",
+            "It is not important"
+        ],
+
+        answer:
+            "It demonstrates professionalism and respect for the interviewer's time"
+    },
+
+
+    {
+        question:
+            "What should you wear for a professional interview?",
+
+        options: [
+            "Appropriate professional attire",
+            "Anything regardless of the situation",
+            "Sportswear for every interview",
+            "Clothes that are distracting"
+        ],
+
+        answer:
+            "Appropriate professional attire"
+    },
+
+
+    {
+        question:
+            "What is good body language during an interview?",
+
+        options: [
+            "Maintaining appropriate eye contact and confident posture",
+            "Looking at the floor throughout",
+            "Constantly checking your phone",
+            "Avoiding all eye contact"
+        ],
+
+        answer:
+            "Maintaining appropriate eye contact and confident posture"
+    },
+
+
+    {
+        question:
+            "How should you answer 'Tell me about yourself'?",
+
+        options: [
+            "Give a concise summary of your background, skills and relevant goals",
+            "Tell your entire personal history",
+            "Talk only about your hobbies",
+            "Give no information"
+        ],
+
+        answer:
+            "Give a concise summary of your background, skills and relevant goals"
+    },
+
+
+    {
+        question:
+            "What should you do before answering a difficult question?",
+
+        options: [
+            "Take a moment to understand the question and organize your thoughts",
+            "Immediately guess",
+            "Ignore the question",
+            "Change the topic"
+        ],
+
+        answer:
+            "Take a moment to understand the question and organize your thoughts"
+    },
+
+
+    {
+        question:
+            "What is an important part of good communication during an interview?",
+
+        options: [
+            "Listening carefully and answering clearly",
+            "Speaking continuously",
+            "Interrupting the interviewer",
+            "Avoiding questions"
+        ],
+
+        answer:
+            "Listening carefully and answering clearly"
+    },
+
+
+    {
+        question:
+            "What should you do when the interviewer asks if you have any questions?",
+
+        options: [
+            "Ask relevant questions about the role, team or company",
+            "Always say no",
+            "Ask unrelated personal questions",
+            "End the interview immediately"
+        ],
+
+        answer:
+            "Ask relevant questions about the role, team or company"
+    },
+
+
+    {
+        question:
+            "Why is active listening important during an interview?",
+
+        options: [
+            "It helps you understand the question and give a relevant response",
+            "It allows you to avoid answering",
+            "It reduces the need for preparation",
+            "It guarantees selection"
+        ],
+
+        answer:
+            "It helps you understand the question and give a relevant response"
+    },
+
+
+    {
+        question:
+            "How should you explain a project you worked on?",
+
+        options: [
+            "Explain the problem, your role, approach and result",
+            "Only mention the project name",
+            "Only list the technologies",
+            "Avoid discussing your contribution"
+        ],
+
+        answer:
+            "Explain the problem, your role, approach and result"
+    },
+
+
+    {
+        question:
+            "What should you do if the interviewer asks you to clarify an answer?",
+
+        options: [
+            "Explain the point more clearly with relevant details",
+            "Become defensive",
+            "Refuse to explain",
+            "Change the subject"
+        ],
+
+        answer:
+            "Explain the point more clearly with relevant details"
+    },
+
+
+    {
+        question:
+            "How should you discuss your achievements?",
+
+        options: [
+            "Explain the achievement and the impact of your contribution",
+            "Claim achievements you did not make",
+            "Avoid giving examples",
+            "Only mention awards"
+        ],
+
+        answer:
+            "Explain the achievement and the impact of your contribution"
+    },
+
+
+    {
+        question:
+            "What is a good way to handle nervousness during an interview?",
+
+        options: [
+            "Prepare well, breathe calmly and take time to answer",
+            "Avoid answering questions",
+            "Speak as quickly as possible",
+            "Leave the interview"
+        ],
+
+        answer:
+            "Prepare well, breathe calmly and take time to answer"
+    },
+
+
+    {
+        question:
+            "What should you do if an interviewer interrupts you?",
+
+        options: [
+            "Listen and respond to what they are asking",
+            "Continue speaking without listening",
+            "Become angry",
+            "End the interview"
+        ],
+
+        answer:
+            "Listen and respond to what they are asking"
+    },
+
+
+    {
+        question:
+            "Why is honesty important during an interview?",
+
+        options: [
+            "It builds trust and demonstrates professionalism",
+            "It guarantees selection",
+            "It removes the need for preparation",
+            "It allows you to avoid questions"
+        ],
+
+        answer:
+            "It builds trust and demonstrates professionalism"
+    },
+
+
+    {
+        question:
+            "How should you explain a gap in your education or employment?",
+
+        options: [
+            "Explain it honestly and focus on what you learned or did during that period",
+            "Invent an experience",
+            "Avoid answering completely",
+            "Blame another person"
+        ],
+
+        answer:
+            "Explain it honestly and focus on what you learned or did during that period"
+    },
+
+
+    {
+        question:
+            "What should you do after an interview?",
+
+        options: [
+            "Thank the interviewer and reflect on your performance",
+            "Immediately forget everything",
+            "Contact the interviewer repeatedly",
+            "Criticize the interview"
+        ],
+
+        answer:
+            "Thank the interviewer and reflect on your performance"
+    },
+
+
+    {
+        question:
+            "Why is professional communication important?",
+
+        options: [
+            "It helps you express ideas clearly and respectfully",
+            "It replaces technical knowledge",
+            "It guarantees a job",
+            "It removes the need for preparation"
+        ],
+
+        answer:
+            "It helps you express ideas clearly and respectfully"
+    },
+
+
+    {
+        question:
+            "What should you do if you realize you made a mistake in your answer?",
+
+        options: [
+            "Correct yourself and continue confidently",
+            "Pretend the mistake did not happen",
+            "Stop answering all questions",
+            "Blame the interviewer"
+        ],
+
+        answer:
+            "Correct yourself and continue confidently"
+    },
+
+
+    {
+        question:
+            "How should you respond when asked about your expected salary?",
+
+        options: [
+            "Give a reasonable range based on the role, skills and market",
+            "Give a random number",
+            "Refuse to discuss it under any circumstances",
+            "Demand the highest possible salary"
+        ],
+
+        answer:
+            "Give a reasonable range based on the role, skills and market"
+    },
+
+
+    {
+        question:
+            "What is a good approach to answering scenario-based questions?",
+
+        options: [
+            "Explain how you would analyze the situation and take appropriate action",
+            "Give an unrelated answer",
+            "Avoid explaining your reasoning",
+            "Say that every situation is impossible to solve"
+        ],
+
+        answer:
+            "Explain how you would analyze the situation and take appropriate action"
+    },
+
+
+    {
+        question:
+            "Why should you avoid using your phone during an interview?",
+
+        options: [
+            "It can appear unprofessional and distract you",
+            "Phones are never allowed anywhere",
+            "It improves concentration",
+            "It helps answer every question"
+        ],
+
+        answer:
+            "It can appear unprofessional and distract you"
+    },
+
+
+    {
+        question:
+            "What is a good way to demonstrate confidence during an interview?",
+
+        options: [
+            "Speak clearly, maintain good posture and support answers with examples",
+            "Speak very loudly",
+            "Interrupt the interviewer",
+            "Pretend to know everything"
+        ],
+
+        answer:
+            "Speak clearly, maintain good posture and support answers with examples"
+    },
+
+
+    {
+        question:
+            "How should you handle a question that has multiple parts?",
+
+        options: [
+            "Address each part systematically",
+            "Answer only the easiest part",
+            "Ignore the question",
+            "Give an unrelated answer"
+        ],
+
+        answer:
+            "Address each part systematically"
+    },
+
+
+    {
+        question:
+            "What is a good reason to ask questions at the end of an interview?",
+
+        options: [
+            "It shows interest and helps you understand the role better",
+            "It guarantees selection",
+            "It allows you to avoid the interview",
+            "It replaces your answers"
+        ],
+
+        answer:
+            "It shows interest and helps you understand the role better"
+    },
+
+
+    {
+        question:
+            "What is the best approach when discussing your future career goals?",
+
+        options: [
+            "Describe realistic goals that connect with your professional development",
+            "Say you have no goals",
+            "Give an unrelated personal goal",
+            "Say you want to avoid learning new skills"
+        ],
+
+        answer:
+            "Describe realistic goals that connect with your professional development"
+    }
+    ,
+
+{
+    question: "What is your favorite subject?",
+    options: [
+        "Choose a subject you genuinely understand and explain why",
+        "Say you dislike every subject",
+        "Choose randomly",
+        "Avoid answering"
+    ],
+    answer: "Choose a subject you genuinely understand and explain why"
+},
+
+{
+    question: "What is your biggest achievement?",
+    options: [
+        "Describe a meaningful achievement and what you learned",
+        "Say you have achieved nothing",
+        "Talk only about salary",
+        "Avoid answering"
+    ],
+    answer: "Describe a meaningful achievement and what you learned"
+},
+
+{
+    question: "What is one skill you are proud of?",
+    options: [
+        "Mention a genuine skill and explain how you developed it",
+        "Say you have every skill",
+        "Say you have no skills",
+        "Avoid answering"
+    ],
+    answer: "Mention a genuine skill and explain how you developed it"
+},
+
+{
+    question: "What do you enjoy doing in your free time?",
+    options: [
+        "Describe genuine hobbies or activities",
+        "Say you do nothing",
+        "Give a false answer",
+        "Avoid answering"
+    ],
+    answer: "Describe genuine hobbies or activities"
+},
+
+{
+    question: "How would your friends describe you?",
+    options: [
+        "Mention positive and genuine qualities",
+        "Say they do not know you",
+        "Say you are perfect",
+        "Avoid answering"
+    ],
+    answer: "Mention positive and genuine qualities"
+},
+
+{
+    question: "What is something you recently learned?",
+    options: [
+        "Describe a useful skill, concept or experience you learned",
+        "Say you learned nothing",
+        "Give an unrelated answer",
+        "Avoid answering"
+    ],
+    answer: "Describe a useful skill, concept or experience you learned"
+},
+
+{
+    question: "What kind of work environment do you prefer?",
+    options: [
+        "Describe an environment where you can collaborate and work productively",
+        "Say you dislike all workplaces",
+        "Say you want no responsibilities",
+        "Avoid answering"
+    ],
+    answer: "Describe an environment where you can collaborate and work productively"
+},
+
+{
+    question: "What type of tasks do you enjoy?",
+    options: [
+        "Mention tasks that match your interests and strengths",
+        "Say you dislike all tasks",
+        "Say you only want easy work",
+        "Avoid answering"
+    ],
+    answer: "Mention tasks that match your interests and strengths"
+},
+
+{
+    question: "What kind of challenges do you enjoy?",
+    options: [
+        "Challenges that help you learn and improve",
+        "Challenges that require no effort",
+        "No challenges",
+        "Avoid answering"
+    ],
+    answer: "Challenges that help you learn and improve"
+},
+
+{
+    question: "What is your approach to solving problems?",
+    options: [
+        "Understand the problem, analyze options and choose a suitable solution",
+        "Guess immediately",
+        "Ignore the problem",
+        "Blame someone else"
+    ],
+    answer: "Understand the problem, analyze options and choose a suitable solution"
+},
+
+{
+    question: "How do you make important decisions?",
+    options: [
+        "Collect relevant information and consider possible consequences",
+        "Choose randomly",
+        "Always copy others",
+        "Avoid making decisions"
+    ],
+    answer: "Collect relevant information and consider possible consequences"
+},
+
+{
+    question: "How do you react to unexpected situations?",
+    options: [
+        "Stay calm, understand the situation and respond appropriately",
+        "Panic immediately",
+        "Ignore the situation",
+        "Blame others"
+    ],
+    answer: "Stay calm, understand the situation and respond appropriately"
+},
+
+{
+    question: "What does success mean to you?",
+    options: [
+        "Achieving meaningful goals while continuing to learn and grow",
+        "Only earning money",
+        "Being better than everyone",
+        "Avoiding responsibility"
+    ],
+    answer: "Achieving meaningful goals while continuing to learn and grow"
+},
+
+{
+    question: "What does professionalism mean?",
+    options: [
+        "Being responsible, respectful and reliable",
+        "Avoiding responsibilities",
+        "Ignoring rules",
+        "Arriving late regularly"
+    ],
+    answer: "Being responsible, respectful and reliable"
+},
+
+{
+    question: "What is the importance of communication?",
+    options: [
+        "It helps people understand information and work effectively together",
+        "It is unnecessary",
+        "It only matters to managers",
+        "It replaces technical skills"
+    ],
+    answer: "It helps people understand information and work effectively together"
+},
+
+{
+    question: "What makes communication effective?",
+    options: [
+        "Clarity, listening and appropriate feedback",
+        "Speaking without listening",
+        "Using complicated words",
+        "Avoiding questions"
+    ],
+    answer: "Clarity, listening and appropriate feedback"
+},
+
+{
+    question: "What is teamwork?",
+    options: [
+        "People working together toward a common goal",
+        "One person doing everything",
+        "Competing with teammates",
+        "Avoiding communication"
+    ],
+    answer: "People working together toward a common goal"
+},
+
+{
+    question: "What is cooperation?",
+    options: [
+        "Working together and supporting others to achieve a shared goal",
+        "Avoiding others",
+        "Working against the team",
+        "Ignoring responsibilities"
+    ],
+    answer: "Working together and supporting others to achieve a shared goal"
+},
+
+{
+    question: "What is responsibility?",
+    options: [
+        "Taking ownership of assigned tasks and outcomes",
+        "Blaming others",
+        "Avoiding tasks",
+        "Ignoring deadlines"
+    ],
+    answer: "Taking ownership of assigned tasks and outcomes"
+},
+
+{
+    question: "What is accountability?",
+    options: [
+        "Taking responsibility for your actions and results",
+        "Avoiding responsibility",
+        "Blaming teammates",
+        "Ignoring mistakes"
+    ],
+    answer: "Taking responsibility for your actions and results"
+},
+
+{
+    question: "Why is time management important?",
+    options: [
+        "It helps complete important tasks efficiently and meet deadlines",
+        "It removes all work",
+        "It makes planning unnecessary",
+        "It guarantees success"
+    ],
+    answer: "It helps complete important tasks efficiently and meet deadlines"
+},
+
+{
+    question: "What is goal setting?",
+    options: [
+        "Defining specific objectives you want to achieve",
+        "Avoiding plans",
+        "Doing random tasks",
+        "Ignoring progress"
+    ],
+    answer: "Defining specific objectives you want to achieve"
+},
+
+{
+    question: "Why are goals useful?",
+    options: [
+        "They provide direction and help measure progress",
+        "They remove responsibility",
+        "They guarantee success",
+        "They eliminate challenges"
+    ],
+    answer: "They provide direction and help measure progress"
+},
+
+{
+    question: "What is motivation?",
+    options: [
+        "The reason or drive that encourages someone to take action",
+        "A type of database",
+        "A programming language",
+        "A networking protocol"
+    ],
+    answer: "The reason or drive that encourages someone to take action"
+},
+
+{
+    question: "What is self-confidence?",
+    options: [
+        "Believing in your ability while recognizing areas for improvement",
+        "Thinking you are always perfect",
+        "Ignoring feedback",
+        "Avoiding challenges"
+    ],
+    answer: "Believing in your ability while recognizing areas for improvement"
+},
+
+{
+    question: "How can you improve your confidence?",
+    options: [
+        "Prepare, practice and learn from experience",
+        "Avoid difficult situations",
+        "Ignore feedback",
+        "Never try anything new"
+    ],
+    answer: "Prepare, practice and learn from experience"
+},
+
+{
+    question: "How do you handle nervousness?",
+    options: [
+        "Prepare well, stay calm and focus on the task",
+        "Panic",
+        "Leave immediately",
+        "Avoid preparation"
+    ],
+    answer: "Prepare well, stay calm and focus on the task"
+},
+
+{
+    question: "What is adaptability?",
+    options: [
+        "The ability to adjust to new situations and requirements",
+        "Refusing all changes",
+        "Avoiding new experiences",
+        "Ignoring instructions"
+    ],
+    answer: "The ability to adjust to new situations and requirements"
+},
+
+{
+    question: "Why is adaptability important?",
+    options: [
+        "It helps people respond effectively to changing situations",
+        "It prevents learning",
+        "It removes teamwork",
+        "It avoids responsibility"
+    ],
+    answer: "It helps people respond effectively to changing situations"
+},
+
+{
+    question: "What is creativity?",
+    options: [
+        "The ability to generate new and useful ideas",
+        "Copying everything",
+        "Avoiding new ideas",
+        "Following only old methods"
+    ],
+    answer: "The ability to generate new and useful ideas"
+},
+
+{
+    question: "How can creativity be improved?",
+    options: [
+        "Explore different ideas, ask questions and experiment",
+        "Avoid new experiences",
+        "Never question existing methods",
+        "Copy others only"
+    ],
+    answer: "Explore different ideas, ask questions and experiment"
+},
+
+{
+    question: "What is critical thinking?",
+    options: [
+        "Analyzing information carefully before reaching a conclusion",
+        "Accepting everything immediately",
+        "Guessing answers",
+        "Ignoring evidence"
+    ],
+    answer: "Analyzing information carefully before reaching a conclusion"
+},
+
+{
+    question: "Why is critical thinking important?",
+    options: [
+        "It helps make informed decisions and solve problems",
+        "It removes the need for information",
+        "It guarantees every decision",
+        "It avoids responsibility"
+    ],
+    answer: "It helps make informed decisions and solve problems"
+},
+
+{
+    question: "What is a positive attitude?",
+    options: [
+        "Approaching situations constructively while looking for solutions",
+        "Ignoring problems",
+        "Complaining constantly",
+        "Avoiding responsibility"
+    ],
+    answer: "Approaching situations constructively while looking for solutions"
+},
+
+{
+    question: "How do you handle negative feedback?",
+    options: [
+        "Listen, understand the feedback and improve where appropriate",
+        "Argue immediately",
+        "Ignore it",
+        "Blame the person"
+    ],
+    answer: "Listen, understand the feedback and improve where appropriate"
+},
+
+{
+    question: "What should you do when you receive praise?",
+    options: [
+        "Appreciate it and continue working toward improvement",
+        "Stop learning",
+        "Take credit for everything",
+        "Ignore everyone"
+    ],
+    answer: "Appreciate it and continue working toward improvement"
+},
+
+{
+    question: "What is emotional intelligence?",
+    options: [
+        "Understanding and managing emotions in yourself and others",
+        "Ignoring emotions",
+        "Avoiding communication",
+        "Being emotional all the time"
+    ],
+    answer: "Understanding and managing emotions in yourself and others"
+},
+
+{
+    question: "How can emotional intelligence help?",
+    options: [
+        "It can improve communication and relationships",
+        "It eliminates all problems",
+        "It replaces technical knowledge",
+        "It prevents teamwork"
+    ],
+    answer: "It can improve communication and relationships"
+},
+
+{
+    question: "What is leadership?",
+    options: [
+        "Guiding and supporting people toward a common goal",
+        "Controlling everyone",
+        "Doing everything alone",
+        "Avoiding responsibility"
+    ],
+    answer: "Guiding and supporting people toward a common goal"
+},
+
+{
+    question: "What is delegation?",
+    options: [
+        "Assigning suitable tasks or responsibilities to others",
+        "Doing every task yourself",
+        "Avoiding work",
+        "Ignoring teammates"
+    ],
+    answer: "Assigning suitable tasks or responsibilities to others"
+},
+
+{
+    question: "Why is delegation useful?",
+    options: [
+        "It helps distribute work according to skills and responsibilities",
+        "It removes accountability",
+        "It avoids teamwork",
+        "It guarantees success"
+    ],
+    answer: "It helps distribute work according to skills and responsibilities"
+},
+
+{
+    question: "What is conflict resolution?",
+    options: [
+        "Finding a constructive way to resolve disagreements",
+        "Starting arguments",
+        "Ignoring every disagreement",
+        "Blaming others"
+    ],
+    answer: "Finding a constructive way to resolve disagreements"
+},
+
+{
+    question: "How should workplace conflicts be handled?",
+    options: [
+        "Discuss the issue respectfully and focus on finding a solution",
+        "Argue aggressively",
+        "Spread the conflict",
+        "Ignore it permanently"
+    ],
+    answer: "Discuss the issue respectfully and focus on finding a solution"
+},
+
+{
+    question: "What is negotiation?",
+    options: [
+        "A discussion aimed at reaching an acceptable agreement",
+        "Forcing someone to agree",
+        "Avoiding communication",
+        "Ending every discussion"
+    ],
+    answer: "A discussion aimed at reaching an acceptable agreement"
+},
+
+{
+    question: "What is empathy?",
+    options: [
+        "Understanding another person's feelings and perspective",
+        "Ignoring other people",
+        "Agreeing with everyone",
+        "Avoiding communication"
+    ],
+    answer: "Understanding another person's feelings and perspective"
+},
+
+{
+    question: "Why is empathy useful?",
+    options: [
+        "It helps understand others and communicate more effectively",
+        "It removes responsibility",
+        "It prevents teamwork",
+        "It guarantees agreement"
+    ],
+    answer: "It helps understand others and communicate more effectively"
+},
+
+{
+    question: "What is respect in the workplace?",
+    options: [
+        "Treating others professionally and valuing their views",
+        "Ignoring others",
+        "Interrupting everyone",
+        "Insulting teammates"
+    ],
+    answer: "Treating others professionally and valuing their views"
+},
+
+{
+    question: "What is workplace culture?",
+    options: [
+        "The shared values, behaviors and practices of an organization",
+        "A programming language",
+        "A database structure",
+        "A network protocol"
+    ],
+    answer: "The shared values, behaviors and practices of an organization"
+},
+
+{
+    question: "Why is workplace culture important?",
+    options: [
+        "It influences how people communicate, collaborate and work",
+        "It replaces technical skills",
+        "It removes responsibilities",
+        "It guarantees promotion"
+    ],
+    answer: "It influences how people communicate, collaborate and work"
+},
+
+{
+    question: "What is diversity?",
+    options: [
+        "The presence of people with different backgrounds and perspectives",
+        "Hiring identical people",
+        "Avoiding different opinions",
+        "Allowing only one viewpoint"
+    ],
+    answer: "The presence of people with different backgrounds and perspectives"
+},
+
+{
+    question: "What is inclusion?",
+    options: [
+        "Creating an environment where people can participate and contribute",
+        "Ignoring different opinions",
+        "Excluding people from discussions",
+        "Allowing only managers to contribute"
+    ],
+    answer: "Creating an environment where people can participate and contribute"
+},
+
+{
+    question: "What is ethical behavior?",
+    options: [
+        "Acting honestly, responsibly and according to appropriate principles",
+        "Hiding mistakes",
+        "Breaking rules for personal gain",
+        "Misleading others"
+    ],
+    answer: "Acting honestly, responsibly and according to appropriate principles"
+},
+
+{
+    question: "Why is honesty important?",
+    options: [
+        "It builds trust and supports professional relationships",
+        "It removes accountability",
+        "It guarantees success",
+        "It avoids all problems"
+    ],
+    answer: "It builds trust and supports professional relationships"
+},
+
+{
+    question: "What should you do if you make an ethical mistake?",
+    options: [
+        "Take responsibility and follow the appropriate process to correct it",
+        "Hide it",
+        "Blame someone else",
+        "Delete the evidence"
+    ],
+    answer: "Take responsibility and follow the appropriate process to correct it"
+},
+
+{
+    question: "What is confidentiality?",
+    options: [
+        "Protecting information from unauthorized access or disclosure",
+        "Sharing everything publicly",
+        "Deleting all information",
+        "Ignoring privacy"
+    ],
+    answer: "Protecting information from unauthorized access or disclosure"
+},
+
+{
+    question: "Why is confidentiality important?",
+    options: [
+        "It protects sensitive information and maintains trust",
+        "It makes communication impossible",
+        "It removes responsibility",
+        "It guarantees security in every situation"
+    ],
+    answer: "It protects sensitive information and maintains trust"
+},
+
+{
+    question: "What is customer service?",
+    options: [
+        "Helping customers and addressing their needs professionally",
+        "Ignoring customers",
+        "Arguing with customers",
+        "Avoiding complaints"
+    ],
+    answer: "Helping customers and addressing their needs professionally"
+},
+
+{
+    question: "How should you handle an angry customer?",
+    options: [
+        "Listen calmly, understand the issue and provide an appropriate response",
+        "Argue with them",
+        "Ignore them",
+        "Blame them"
+    ],
+    answer: "Listen calmly, understand the issue and provide an appropriate response"
+},
+
+{
+    question: "What is problem-solving?",
+    options: [
+        "Identifying a problem and developing an appropriate solution",
+        "Ignoring problems",
+        "Blaming others",
+        "Avoiding decisions"
+    ],
+    answer: "Identifying a problem and developing an appropriate solution"
+},
+
+{
+    question: "What is decision-making?",
+    options: [
+        "Choosing an appropriate option after considering relevant information",
+        "Choosing randomly",
+        "Avoiding every decision",
+        "Always copying others"
+    ],
+    answer: "Choosing an appropriate option after considering relevant information"
+},
+
+{
+    question: "What is risk management?",
+    options: [
+        "Identifying possible risks and taking steps to reduce their impact",
+        "Ignoring all risks",
+        "Creating unnecessary risks",
+        "Avoiding all projects"
+    ],
+    answer: "Identifying possible risks and taking steps to reduce their impact"
+},
+
+{
+    question: "What is continuous improvement?",
+    options: [
+        "Regularly finding ways to improve processes, skills or results",
+        "Never changing anything",
+        "Avoiding feedback",
+        "Stopping after success"
+    ],
+    answer: "Regularly finding ways to improve processes, skills or results"
+},
+
+{
+    question: "How do you respond to change in an organization?",
+    options: [
+        "Understand the reasons and adapt to the new requirements",
+        "Reject every change",
+        "Ignore instructions",
+        "Stop contributing"
+    ],
+    answer: "Understand the reasons and adapt to the new requirements"
+},
+
+{
+    question: "What is professional growth?",
+    options: [
+        "Developing knowledge, skills and responsibilities over time",
+        "Avoiding new responsibilities",
+        "Stopping learning",
+        "Changing jobs constantly"
+    ],
+    answer: "Developing knowledge, skills and responsibilities over time"
+},
+
+{
+    question: "Why is continuous learning important?",
+    options: [
+        "It helps people remain capable and adapt to new opportunities",
+        "It removes the need for practice",
+        "It prevents change",
+        "It guarantees promotion"
+    ],
+    answer: "It helps people remain capable and adapt to new opportunities"
+},
+
+{
+    question: "How do you stay informed about your field?",
+    options: [
+        "Follow relevant resources, practice and learn new developments",
+        "Avoid new information",
+        "Depend only on old notes",
+        "Stop learning after graduation"
+    ],
+    answer: "Follow relevant resources, practice and learn new developments"
+},
+
+{
+    question: "What should you do when you finish an important task?",
+    options: [
+        "Review the result and confirm that requirements were met",
+        "Submit without checking",
+        "Delete the work",
+        "Ignore the outcome"
+    ],
+    answer: "Review the result and confirm that requirements were met"
+},
+
+{
+    question: "What should you do when a task is delayed?",
+    options: [
+        "Communicate the delay, identify the cause and adjust the plan",
+        "Hide the delay",
+        "Blame others",
+        "Ignore the deadline"
+    ],
+    answer: "Communicate the delay, identify the cause and adjust the plan"
+},
+
+{
+    question: "What should you do when you have conflicting priorities?",
+    options: [
+        "Discuss priorities and determine which tasks are most urgent and important",
+        "Choose randomly",
+        "Ignore both tasks",
+        "Always choose the easiest task"
+    ],
+    answer: "Discuss priorities and determine which tasks are most urgent and important"
+},
+
+{
+    question: "How do you maintain a healthy work-life balance?",
+    options: [
+        "Plan responsibilities, manage time and maintain appropriate personal time",
+        "Work constantly without breaks",
+        "Ignore all responsibilities",
+        "Avoid planning"
+    ],
+    answer: "Plan responsibilities, manage time and maintain appropriate personal time"
+},
+
+{
+    question: "What should you do before starting an important task?",
+    options: [
+        "Understand the requirements, resources and expected outcome",
+        "Start without understanding anything",
+        "Wait for someone else",
+        "Ignore the requirements"
+    ],
+    answer: "Understand the requirements, resources and expected outcome"
+},
+
+{
+    question: "What should you do if you disagree with feedback?",
+    options: [
+        "Listen carefully, ask for clarification and consider the reasoning",
+        "Reject it immediately",
+        "Argue aggressively",
+        "Ignore the person"
+    ],
+    answer: "Listen carefully, ask for clarification and consider the reasoning"
+},
+
+{
+    question: "What is a professional goal?",
+    options: [
+        "A career-related objective you work toward achieving",
+        "A random activity",
+        "An unrelated hobby",
+        "A temporary excuse"
+    ],
+    answer: "A career-related objective you work toward achieving"
+},
+
+{
+    question: "What should you consider when choosing a career?",
+    options: [
+        "Interests, skills, opportunities and long-term goals",
+        "Only what friends choose",
+        "Only salary",
+        "Only location"
+    ],
+    answer: "Interests, skills, opportunities and long-term goals"
+},
+
+{
+    question: "What is work-life balance?",
+    options: [
+        "Managing professional responsibilities while maintaining personal well-being and time",
+        "Working all the time",
+        "Avoiding work completely",
+        "Ignoring personal responsibilities"
+    ],
+    answer: "Managing professional responsibilities while maintaining personal well-being and time"
+},
+
+{
+    question: "What should you do when you receive a new task?",
+    options: [
+        "Understand the requirements, priority and deadline",
+        "Start randomly",
+        "Ignore it",
+        "Immediately delegate it"
+    ],
+    answer: "Understand the requirements, priority and deadline"
+},
+
+{
+    question: "What is reliability?",
+    options: [
+        "Being dependable and consistently fulfilling responsibilities",
+        "Changing plans constantly",
+        "Avoiding commitments",
+        "Ignoring deadlines"
+    ],
+    answer: "Being dependable and consistently fulfilling responsibilities"
+},
+
+{
+    question: "Why is reliability important at work?",
+    options: [
+        "It builds trust among teammates and managers",
+        "It removes teamwork",
+        "It guarantees promotion",
+        "It eliminates mistakes"
+    ],
+    answer: "It builds trust among teammates and managers"
+},
+
+{
+    question: "What should you do if you need help with a task?",
+    options: [
+        "Ask the appropriate person after trying to understand the problem",
+        "Hide the problem",
+        "Give up immediately",
+        "Blame someone else"
+    ],
+    answer: "Ask the appropriate person after trying to understand the problem"
+},
+
+{
+    question: "What is initiative?",
+    options: [
+        "Taking appropriate action without always waiting for instructions",
+        "Ignoring instructions",
+        "Avoiding responsibility",
+        "Doing unrelated work"
+    ],
+    answer: "Taking appropriate action without always waiting for instructions"
+},
+
+{
+    question: "Why is initiative valuable?",
+    options: [
+        "It can help identify opportunities and solve problems proactively",
+        "It removes teamwork",
+        "It guarantees success",
+        "It avoids communication"
+    ],
+    answer: "It can help identify opportunities and solve problems proactively"
+},
+
+{
+    question: "What is professionalism during meetings?",
+    options: [
+        "Being prepared, attentive and respectful",
+        "Interrupting everyone",
+        "Using your phone constantly",
+        "Arriving without preparation"
+    ],
+    answer: "Being prepared, attentive and respectful"
+},
+
+{
+    question: "What should you do if you are late for a meeting?",
+    options: [
+        "Inform the relevant people and join as soon as possible",
+        "Say nothing",
+        "Ignore the meeting",
+        "Blame someone else"
+    ],
+    answer: "Inform the relevant people and join as soon as possible"
+},
+
+{
+    question: "How should you give feedback to a teammate?",
+    options: [
+        "Be specific, respectful and focused on improvement",
+        "Insult them",
+        "Criticize them publicly",
+        "Avoid explaining anything"
+    ],
+    answer: "Be specific, respectful and focused on improvement"
+},
+
+{
+    question: "What should you do if a teammate gives you useful feedback?",
+    options: [
+        "Consider it and apply it where appropriate",
+        "Reject it immediately",
+        "Argue with them",
+        "Ignore every suggestion"
+    ],
+    answer: "Consider it and apply it where appropriate"
+},
+
+{
+    question: "What is mutual respect?",
+    options: [
+        "Treating others with consideration while expecting the same in return",
+        "Agreeing with everyone",
+        "Avoiding communication",
+        "Ignoring differences"
+    ],
+    answer: "Treating others with consideration while expecting the same in return"
+},
+
+{
+    question: "What should you do if you see a teammate struggling?",
+    options: [
+        "Offer appropriate help while respecting their responsibilities",
+        "Ignore them",
+        "Make fun of them",
+        "Take over everything"
+    ],
+    answer: "Offer appropriate help while respecting their responsibilities"
+},
+
+{
+    question: "What is collaboration?",
+    options: [
+        "Working with others to achieve a shared objective",
+        "Working alone",
+        "Competing with teammates",
+        "Avoiding communication"
+    ],
+    answer: "Working with others to achieve a shared objective"
+},
+
+{
+    question: "What should you do when working with people from different backgrounds?",
+    options: [
+        "Respect differences and communicate openly",
+        "Ignore their perspectives",
+        "Force everyone to think the same",
+        "Avoid collaboration"
+    ],
+    answer: "Respect differences and communicate openly"
+},
+
+{
+    question: "What is personal development?",
+    options: [
+        "Improving knowledge, skills, habits and abilities",
+        "Avoiding new experiences",
+        "Stopping learning",
+        "Ignoring feedback"
+    ],
+    answer: "Improving knowledge, skills, habits and abilities"
+},
+
+{
+    question: "How can you measure your progress?",
+    options: [
+        "Set goals and review your results regularly",
+        "Never review anything",
+        "Compare yourself randomly",
+        "Avoid setting goals"
+    ],
+    answer: "Set goals and review your results regularly"
+},
+
+{
+    question: "What should you do when you achieve a goal?",
+    options: [
+        "Review what you learned and set appropriate future goals",
+        "Stop learning permanently",
+        "Avoid new challenges",
+        "Ignore the achievement"
+    ],
+    answer: "Review what you learned and set appropriate future goals"
+}
+
+]
+            
+
+};                   
+        function shuffleArray(array) {
+
+    const shuffled = [...array];
+
+    for (
+        let i = shuffled.length - 1;
+        i > 0;
+        i--
+    ) {
+
+        const j =
+            Math.floor(
+                Math.random() * (i + 1)
+            );
+
+        [
+            shuffled[i],
+            shuffled[j]
+        ] = [
+            shuffled[j],
+            shuffled[i]
+        ];
+
+    }
+
+    return shuffled;
+}
+
+       
+            /* =================================================
+           CATEGORY INFORMATION
+        ================================================= */
+
+
+        const categoryInfo = {
+
+
+            Technical: {
+
+                label:
+                    "TECHNICAL PRACTICE",
+
+                heading:
+                    "Test your technical knowledge.",
+
+                description:
+                    "Answer technical interview questions and evaluate your understanding of important concepts."
+
+            },
+
+
+            HR: {
+
+                label:
+                    "HR & BEHAVIORAL PRACTICE",
+
+                heading:
+                    "Prepare for HR & behavioral interviews.",
+
+                description:
+                    "Practice common behavioral and HR interview questions and improve the way you communicate your experience."
+
+            },
+
+
+            Design: {
+
+                label:
+                    "DESIGN PRACTICE",
+
+                heading:
+                    "Test your design knowledge.",
+
+                description:
+                    "Practice UI, UX, usability and design-related interview questions."
+
+            },
+
+
+            General: {
+
+                label:
+                    "GENERAL INTERVIEW PRACTICE",
+
+                heading:
+                    "Build your interview confidence.",
+
+                description:
+                    "Practice common interview questions and improve your communication and interview readiness."
+
+            }
+
+        };
+
+
+
+        /* =================================================
+           VALIDATE CATEGORY
+        ================================================= */
+
+
+        if (
+            !questionBank[category]
+        ) {
+
+            category =
+                "Technical";
+
+        }
+
+
+/* =================================================
+   CURRENT QUESTIONS
+================================================= */
+
+let questions =
+    shuffleArray(
+        questionBank[category]
+    ).slice(0, 10);
+
+
+/* =================================================
+   STATE
+================================================= */
+
+let currentIndex = 0;
+
+let userAnswers = [];
+
+
+
+        /* =================================================
+           ELEMENTS
+        ================================================= */
+
+
+        const questionScreen =
+            document.getElementById(
+                "questionScreen"
+            );
+
+
+        const resultScreen =
+            document.getElementById(
+                "resultScreen"
+            );
+
+
+        const currentQuestion =
+            document.getElementById(
+                "currentQuestion"
+            );
+
+
+        const totalQuestions =
+            document.getElementById(
+                "totalQuestions"
+            );
+
+
+        const progressFill =
+            document.getElementById(
+                "progressFill"
+            );
+
+
+        const questionTitle =
+            document.getElementById(
+                "questionTitle"
+            );
+
+
+        const optionsContainer =
+            document.getElementById(
+                "optionsContainer"
+            );
+
+
+        const nextButton =
+            document.getElementById(
+                "nextButton"
+            );
+
+
+        const previousButton =
+            document.getElementById(
+                "previousButton"
+            );
+
+
+        const practiceLabel =
+            document.getElementById(
+                "practiceLabel"
+            );
+
+
+        const practiceHeading =
+            document.getElementById(
+                "practiceHeading"
+            );
+
+
+        const practiceDescription =
+            document.getElementById(
+                "practiceDescription"
+            );
+
+
+
+        /* =================================================
+           SET CATEGORY INFORMATION
+        ================================================= */
+
+
+        practiceLabel.textContent =
+            categoryInfo[category].label;
+
+
+        practiceHeading.textContent =
+            categoryInfo[category].heading;
+
+
+        practiceDescription.textContent =
+            categoryInfo[category].description;
+
+
+        document.title =
+            `${categoryInfo[category].label} — Intervia`;
+
+
+        totalQuestions.textContent =
+            questions.length;
+
+
+
+        /* =================================================
+           LOAD QUESTION
+        ================================================= */
+
+
+        function loadQuestion() {
+
+
+            const question =
+                questions[currentIndex];
+
+
+            currentQuestion.textContent =
+                currentIndex + 1;
+
+
+            questionTitle.textContent =
+                question.question;
+
+
+            optionsContainer.innerHTML =
+                "";
+
+
+            /* =========================================
+               PROGRESS
+            ========================================== */
+
+
+            const progress =
+                (
+                    (currentIndex + 1) /
+                    questions.length
+                ) * 100;
+
+
+            progressFill.style.width =
+                `${progress}%`;
+
+
+
+            /* =========================================
+               PREVIOUS BUTTON
+            ========================================== */
+
+
+            if (
+                currentIndex === 0
+            ) {
+
+                previousButton.disabled =
+                    true;
+
+            } else {
+
+                previousButton.disabled =
+                    false;
+
+            }
+
+
+
+            /* =========================================
+               NEXT / FINISH BUTTON
+            ========================================== */
+
+
+            if (
+                currentIndex ===
+                questions.length - 1
+            ) {
+
+                nextButton.textContent =
+                    "Finish Practice ✓";
+
+            } else {
+
+                nextButton.textContent =
+                    "Next Question →";
+
+            }
+
+
+
+            /* =========================================
+               CREATE OPTIONS
+            ========================================== */
+
+
+            question.options.forEach(
+                (option, index) => {
+
+
+                    const optionWrapper =
+                        document.createElement(
+                            "div"
+                        );
+
+
+                    optionWrapper.className =
+                        "option";
+
+
+                    const input =
+                        document.createElement(
+                            "input"
+                        );
+
+
+                    input.type =
+                        "radio";
+
+
+                    input.name =
+                        "answer";
+
+
+                    input.id =
+                        `option-${index}`;
+
+
+                    input.value =
+                        option;
+
+
+
+                    const label =
+                        document.createElement(
+                            "label"
+                        );
+
+
+                    label.htmlFor =
+                        input.id;
+
+
+
+                    const marker =
+                        document.createElement(
+                            "span"
+                        );
+
+
+                    marker.className =
+                        "option-marker";
+
+
+                    marker.textContent =
+                        String.fromCharCode(
+                            65 + index
+                        );
+
+
+
+                    const text =
+                        document.createElement(
+                            "span"
+                        );
+
+
+                    text.textContent =
+                        option;
+
+
+
+                    label.appendChild(
+                        marker
+                    );
+
+
+                    label.appendChild(
+                        text
+                    );
+
+
+                    optionWrapper.appendChild(
+                        input
+                    );
+
+
+                    optionWrapper.appendChild(
+                        label
+                    );
+
+
+                    optionsContainer.appendChild(
+                        optionWrapper
+                    );
+
+
+
+                    /* =================================
+                       RESTORE PREVIOUS ANSWER
+                    ================================== */
+
+
+                    if (
+                        userAnswers[currentIndex] ===
+                        option
+                    ) {
+
+                        input.checked =
+                            true;
+
+                    }
+
+
+
+                    /* =================================
+                       ANSWER SELECTION
+                    ================================== */
+
+
+                    input.addEventListener(
+                        "change",
+                        () => {
+
+
+                            userAnswers[currentIndex] =
+                                input.value;
+
+
+                            nextButton.disabled =
+                                false;
+
+
+                        }
+                    );
+
+                }
+            );
+
+
+
+            /* =========================================
+               ENABLE NEXT IF ALREADY ANSWERED
+            ========================================== */
+
+
+            if (
+                userAnswers[currentIndex]
+            ) {
+
+                nextButton.disabled =
+                    false;
+
+            } else {
+
+                nextButton.disabled =
+                    true;
+
+            }
+
+        }
+
+
+
+        /* =================================================
+           PREVIOUS QUESTION
+        ================================================= */
+
+
+        function previousQuestion() {
+
+
+            /*
+               Save currently selected answer.
+            */
+
+
+            const selected =
+                document.querySelector(
+                    'input[name="answer"]:checked'
+                );
+
+
+            if (selected) {
+
+                userAnswers[currentIndex] =
+                    selected.value;
+
+            }
+
+
+
+            /*
+               Do not go before Question 1.
+            */
+
+
+            if (
+                currentIndex <= 0
+            ) {
+
+                return;
+
+            }
+
+
+
+            /*
+               Move backwards.
+            */
+
+
+            currentIndex--;
+
+
+
+            /*
+               Load previous question.
+            */
+
+
+            loadQuestion();
+
+
+
+            /*
+               Scroll to top.
+            */
+
+
+            window.scrollTo({
+
+                top: 0,
+
+                behavior: "smooth"
+
+            });
+
+        }
+
+
+
+        /* =================================================
+           NEXT QUESTION
+        ================================================= */
+
+
+        function nextQuestion() {
+
+
+            /*
+               Get selected answer.
+            */
+
+
+            const selected =
+                document.querySelector(
+                    'input[name="answer"]:checked'
+                );
+
+
+
+            /*
+               Don't allow moving forward
+               without answering.
+            */
+
+
+            if (!selected) {
+
+                return;
+
+            }
+
+
+
+            /*
+               Save answer.
+
+               We DO NOT check it here.
+            */
+
+
+            userAnswers[currentIndex] =
+                selected.value;
+
+
+
+            /*
+               Last question.
+            */
+
+
+            if (
+                currentIndex ===
+                questions.length - 1
+            ) {
+
+                showResults();
+
+                return;
+
+            }
+
+
+
+            /*
+               Move forward.
+            */
+
+
+            currentIndex++;
+
+
+            loadQuestion();
+
+        }
+
+
+
+        /* =================================================
+           SHOW RESULTS
+        ================================================= */
+
+
+       function showResults() {
+
+    let correct = 0;
+
+    questions.forEach((question, index) => {
+
+        if (
+            userAnswers[index] ===
+            question.answer
+        ) {
+            correct++;
+        }
+
+    });
+
+    const total = questions.length;
+
+const accuracy =
+    total > 0
+        ? Math.round((correct / total) * 100)
+        : 0;
+
+const wrong =
+    total - correct;
+
+
+    
+
+    /* =========================================
+       SAVE PRACTICE RESULT
+    ========================================== */
+
+    const result = {
+
+        category: category,
+
+        score: correct,
+
+        total: total,
+
+        percentage: accuracy,
+
+        date:
+            new Date().toLocaleDateString(
+                "en-IN",
+                {
+                    day: "2-digit",
+                    month: "short",
+                    year: "numeric"
+                }
+            ),
+
+        timestamp:
+            Date.now()
+
+    };
+
+
+    /* =========================================
+       GET EXISTING RESULTS
+    ========================================== */
+
+    let practiceResults =
+        JSON.parse(
+            localStorage.getItem(
+                "interviaPracticeResults"
+            )
+        ) || [];
+
+
+    /* =========================================
+       ADD NEW RESULT
+    ========================================== */
+
+    practiceResults.push(result);
+
+
+    /* =========================================
+       SAVE RESULTS
+    ========================================== */
+
+    localStorage.setItem(
+        "interviaPracticeResults",
+        JSON.stringify(
+            practiceResults
+        )
+    );
+
+
+    /* =========================================
+       EXISTING RESULT UI
+    ========================================== */
+
+    questionScreen.style.display =
+        "none";
+
+    resultScreen.style.display =
+        "block";
+
+scoreValue.textContent =
+    `${correct} / ${total}`;
+
+
+correctValue.textContent =
+    correct;
+
+
+wrongValue.textContent =
+    wrong;
+
+
+accuracyValue.textContent =
+    `${accuracy}%`;
+
+    /* =========================================
+       CORRECT / WRONG
+    ========================================== */
+
+   
+
+
+    /* =========================================
+       ANSWER REVIEW
+    ========================================== */
+
+   reviewList.innerHTML = "";
+
+
+    questions.forEach(
+        (question, index) => {
+
+            const userAnswer =
+                userAnswers[index];
+
+
+            const isCorrect =
+                userAnswer ===
+                question.answer;
+
+
+            const reviewItem =
+                document.createElement(
+                    "div"
+                );
+
+
+            reviewItem.className =
+                "review-item";
+
+
+            reviewItem.innerHTML = `
+
+                <div class="review-question">
+
+                    ${index + 1}.
+                    ${question.question}
+
+                </div>
+
+                <div class="review-answer">
+
+                    <strong>Your answer:</strong>
+
+                    ${
+                        userAnswer ||
+                        "Not answered"
+                    }
+
+                </div>
+
+                <div class="review-correct">
+
+                    <strong>Correct answer:</strong>
+
+                    ${question.answer}
+
+                </div>
+
+                <div
+                    class="review-status
+                    ${isCorrect
+                        ? "correct"
+                        : "wrong"}"
+                >
+
+                    ${
+                        isCorrect
+                            ? "✓ Correct"
+                            : "✕ Wrong"
+                    }
+
+                </div>
+
+            `;
+
+
+          reviewList.appendChild(
+    reviewItem
+);
+
+        }
+    );
+
+}
+
+
+
+        /* =================================================
+           RESTART PRACTICE
+        ================================================= */
+
+    function restartPractice() {
+
+    questions =
+        shuffleArray(
+            questionBank[category]
+        ).slice(0, 10);
+
+    currentIndex = 0;
+
+    userAnswers = [];
+
+    resultScreen.style.display =
+        "none";
+
+    questionScreen.style.display =
+        "block";
+
+    totalQuestions.textContent =
+        questions.length;
+
+    loadQuestion();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+
+        /* =================================================
+           BACK TO LEARN
+        ================================================= */
+
+
+        function backToLearn() {
+
+
+            window.location.href =
+                "learn.html";
+
+        }
+
+
+
+        /* =================================================
+           START
+        ================================================= */
+
+
+        loadQuestion();
+
+
+    </script>
+
+</body>
+
+</html>

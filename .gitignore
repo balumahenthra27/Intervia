@@ -1,0 +1,14 @@
+# Environment secrets
+.env
+backend/.env
+
+# Dependencies
+node_modules/
+backend/node_modules/
+
+# Local HTTPS certificates
+*.pem
+*.key
+
+# VS Code local settings
+.vscode/

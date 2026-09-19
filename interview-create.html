@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Create Interview — Intervia</title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        body {
+            background: #f5f7fb;
+            font-family: Arial, sans-serif;
+            color: #172033;
+        }
+
+        .page-container {
+            max-width: 850px;
+            margin: 60px auto;
+            padding: 20px;
+        }
+
+        .interview-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+        }
+
+        .page-title {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .page-subtitle {
+            color: #667085;
+            margin-bottom: 30px;
+        }
+
+        .form-label {
+            font-weight: 600;
+        }
+
+        .form-control,
+        .form-select {
+            padding: 13px;
+            border-radius: 10px;
+        }
+
+        .create-btn {
+            background: #2864e8;
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 10px;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .create-btn:hover {
+            background: #1f54ca;
+        }
+
+        .result-box {
+            display: none;
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 15px;
+            background: #f0f7ff;
+            border: 1px solid #d5e5ff;
+        }
+
+        .interview-id {
+            font-size: 25px;
+            font-weight: 700;
+            color: #2864e8;
+            letter-spacing: 2px;
+        }
+
+        .link-box {
+            background: white;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            word-break: break-all;
+            margin-top: 8px;
+        }
+
+        .copy-btn {
+            margin-top: 10px;
+            border: none;
+            background: #172033;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 8px;
+        }
+
+        .success-message {
+            color: #198754;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="page-container">
+
+    <div class="interview-card">
+
+        <h1 class="page-title">
+            Create Interview
+        </h1>
+
+        <p class="page-subtitle">
+            Create a real-time interview and invite a candidate.
+        </p>
+
+
+        <!-- =========================
+             INTERVIEW FORM
+        ========================== -->
+
+<form id="interviewForm">
+                <div class="mb-3">
+
+                <label
+                    for="interviewType"
+                    class="form-label"
+                >
+                    Interview Type
+                </label>
+
+                <select
+                    id="interviewType"
+                    class="form-select"
+                    required
+                >
+
+                    <option value="">
+                        Select interview type
+                    </option>
+
+                    <option value="Technical">
+                        Technical
+                    </option>
+
+                    <option value="HR & Behavioral">
+                        HR & Behavioral
+                    </option>
+
+                    <option value="Design">
+                        Design
+                    </option>
+
+                    <option value="General">
+                        General
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label
+                        for="candidateName"
+                        class="form-label"
+                    >
+                        Candidate Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="candidateName"
+                        class="form-control"
+                        placeholder="Enter candidate name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="col-md-6 mb-3">
+
+                    <label
+                        for="candidateEmail"
+                        class="form-label"
+                    >
+                        Candidate Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="candidateEmail"
+                        class="form-control"
+                        placeholder="candidate@example.com"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label
+                        for="interviewDate"
+                        class="form-label"
+                    >
+                        Interview Date
+                    </label>
+
+                  <input
+    type="date"
+    id="interviewDate"
+    class="form-control"
+    required
+    min=""
+>
+
+                </div>
+
+
+                <div class="col-md-6 mb-3">
+
+                    <label
+                        for="interviewTime"
+                        class="form-label"
+                    >
+                        Interview Time
+                    </label>
+
+                    <input
+                        type="time"
+                        id="interviewTime"
+                        class="form-control"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label
+                    for="duration"
+                    class="form-label"
+                >
+                    Duration
+                </label>
+
+                <select
+                    id="duration"
+                    class="form-select"
+                    required
+                >
+
+                    <option value="30">
+                        30 minutes
+                    </option>
+
+                    <option value="45">
+                        45 minutes
+                    </option>
+
+                    <option value="60">
+                        60 minutes
+                    </option>
+
+                    <option value="90">
+                        90 minutes
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="create-btn"
+            >
+                Create Interview
+            </button>
+
+        </form>
+
+
+        <!-- =========================
+             CREATED INTERVIEW
+        ========================== -->
+
+        <div
+            id="resultBox"
+            class="result-box"
+        >
+
+            <h4>
+                ✓ Interview Created
+            </h4>
+
+            <p>
+                Share the Interview ID or link with the candidate.
+            </p>
+
+
+            <p class="mb-1">
+                <strong>Interview ID</strong>
+            </p>
+
+            <div
+                id="interviewId"
+                class="interview-id"
+            ></div>
+
+
+            <button
+                id="copyIdButton"
+                class="copy-btn"
+                type="button"
+            >
+                Copy Interview ID
+            </button>
+
+
+            <hr>
+
+
+            <p class="mb-1">
+                <strong>Candidate Interview Link</strong>
+            </p>
+
+            <div
+                id="interviewLink"
+                class="link-box"
+            ></div>
+
+
+            <button
+                id="copyLinkButton"
+                class="copy-btn"
+                type="button"
+            >
+                Copy Interview Link
+            </button>
+
+
+            <div
+                id="copyMessage"
+                class="success-message"
+            ></div>
+
+
+           <div class="mt-4 d-flex gap-2">
+
+    <button
+        id="openInterviewerRoomButton"
+        class="btn btn-success"
+        type="button"
+    >
+        Open Interviewer Room
+    </button>
+
+    <a
+        href="interview-join.html"
+        class="btn btn-primary"
+    >
+        Open Join Page
+    </a>
+
+</div>
+
+        </div>
+
+    </div>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/main.js"></script>
+
+<script>
+
+
+/* =========================================
+   CREATE INTERVIEW
+========================================= */
+
+const interviewForm =
+    document.getElementById(
+        "interviewForm"
+    );
+interviewForm.addEventListener("submit", createInterview);
+
+// =========================================
+// PREVENT PAST INTERVIEW DATES
+// =========================================
+
+const interviewDateInput =
+    document.getElementById(
+        "interviewDate"
+    );
+
+const today =
+    new Date();
+
+const year =
+    today.getFullYear();
+
+const month =
+    String(
+        today.getMonth() + 1
+    ).padStart(2, "0");
+
+const day =
+    String(
+        today.getDate()
+    ).padStart(2, "0");
+
+const todayString =
+    `${year}-${month}-${day}`;
+
+interviewDateInput.min =
+    todayString;
+// =========================================
+// PRESELECT INTERVIEW TYPE
+// =========================================
+
+const params =
+    new URLSearchParams(
+        window.location.search
+    );
+
+const selectedType =
+    params.get("type");
+
+if (selectedType) {
+
+    const interviewTypeSelect =
+        document.getElementById(
+            "interviewType"
+        );
+
+    const matchingOption =
+        Array.from(
+            interviewTypeSelect.options
+        ).find(
+            option =>
+                option.value ===
+                selectedType
+        );
+
+    if (matchingOption) {
+
+        interviewTypeSelect.value =
+            selectedType;
+
+    }
+
+}
+
+
+// =========================================
+// CREATE INTERVIEW
+// =========================================
+
+
+   async function createInterview(event) {
+
+    event.preventDefault();
+    event.stopPropagation();
+
+        // Get form values
+
+        const interviewType =
+            document.getElementById(
+                "interviewType"
+            ).value;
+
+        const candidateName =
+            document.getElementById(
+                "candidateName"
+            ).value.trim();
+
+        const candidateEmail =
+            document.getElementById(
+                "candidateEmail"
+            ).value.trim();
+
+        const interviewDate =
+            document.getElementById(
+                "interviewDate"
+            ).value;
+        if (
+    interviewDate <
+    todayString
+) {
+    alert(
+        "Interview date cannot be in the past."
+    );
+
+    return;
+}
+
+        const interviewTime =
+            document.getElementById(
+                "interviewTime"
+            ).value;
+
+        const duration =
+            document.getElementById(
+                "duration"
+            ).value;
+
+
+        // Create button
+
+        const createButton =
+            document.querySelector(
+                ".create-btn"
+            );
+
+        createButton.disabled = true;
+
+        createButton.textContent =
+            "Creating Interview...";
+
+
+        try {
+
+            // =========================================
+            // SEND TO BACKEND
+            // =========================================
+
+           const {
+    data: {
+        session
+    }
+} =
+    await supabaseClient.auth.getSession();
+
+if (!session) {
+
+    alert(
+        "Please login before creating an interview."
+    );
+
+    window.location.href =
+        "login.html";
+
+    return;
+}
+
+const response =
+    await fetch(
+`https://${window.location.hostname}:5000/api/interviews`,        {
+            method: "POST",
+
+            headers: {
+                "Content-Type":
+                    "application/json",
+
+                "Authorization":
+                    "Bearer " +
+                    session.access_token
+            },
+
+                       body: JSON.stringify({
+
+    type:
+        interviewType,
+
+    candidateName:
+        candidateName,
+
+    candidateEmail:
+        candidateEmail,
+
+    date:
+        interviewDate,
+
+    time:
+        interviewTime,
+
+    duration:
+        duration,
+
+
+})
+                    }
+                );
+
+
+            const result =
+                await response.json();
+
+
+            // =========================================
+            // BACKEND ERROR
+            // =========================================
+
+            if (!response.ok) {
+
+                throw new Error(
+                    result.message ||
+                    "Failed to create interview."
+                );
+
+            }
+
+
+            // =========================================
+            // GET BACKEND INTERVIEW
+            // =========================================
+
+            const interview =
+                result.interview;
+
+
+            const interviewId =
+                interview.id;
+            const joinToken =
+                 result.joinToken;
+            window.createdInterview =
+    interview;
+
+window.createdJoinToken =
+    joinToken;
+
+
+            // =========================================
+            // CREATE JOIN LINK
+            // =========================================
+
+            const joinLink =
+                window.location.origin +
+                window.location.pathname
+                    .replace(
+                        "interview-create.html",
+                        "interview-join.html"
+                    ) +
+              "?token=" +
+encodeURIComponent(
+    joinToken
+);
+
+
+            // =========================================
+            // SHOW INTERVIEW ID
+            // =========================================
+
+            document.getElementById(
+                "interviewId"
+            ).textContent =
+                interviewId;
+
+
+            // =========================================
+            // SHOW JOIN LINK
+            // =========================================
+
+            document.getElementById(
+                "interviewLink"
+            ).textContent =
+                joinLink;
+
+
+            // =========================================
+            // SHOW RESULT
+            // =========================================
+
+            document.getElementById(
+                "resultBox"
+            ).style.display =
+                "block";
+
+
+            // Scroll to result
+
+            window.scrollTo({
+                top:
+                    document.body.scrollHeight,
+
+                behavior:
+                    "smooth"
+            });
+
+
+            // Reset button
+
+            createButton.disabled =
+                false;
+
+            createButton.textContent =
+                "Create Interview";
+
+
+              } catch (error) {
+
+            console.error(
+                "Create interview error:",
+                error
+            );
+
+            alert(
+                "Unable to create interview.\n\n" +
+                error.message
+            );
+
+            createButton.disabled = false;
+
+            createButton.textContent =
+                "Create Interview";
+        }
+
+   
+}
+
+
+// =========================================
+// COPY INTERVIEW ID
+// =========================================
+
+document.getElementById(
+    "copyIdButton"
+).addEventListener(
+    "click",
+    function() {
+
+        const id =
+            document.getElementById(
+                "interviewId"
+            ).textContent;
+
+
+        navigator.clipboard.writeText(
+            id
+        );
+
+
+        document.getElementById(
+            "copyMessage"
+        ).textContent =
+            "Interview ID copied!";
+
+    }
+);
+
+
+// =========================================
+// COPY INTERVIEW LINK
+// =========================================
+
+document.getElementById(
+    "copyLinkButton"
+).addEventListener(
+    "click",
+    function() {
+
+        const link =
+            document.getElementById(
+                "interviewLink"
+            ).textContent;
+
+
+        navigator.clipboard.writeText(
+            link
+        );
+
+
+        document.getElementById(
+            "copyMessage"
+        ).textContent =
+            "Interview link copied!";
+
+    }
+);
+
+// =========================================
+// OPEN INTERVIEWER ROOM
+// =========================================
+
+document.getElementById(
+    "openInterviewerRoomButton"
+).addEventListener(
+    "click",
+    function() {
+
+        const interview =
+            window.createdInterview;
+
+        const joinToken =
+            window.createdJoinToken;
+
+        if (!interview || !joinToken) {
+
+            alert(
+                "Interview details are not available."
+            );
+
+            return;
+        }
+
+        sessionStorage.setItem(
+            "interviaCurrentInterview",
+            JSON.stringify({
+
+                interview:
+                    interview,
+
+                joinToken:
+                    joinToken,
+
+                participantRole:
+                    "Interviewer"
+
+            })
+        );
+
+        window.location.href =
+            "interview-room.html?token=" +
+            encodeURIComponent(
+                joinToken
+            );
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>

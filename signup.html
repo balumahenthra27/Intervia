@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Create your Intervia account and start learning, practicing and conducting interviews."
+    >
+
+    <title>Sign Up — Intervia</title>
+
+
+    <!-- ==========================================
+         GOOGLE FONTS
+    =========================================== -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- ==========================================
+         MAIN CSS
+    =========================================== -->
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- ==========================================
+     SIGN UP PAGE
+========================================== -->
+
+<main class="auth-page">
+
+
+    <div class="auth-container">
+
+
+        <!-- ======================================
+             LOGO
+        ======================================= -->
+
+        <div class="auth-brand">
+
+            <a
+                href="index.html"
+                class="logo"
+            >
+
+                <span class="logo-mark">
+                    I
+                </span>
+
+                <span class="logo-text">
+                    intervia
+                </span>
+
+            </a>
+
+        </div>
+
+
+
+        <!-- ======================================
+             SIGN UP CARD
+        ======================================= -->
+
+        <div class="auth-card" id="signupCard">
+
+
+            <!-- LABEL -->
+
+            <div class="section-label">
+                GET STARTED
+            </div>
+
+
+
+            <!-- TITLE -->
+
+            <h1>
+                Create your account
+            </h1>
+
+
+
+            <!-- DESCRIPTION -->
+
+            <p class="auth-subtitle">
+
+                Join Intervia and start learning,
+                practicing and conducting interviews.
+
+            </p>
+
+
+
+            <!-- ==================================
+                 SIGN UP FORM
+            =================================== -->
+
+            <form
+                class="auth-form"
+                id="signupForm"
+            >
+
+
+                <!-- FULL NAME -->
+
+                <div class="form-group">
+
+                    <label for="signupName">
+                        Full name
+                    </label>
+
+
+                    <input
+                        type="text"
+                        id="signupName"
+                        name="name"
+                        placeholder="Your full name"
+                        autocomplete="name"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="signupEmail">
+                        Email address
+                    </label>
+
+
+                    <input
+                        type="email"
+                        id="signupEmail"
+                        name="email"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- ROLE -->
+
+                <div class="form-group">
+
+                    <label for="signupRole">
+                        I want to use Intervia as
+                    </label>
+
+
+                    <select
+                        id="signupRole"
+                        name="role"
+                        required
+                    >
+
+                        <option
+                            value=""
+                            disabled
+                            selected
+                        >
+                            Select your role
+                        </option>
+
+
+                        <option value="candidate">
+                            Candidate / Job Seeker
+                        </option>
+
+
+                        <option value="interviewer">
+                            Interviewer
+                        </option>
+
+
+                        <option value="both">
+                            Both
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="signupPassword">
+                        Password
+                    </label>
+
+
+                    <div class="password-wrapper">
+
+
+                        <input
+                            type="password"
+                            id="signupPassword"
+                            name="password"
+                            placeholder="Create a password"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            onclick="togglePassword('signupPassword', this)"
+                        >
+                            Show
+                        </button>
+
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- CONFIRM PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="confirmPassword">
+                        Confirm password
+                    </label>
+
+
+                    <div class="password-wrapper">
+
+
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            name="confirmPassword"
+                            placeholder="Confirm your password"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            onclick="togglePassword('confirmPassword', this)"
+                        >
+                            Show
+                        </button>
+
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ERROR MESSAGE -->
+
+                <div
+                    class="auth-error"
+                    id="signupError"
+                    role="alert"
+                ></div>
+
+
+
+                <!-- CREATE ACCOUNT -->
+
+                <button
+                    type="submit"
+                    class="btn btn-primary btn-full"
+                    id="createAccountBtn"
+                >
+
+                    Create Account
+
+                    <span>
+                        →
+                    </span>
+
+                </button>
+
+            </form>
+
+
+
+            <!-- ==================================
+                 SUCCESS MESSAGE
+            =================================== -->
+
+            <div
+                class="signup-success"
+                id="signupSuccess"
+            >
+
+                <div class="signup-success-icon">
+                    ✓
+                </div>
+
+
+                <h3>
+                    Account created successfully!
+                </h3>
+
+
+                <p>
+                    Your Intervia account has been created.
+                    You can now continue to the login page.
+                </p>
+
+
+                <a
+                    href="login.html"
+                    class="btn btn-primary btn-full"
+                >
+                    Continue to Login →
+                </a>
+
+            </div>
+
+
+
+           
+
+
+
+            
+
+
+
+            <!-- ==================================
+                 LOGIN
+            =================================== -->
+
+            <div
+                class="auth-footer"
+                id="signupFooter"
+            >
+
+                Already have an account?
+
+                <a href="login.html">
+                    Login
+                </a>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- ======================================
+             BACK TO HOME
+        ======================================= -->
+
+        <a
+            href="index.html"
+            class="auth-back"
+        >
+
+            ← Back to Intervia
+
+        </a>
+
+
+    </div>
+
+</main>
+
+
+
+<!-- ==========================================
+     JAVASCRIPT
+========================================== -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/main.js"></script>
+
+
+</body>
+
+</html>
