@@ -262,7 +262,7 @@ if (!session) {
 
 const response =
     await fetch(
-       `https://${window.location.hostname}:5000/api/interviews/${encodeURIComponent(code)}`,
+       `https://intervia-9zgk.onrender.com/api/interviews/${encodeURIComponent(code)}`,
         {
             headers: {
                 Authorization:

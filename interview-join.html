@@ -319,7 +319,7 @@ document.getElementById(
 if (urlJoinToken) {
 
     interviewUrl =
-        `https://${window.location.hostname}:5000/api/interviews/join/` +
+       `https://intervia-9zgk.onrender.com/api/interviews/join/` +
         encodeURIComponent(
             urlJoinToken
         );
@@ -327,7 +327,7 @@ if (urlJoinToken) {
 } else {
 
     interviewUrl =
-        `https://${window.location.hostname}:5000/api/interviews/` +
+        `https://intervia-9zgk.onrender.com/api/interviews/` +
         encodeURIComponent(
             enteredId
         );
@@ -390,9 +390,9 @@ if (
 
     const joinResponse =
         await fetch(
-            `https://${window.location.hostname}:5000/api/interviews/join/` +
+            `https://intervia-9zgk.onrender.com/api/interviews/join/` +
             encodeURIComponent(
-                result.joinToken
+                interview.joinToken
             ),
             {
                 headers: {
