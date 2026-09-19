@@ -19,19 +19,7 @@
 const app = express();
 const https = require("https");
 
-const server =
-    https.createServer(
-        {
-            key: fs.readFileSync(
-                "D:\\Intervia\\10.1.186.67-key.pem"
-            ),
-
-            cert: fs.readFileSync(
-                "D:\\Intervia\\10.1.186.67.pem"
-            )
-        },
-        app
-    );
+const server = require("http").createServer(app);
 
 const io =
     new Server(server, {
@@ -39,7 +27,7 @@ const io =
             origin: "*"
         }
     });
-    const PORT = 5000;
+    const PORT = process.env.PORT || 5000;
 
     app.use(cors());
     app.use(express.json());
