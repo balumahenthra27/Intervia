@@ -301,31 +301,31 @@ const response =
 // START INTERVIEW WHEN JOINING BY ID
 // =========================================
 
-const joinResponse =
-    await fetch(
-        `https://intervia-backend-m3ck.onrender.com/api/interviews/join/` +
-        encodeURIComponent(
-            result.joinToken
-        ),
-        {
-            headers: {
-                Authorization:
-                    "Bearer " +
-                    session.access_token
+if (interview.status === "Scheduled") {
+    const joinResponse =
+        await fetch(
+            `https://intervia-backend-m3ck.onrender.com/api/interviews/join/` +
+            encodeURIComponent(
+                result.joinToken
+            ),
+            {
+                headers: {
+                    Authorization:
+                        "Bearer " +
+                        session.access_token
+                }
             }
-        }
-    );
+        );
 
-const joinResult =
-    await joinResponse.json();
+    const joinResult =
+        await joinResponse.json();
 
-if (!joinResponse.ok) {
-
-    throw new Error(
-        joinResult.message ||
-        "Unable to start interview."
-    );
-
+    if (!joinResponse.ok) {
+        throw new Error(
+            joinResult.message ||
+            "Unable to start interview."
+        );
+    }
 }
 
         /*
