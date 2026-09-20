@@ -262,7 +262,7 @@ if (!session) {
 
 const response =
     await fetch(
-       `https://intervia-9zgk.onrender.com/api/interviews/${encodeURIComponent(code)}`,
+       `https://intervia-backend-m3ck.onrender.com/api/interviews/${encodeURIComponent(code)}`,
         {
             headers: {
                 Authorization:
