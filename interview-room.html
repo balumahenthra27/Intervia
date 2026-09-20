@@ -1327,13 +1327,17 @@ const joinToken =
 // ACTIVATE INTERVIEW
 // =========================================
 
-const {
-    data: {
-        session: currentSession
-    }
-} = await supabaseClient.auth.getSession();
+(async function activateInterview() {
 
-if (currentSession) {
+    const {
+        data: {
+            session: currentSession
+        }
+    } = await supabaseClient.auth.getSession();
+
+    if (!currentSession) {
+        return;
+    }
 
     try {
 
@@ -1368,7 +1372,8 @@ if (currentSession) {
         );
 
     }
-}
+
+})();
 // =========================================
 // INSTANT INTERVIEW TYPE LAYOUT
 // =========================================

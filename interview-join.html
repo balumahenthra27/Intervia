@@ -319,7 +319,7 @@ document.getElementById(
 if (urlJoinToken) {
 
     interviewUrl =
-       `https://intervia-9zgk.onrender.com/api/interviews/join/` +
+       `https://intervia-backend-m3ck.onrender.com/api/interviews/join/` +
         encodeURIComponent(
             urlJoinToken
         );
@@ -327,7 +327,7 @@ if (urlJoinToken) {
 } else {
 
     interviewUrl =
-        `https://intervia-9zgk.onrender.com/api/interviews/` +
+        `https://intervia-backend-m3ck.onrender.com/api/interviews/` +
         encodeURIComponent(
             enteredId
         );
@@ -390,7 +390,7 @@ if (
 
     const joinResponse =
         await fetch(
-            `https://intervia-9zgk.onrender.com/api/interviews/join/` +
+            `https://intervia-backend-m3ck.onrender.com/api/interviews/join/` +
             encodeURIComponent(
                 interview.joinToken
             ),
