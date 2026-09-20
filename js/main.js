@@ -760,6 +760,61 @@ function togglePassword(
     }
 
 }
+
+/* =====================================================
+   FORGOT PASSWORD
+===================================================== */
+
+async function forgotPassword() {
+
+    const email =
+        prompt(
+            "Enter your registered email address:"
+        );
+
+    if (!email) {
+        return;
+    }
+
+    const trimmedEmail =
+        email.trim();
+
+    if (!trimmedEmail) {
+        showNotification(
+            "Please enter your email address."
+        );
+        return;
+    }
+
+    const {
+        error
+    } =
+        await supabaseClient.auth.signInWithOtp({
+            email: trimmedEmail,
+            options: {
+                shouldCreateUser: false
+            }
+        });
+
+    if (error) {
+
+        console.error(
+            "Password recovery error:",
+            error
+        );
+
+        showNotification(
+            "Unable to send verification code. Please check your email and try again."
+        );
+
+        return;
+    }
+
+    showNotification(
+        "Verification code sent to your email."
+    );
+
+}
 /* =====================================================
    GOOGLE LOGIN
 ===================================================== */
