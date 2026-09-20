@@ -1323,7 +1323,52 @@ const interviewId =
 const joinToken =
     interviewSession.joinToken;
 
+// =========================================
+// ACTIVATE INTERVIEW
+// =========================================
 
+const {
+    data: {
+        session: currentSession
+    }
+} = await supabaseClient.auth.getSession();
+
+if (currentSession) {
+
+    try {
+
+        const activateResponse =
+            await fetch(
+                `${API_BASE}/api/interviews/join/` +
+                encodeURIComponent(joinToken),
+                {
+                    headers: {
+                        Authorization:
+                            "Bearer " +
+                            currentSession.access_token
+                    }
+                }
+            );
+
+        if (
+            !activateResponse.ok &&
+            activateResponse.status !== 410
+        ) {
+            console.error(
+                "Unable to activate interview:",
+                await activateResponse.text()
+            );
+        }
+
+    } catch (error) {
+
+        console.error(
+            "Interview activation error:",
+            error
+        );
+
+    }
+}
 // =========================================
 // INSTANT INTERVIEW TYPE LAYOUT
 // =========================================
@@ -2779,7 +2824,6 @@ if (
 
 const joinToken =
     interviewSession.joinToken;
-
 
 const communicationScore =
     document.getElementById(
