@@ -764,22 +764,60 @@ function togglePassword(
 /* =====================================================
    FORGOT PASSWORD
 ===================================================== */
+function forgotPassword() {
 
-async function forgotPassword() {
-
-    const email =
-        prompt(
-            "Enter your registered email address:"
+    const modal =
+        document.getElementById(
+            "forgotPasswordModal"
         );
 
-    if (!email) {
+    if (!modal) {
+        console.error(
+            "Forgot password modal not found."
+        );
         return;
     }
 
-    const trimmedEmail =
-        email.trim();
+    modal.style.display = "flex";
 
-    if (!trimmedEmail) {
+    document.getElementById(
+        "forgotEmailSection"
+    ).style.display = "block";
+
+    document.getElementById(
+        "forgotOtpSection"
+    ).style.display = "none";
+
+    document.getElementById(
+        "forgotPasswordSection"
+    ).style.display = "none";
+
+    document.getElementById(
+        "forgotEmail"
+    ).value = "";
+
+    document.getElementById(
+        "forgotOtp"
+    ).value = "";
+
+    document.getElementById(
+        "forgotNewPassword"
+    ).value = "";
+
+    document.getElementById(
+        "forgotConfirmPassword"
+    ).value = "";
+}
+
+async function sendForgotPasswordCode() {
+
+    const emailInput =
+        document.getElementById("forgotEmail");
+
+    const email =
+        emailInput.value.trim();
+
+    if (!email) {
         showNotification(
             "Please enter your email address."
         );
@@ -790,7 +828,7 @@ async function forgotPassword() {
         error
     } =
         await supabaseClient.auth.signInWithOtp({
-            email: trimmedEmail,
+            email: email,
             options: {
                 shouldCreateUser: false
             }
@@ -810,10 +848,157 @@ async function forgotPassword() {
         return;
     }
 
+    document.getElementById(
+        "forgotEmailSection"
+    ).style.display = "none";
+
+    document.getElementById(
+        "forgotOtpSection"
+    ).style.display = "block";
+
     showNotification(
         "Verification code sent to your email."
     );
+}
 
+async function verifyForgotPasswordCode() {
+
+    const email =
+        document.getElementById(
+            "forgotEmail"
+        ).value.trim();
+
+    const otp =
+        document.getElementById(
+            "forgotOtp"
+        ).value.trim();
+
+    if (!email) {
+
+        showNotification(
+            "Email address is missing."
+        );
+
+        return;
+    }
+
+    if (!/^\d{6}$/.test(otp)) {
+
+        showNotification(
+            "Please enter the 6-digit verification code."
+        );
+
+        return;
+    }
+
+    const {
+        data,
+        error
+    } =
+        await supabaseClient.auth.verifyOtp({
+            email: email,
+            token: otp,
+            type: "email"
+        });
+
+    if (error) {
+
+        console.error(
+            "OTP verification error:",
+            error
+        );
+
+        showNotification(
+            "Invalid or expired verification code."
+        );
+
+        return;
+    }
+
+    document.getElementById(
+        "forgotOtpSection"
+    ).style.display = "none";
+
+    document.getElementById(
+        "forgotPasswordSection"
+    ).style.display = "block";
+
+    showNotification(
+        "Verification successful. Enter your new password."
+    );
+}
+async function updateForgotPassword() {
+
+    const newPassword =
+        document.getElementById(
+            "forgotNewPassword"
+        ).value;
+
+    const confirmPassword =
+        document.getElementById(
+            "forgotConfirmPassword"
+        ).value;
+
+    if (!newPassword || !confirmPassword) {
+
+        showNotification(
+            "Please enter and confirm your new password."
+        );
+
+        return;
+    }
+
+    if (newPassword.length < 8) {
+
+        showNotification(
+            "Password must contain at least 8 characters."
+        );
+
+        return;
+    }
+
+    if (newPassword !== confirmPassword) {
+
+        showNotification(
+            "Passwords do not match."
+        );
+
+        return;
+    }
+
+    const {
+        error
+    } =
+        await supabaseClient.auth.updateUser({
+            password: newPassword
+        });
+
+    if (error) {
+
+        console.error(
+            "Password update error:",
+            error
+        );
+
+        showNotification(
+            "Unable to update password. Please try again."
+        );
+
+        return;
+    }
+
+    showNotification(
+        "Password updated successfully."
+    );
+
+    setTimeout(() => {
+
+        closeForgotPasswordModal();
+
+        window.location.href =
+            "login.html";
+
+    }, 1200);
 }
 /* =====================================================
    GOOGLE LOGIN
