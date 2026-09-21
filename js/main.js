@@ -1000,6 +1000,18 @@ async function updateForgotPassword() {
 
     }, 1200);
 }
+
+function closeForgotPasswordModal() {
+
+    const modal =
+        document.getElementById(
+            "forgotPasswordModal"
+        );
+
+    if (!modal) return;
+
+    modal.style.display = "none";
+}
 /* =====================================================
    GOOGLE LOGIN
 ===================================================== */
