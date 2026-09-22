@@ -1271,6 +1271,7 @@ const socket =
 const API_BASE = "https://intervia-backend-m3ck.onrender.com";
 
 let peerConnection = null;
+let pendingIceCandidates = [];
 
 const remoteVideo =
     document.getElementById(
@@ -2035,29 +2036,46 @@ socket.on(
             "WebRTC offer received."
         );
 
-
         const connection =
             createPeerConnection();
 
-
         try {
 
+            // Set remote offer
             await connection.setRemoteDescription(
                 new RTCSessionDescription(
                     offer
                 )
             );
 
+            // Add ICE candidates that arrived
+            // before the remote description was ready
+            for (
+                const candidate of pendingIceCandidates
+            ) {
 
+                await connection.addIceCandidate(
+                    new RTCIceCandidate(candidate)
+                );
+
+            }
+
+            pendingIceCandidates = [];
+
+            console.log(
+                "Queued ICE candidates added."
+            );
+
+            // Create answer
             const answer =
                 await connection.createAnswer();
 
-
+            // Set answer as local description
             await connection.setLocalDescription(
                 answer
             );
 
-
+            // Send answer
             socket.emit(
                 "answer",
                 {
@@ -2070,7 +2088,6 @@ socket.on(
 
                 }
             );
-
 
             console.log(
                 "WebRTC answer sent."
@@ -2087,7 +2104,6 @@ socket.on(
 
     }
 );
-
 // =========================================
 // STEP 3D - RECEIVE WEBRTC ANSWER
 // =========================================
@@ -2100,7 +2116,6 @@ socket.on(
             "WebRTC answer received."
         );
 
-
         if (!peerConnection) {
 
             console.error(
@@ -2111,18 +2126,35 @@ socket.on(
 
         }
 
-
         try {
 
+            // Set remote answer
             await peerConnection.setRemoteDescription(
                 new RTCSessionDescription(
                     answer
                 )
             );
 
-
             console.log(
                 "Remote description set successfully."
+            );
+
+            // Add ICE candidates that arrived
+            // before the answer was received
+            for (
+                const candidate of pendingIceCandidates
+            ) {
+
+                await peerConnection.addIceCandidate(
+                    new RTCIceCandidate(candidate)
+                );
+
+            }
+
+            pendingIceCandidates = [];
+
+            console.log(
+                "Queued ICE candidates added after answer."
             );
 
         } catch (error) {
@@ -2148,30 +2180,49 @@ socket.on(
             "ICE candidate received."
         );
 
-
+        // If peer connection does not exist yet,
+        // save the candidate for later.
         if (!peerConnection) {
 
-            console.error(
-                "Peer connection does not exist."
+            pendingIceCandidates.push(candidate);
+
+            console.log(
+                "ICE candidate queued. Peer connection not ready."
             );
 
             return;
 
         }
 
-
         try {
 
-            await peerConnection.addIceCandidate(
-                new RTCIceCandidate(
-                    candidate
-                )
-            );
+            // If remote description is already ready,
+            // add the candidate immediately.
+            if (
+                peerConnection.remoteDescription
+            ) {
 
+                await peerConnection.addIceCandidate(
+                    new RTCIceCandidate(candidate)
+                );
 
-            console.log(
-                "ICE candidate added."
-            );
+                console.log(
+                    "ICE candidate added."
+                );
+
+            }
+
+            // Otherwise save it until remote description
+            // is available.
+            else {
+
+                pendingIceCandidates.push(candidate);
+
+                console.log(
+                    "ICE candidate queued. Remote description not ready."
+                );
+
+            }
 
         } catch (error) {
 
@@ -2184,7 +2235,6 @@ socket.on(
 
     }
 );
-
 /* =========================================
    LOAD INTERVIEW FROM BACKEND
 ========================================= */
