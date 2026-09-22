@@ -1,4 +1,6 @@
-    require("dotenv").config();
+   require("dotenv").config({
+    path: __dirname + "/.env"
+});
 
     const express = require("express");
     const cors = require("cors");
@@ -70,6 +72,42 @@ io.on(
 
             }
         );
+
+        // =========================================
+// CANDIDATE TAB SWITCH DETECTION
+// =========================================
+
+socket.on(
+    "candidate-tab-switched",
+    ({ roomId, count }) => {
+
+        socket.to(roomId).emit(
+            "candidate-tab-switched",
+            {
+                count: count
+            }
+        );
+
+        console.log(
+            `Candidate switched tab in room ${roomId}. Count: ${count}`
+        );
+    }
+);
+
+
+socket.on(
+    "candidate-tab-returned",
+    ({ roomId }) => {
+
+        socket.to(roomId).emit(
+            "candidate-tab-returned"
+        );
+
+        console.log(
+            `Candidate returned to interview in room ${roomId}`
+        );
+    }
+);
 
         socket.on(
     "code-change",

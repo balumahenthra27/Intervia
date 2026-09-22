@@ -1630,10 +1630,111 @@ if (interviewId) {
         });
 
 }
+
 // =========================================
 // STEP 2 - DETECT OTHER PARTICIPANT
 // =========================================
 
+// =========================================
+// STEP 2 - CANDIDATE TAB SWITCH DETECTION
+// =========================================
+
+let candidateTabSwitchCount = 0;
+
+document.addEventListener(
+    "visibilitychange",
+    function() {
+
+        // Only the candidate should trigger
+        // tab-switch detection.
+        if (participantRole !== "Candidate") {
+            return;
+        }
+
+        // Candidate switched away
+        if (document.hidden) {
+
+            candidateTabSwitchCount++;
+
+            console.log(
+                "Candidate switched tab. Count:",
+                candidateTabSwitchCount
+            );
+
+            alert(
+                "⚠️ Warning — You have switched away from the interview tab. Please return to the interview."
+            );
+
+            socket.emit(
+                "candidate-tab-switched",
+                {
+                    roomId: interviewId,
+                    count: candidateTabSwitchCount
+                }
+            );
+
+        }
+
+        // Candidate returned
+        else {
+
+            console.log(
+                "Candidate returned to interview."
+            );
+
+            alert(
+                "✅ Back to Interview — You have returned to the interview tab."
+            );
+
+            socket.emit(
+                "candidate-tab-returned",
+                {
+                    roomId: interviewId
+                }
+            );
+
+        }
+
+    }
+);
+
+
+// =========================================
+// INTERVIEWER - RECEIVE TAB SWITCH WARNING
+// =========================================
+
+socket.on(
+    "candidate-tab-switched",
+    function(data) {
+
+        const count =
+            data && data.count
+                ? data.count
+                : 1;
+
+        alert(
+            "⚠️ Candidate Tab Switch — The candidate has switched away from the interview tab.\n\nTab switches: " +
+            count
+        );
+
+    }
+);
+
+
+// =========================================
+// INTERVIEWER - CANDIDATE RETURNED
+// =========================================
+
+socket.on(
+    "candidate-tab-returned",
+    function() {
+
+        alert(
+            "✅ Candidate Returned — The candidate has returned to the interview tab."
+        );
+
+    }
+);
 // =========================================
 // STEP 3B - SEND WEBRTC OFFER
 // =========================================
