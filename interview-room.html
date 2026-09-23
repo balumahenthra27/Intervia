@@ -2530,26 +2530,36 @@ if (videoPlaceholder) {
 function createPeerConnection() {
 
     if (peerConnection) {
-
         return peerConnection;
-
     }
 
-
-    peerConnection =
-        new RTCPeerConnection({
-
-            iceServers: [
-
-                {
-                    urls:
-                        "stun:stun.l.google.com:19302"
-                }
-
-            ]
-
-        });
-
+  PeerConnection = new RTCPeerConnection({
+  iceServers: [
+      {
+        urls: "stun:stun.relay.metered.ca:80",
+      },
+      {
+        urls: "turn:global.relay.metered.ca:80",
+        username: "8cf60f01b9b00b3c83112aa0",
+        credential: "FoJZVIdbcNmdM3KX",
+      },
+      {
+        urls: "turn:global.relay.metered.ca:80?transport=tcp",
+        username: "8cf60f01b9b00b3c83112aa0",
+        credential: "FoJZVIdbcNmdM3KX",
+      },
+      {
+        urls: "turn:global.relay.metered.ca:443",
+        username: "8cf60f01b9b00b3c83112aa0",
+        credential: "FoJZVIdbcNmdM3KX",
+      },
+      {
+        urls: "turns:global.relay.metered.ca:443?transport=tcp",
+        username: "8cf60f01b9b00b3c83112aa0",
+        credential: "FoJZVIdbcNmdM3KX",
+      },
+  ],
+});
 
     // =====================================
     // ADD CAMERA + MICROPHONE
@@ -2559,67 +2569,84 @@ function createPeerConnection() {
 
         localStream
             .getTracks()
-            .forEach(
-                function(track) {
+            .forEach(function(track) {
 
-                    peerConnection.addTrack(
-                        track,
-                        localStream
-                    );
+                peerConnection.addTrack(
+                    track,
+                    localStream
+                );
 
-                }
-            );
+            });
 
     }
 
-
     // =====================================
-    // RECEIVE REMOTE VIDEO
+    // RECEIVE REMOTE MEDIA
     // =====================================
 
     peerConnection.ontrack =
-        function(event) {
+        async function(event) {
 
             console.log(
                 "Remote video track received."
             );
 
-
             if (
-                remoteVideo &&
-                event.streams[0]
+                !remoteVideo ||
+                !event.streams ||
+                !event.streams[0]
             ) {
+                console.error(
+                    "Remote stream was not received."
+                );
+                return;
+            }
 
-                remoteVideo.srcObject =
-                    event.streams[0];
+            const remoteStream =
+                event.streams[0];
 
+            remoteVideo.srcObject =
+                remoteStream;
 
-                remoteVideo.style.display =
-                    "block";
+            remoteVideo.autoplay = true;
+            remoteVideo.playsInline = true;
+            remoteVideo.muted = false;
 
+            remoteVideo.style.display =
+                "block";
 
-                const placeholder =
-                    document.getElementById(
-                        "remotePlaceholder"
-                    );
+            const placeholder =
+                document.getElementById(
+                    "remotePlaceholder"
+                );
 
+            if (placeholder) {
+                placeholder.style.display =
+                    "none";
+            }
 
-                if (placeholder) {
+            try {
 
-                    placeholder.style.display =
-                        "none";
-
-                }
-
+                await remoteVideo.play();
 
                 console.log(
-                    "Remote video connected."
+                    "Remote video playback started."
+                );
+
+            } catch (error) {
+
+                console.error(
+                    "Remote video play error:",
+                    error
                 );
 
             }
 
-        };
+            console.log(
+                "Remote video connected."
+            );
 
+        };
 
     // =====================================
     // SEND ICE CANDIDATES
@@ -2628,23 +2655,15 @@ function createPeerConnection() {
     peerConnection.onicecandidate =
         function(event) {
 
-            if (
-                event.candidate
-            ) {
+            if (event.candidate) {
 
                 socket.emit(
                     "ice-candidate",
                     {
-
-                        roomId:
-                            interviewId,
-
-                        candidate:
-                            event.candidate
-
+                        roomId: interviewId,
+                        candidate: event.candidate
                     }
                 );
-
 
                 console.log(
                     "ICE candidate sent."
@@ -2653,7 +2672,6 @@ function createPeerConnection() {
             }
 
         };
-
 
     // =====================================
     // CONNECTION STATE
@@ -2669,16 +2687,44 @@ function createPeerConnection() {
 
         };
 
+    // =====================================
+    // ICE CONNECTION STATE
+    // =====================================
+
+    peerConnection.oniceconnectionstatechange =
+        function() {
+
+            console.log(
+                "ICE connection state:",
+                peerConnection.iceConnectionState
+            );
+
+        };
+
+    // =====================================
+    // ICE GATHERING STATE
+    // =====================================
+
+    peerConnection.onicegatheringstatechange =
+        function() {
+
+            console.log(
+                "ICE gathering state:",
+                peerConnection.iceGatheringState
+            );
+
+        };
 
     console.log(
         "WebRTC peer connection created."
     );
 
-
     return peerConnection;
 
 }
 
+
+    
 
 /* =========================================
    MICROPHONE BUTTON
