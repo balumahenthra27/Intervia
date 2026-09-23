@@ -2533,7 +2533,7 @@ function createPeerConnection() {
         return peerConnection;
     }
 
-  PeerConnection = new RTCPeerConnection({
+  peerConnection = new RTCPeerConnection({
   iceServers: [
       {
         urls: "stun:stun.relay.metered.ca:80",
