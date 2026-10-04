@@ -2390,7 +2390,11 @@ localStream = await navigator.mediaDevices.getUserMedia({
         facingMode: "user",
         resizeMode: "none"
     },
-    audio: true
+    audio: {
+    echoCancellation: true,
+    noiseSuppression: true,
+    autoGainControl: true
+}
 });
         const videoTrack =
             localStream.getVideoTracks()[0];
