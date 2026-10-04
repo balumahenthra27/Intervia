@@ -9,7 +9,7 @@
         name="viewport"
         content="width=device-width, initial-scale=1.0"
     >
-
+    
     <meta
         name="description"
         content="InterNex is an independent platform to learn, practice, conduct and evaluate interviews."
@@ -21,7 +21,7 @@
     <!-- Google Fonts -->
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
-
+    <link rel="manifest" href="/manifest.json">
     <link
         rel="preconnect"
         href="https://fonts.gstatic.com"
@@ -1762,6 +1762,20 @@
 <script src="js/supabase.js"></script>
 <script src="js/main.js"></script>
 
+
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/service-worker.js")
+        .then((registration) => {
+          console.log("Service Worker registered:", registration.scope);
+        })
+        .catch((error) => {
+          console.error("Service Worker registration failed:", error);
+        });
+    });
+  }
+</script>
 
 </body>
 

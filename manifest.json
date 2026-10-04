@@ -1,0 +1,21 @@
+
+{
+  "id": "/",
+  "name": "InterNex",
+  "short_name": "InterNex",
+  "description": "Learn, practice, and conduct interviews with InterNex.",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
