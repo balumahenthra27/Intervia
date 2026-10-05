@@ -1787,6 +1787,19 @@
   }
 </script>
 
+<script>
+  // Track PWA installation in Google Analytics
+  window.addEventListener("appinstalled", () => {
+    if (typeof gtag === "function") {
+      gtag("event", "pwa_install", {
+        app_name: "InterNex"
+      });
+    }
+
+    console.log("InterNex PWA installed");
+  });
+</script>   
+
 </body>
 
 </html>
