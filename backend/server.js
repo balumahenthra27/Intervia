@@ -8,6 +8,7 @@
     const fs = require("fs");
     const path = require("path");
     const crypto = require("crypto");
+    const { Resend } = require("resend");
     const os = require("os");
     const { createClient } = require("@supabase/supabase-js");
     const { Server } = require("socket.io");
@@ -16,6 +17,8 @@
         process.env.SUPABASE_URL,
         process.env.SUPABASE_SECRET_KEY
     );
+    const resend = new Resend(process.env.RESEND_API_KEY);
+
 
    
 const app = express();
@@ -383,12 +386,56 @@ const interviewerId =
                     error
                 );
 
+                
+
                 return res.status(500).json({
                     message:
                         "Failed to save interview to database."
                 });
 
             }
+
+            const joinLink = `https://intervia-frontend.onrender.com/join.html?token=${joinToken}`;
+
+try {
+    await resend.emails.send({
+        from: "InterNex <onboarding@resend.dev>",
+        to: candidateEmail,
+        subject: "Interview Invitation - InterNex",
+        html: `
+            <h2>Interview Invitation</h2>
+
+            <p>Hello ${candidateName},</p>
+
+            <p>You have been invited to an interview on <strong>InterNex</strong>.</p>
+
+            <p><strong>Interview Details:</strong></p>
+
+            <ul>
+                <li><strong>Interview Code:</strong> ${interviewId}</li>
+                <li><strong>Interview Type:</strong> ${type}</li>
+                <li><strong>Date:</strong> ${date}</li>
+                <li><strong>Time:</strong> ${time}</li>
+                <li><strong>Duration:</strong> ${duration} minutes</li>
+            </ul>
+
+            <p>
+                <strong>Join Interview:</strong><br>
+                <a href="${joinLink}">${joinLink}</a>
+            </p>
+
+            <p>Please use this link to join your interview.</p>
+
+            <p>Regards,<br>
+            <strong>InterNex Team</strong></p>
+        `
+    });
+
+    console.log("Interview invitation email sent to:", candidateEmail);
+
+} catch (emailError) {
+    console.error("Email sending failed:", emailError);
+}
 res.status(201).json({
     message:
         "Interview created successfully!",
